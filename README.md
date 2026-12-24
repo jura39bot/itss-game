@@ -12,9 +12,13 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 ## Unix Flipper (`flipper/`)
 
-**FR** Flipper : Maj gauche, Maj droite, Espace pour lancer puis secouer, tilt compris. **EN** Pinball: left Shift, right Shift, Space to launch then nudge, tilt included. https://jura39bot.github.io/itss-game/flipper/
+**FR** Flipper : rampes, orbites, cinq missions, un serveur Windows à faire planter pour la multibille, jackpots, ROOT ACCESS, tilt et records à trois lettres. Maj gauche, Maj droite, Espace. **EN** Pinball: ramps, orbits, five missions, a Windows server to crash for multiball, jackpots, ROOT ACCESS, tilt and three-letter high scores. Left Shift, right Shift, Space. https://jura39bot.github.io/itss-game/flipper/
 
-Tests: `node tools/arcade-play.mjs`, `node tools/rage-balance.mjs`, `node tools/flipper-balance.mjs`.
+## Arkanux (`arkanoid/`)
+
+**FR** Casse-briques : vingt niveaux, quatre boss, dix bonus (superbille, multibille, laser, grande barre...), une amélioration à choisir à chaque niveau. Souris, flèches ou doigt. **EN** Brick breaker: twenty levels, four bosses, ten bonuses (superball, multiball, laser, wide bar...), one upgrade to pick after every level. Mouse, arrows or finger. https://jura39bot.github.io/itss-game/arkanoid/
+
+Tests: `node tools/arcade-play.mjs`, `node tools/rage-balance.mjs`, `node tools/flipper-balance.mjs`, `node tools/flipper-shots.mjs`, `node tools/ark-balance.mjs`.
 
 ## OS Penguin Rash (`moto/`)
 

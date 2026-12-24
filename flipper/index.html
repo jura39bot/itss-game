@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>OS Penguin Flipper</title>
-<meta name="description" content="Flipper Unix et Swissquote : deux touches Maj, une barre espace, et gare au tilt. A Unix and Swissquote pinball.">
-<meta property="og:title" content="OS Penguin Flipper"><meta property="og:description" content="Flipper Unix et Swissquote : deux touches Maj, une barre espace, et gare au tilt. A Unix and Swissquote pinball."><meta property="og:image" content="../assets/flipper.jpg">
+<meta name="description" content="Flipper Unix et Swissquote : rampes, missions, multibille et un serveur Windows à faire planter. A Unix and Swissquote pinball.">
+<meta property="og:title" content="OS Penguin Flipper"><meta property="og:description" content="Flipper Unix et Swissquote : rampes, missions, multibille et un serveur Windows à faire planter. A Unix and Swissquote pinball."><meta property="og:image" content="../assets/flipper.jpg">
 <meta name="theme-color" content="#14505c">
 <link rel="icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,7 @@
 <canvas id="c" aria-label="OS Penguin Flipper"></canvas><div id="flash"></div>
 <section id="load" class="screen"><h1 class="logo"><span>OS Penguin</span><span>Flipper</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
 <section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Unix</span><span>Flipper</span></h1><p class="tag" data-t="p_tag"></p><button id="bPlay" class="big" data-t="play"></button><button id="bHelp" data-t="keys"></button></div></section>
-<section id="hud"><div id="dmd"><strong></strong><span></span></div><div id="info"></div><div id="market"></div><div id="hints"></div><div id="tilt"><i></i></div><div id="msgs"></div><div id="banner"></div>
+<div id="dmd"><canvas id="dots" width="512" height="128"></canvas></div><section id="hud"><div id="info"></div><div id="market"></div><div id="hints"></div><div id="tilt"><i></i></div><div id="msgs"></div><div id="banner"></div>
 <div id="pad"><button data-k="l">◀</button><button data-k="r">▶</button><button data-k="n" data-t="p_nudge"></button></div></section>
 <section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
 <section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="menu"></button></div></section>

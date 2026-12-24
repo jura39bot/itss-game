@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Arkanux</title>
+<meta name="description" content="Casse-briques Unix et Swissquote : vingt niveaux, quatre boss, superbille, laser et améliorations. A Unix and Swissquote brick breaker.">
+<meta property="og:title" content="Arkanux"><meta property="og:description" content="Casse-briques Unix et Swissquote : vingt niveaux, quatre boss, superbille, laser et améliorations. A Unix and Swissquote brick breaker."><meta property="og:image" content="../assets/arkanoid.jpg">
+<meta name="theme-color" content="#14505c">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="css/ark.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="Arkanux"></canvas><div id="flash"></div>
+<section id="load" class="screen"><h1 class="logo"><span>Arka</span><span>nux</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Arka</span><span>nux</span></h1><p class="tag" data-t="k_tag"></p><button id="bPlay" class="big" data-t="play"></button><div id="worlds"></div><button id="bHelp" data-t="keys"></button></div></section>
+<div id="world"></div><section id="hud"><div id="info"></div><div id="market"></div><div id="hints"></div><div id="bossbar"><b></b><i><u></u></i></div><div id="msgs"></div><div id="banner"></div>
+<button id="fire" data-t="k_fire"></button></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="menu"></button></div></section>
+<section id="up" class="screen dim"><div class="panel wide"><h2 data-t="k_up"></h2><p data-t="k_up2"></p><div id="cards3"></div></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
