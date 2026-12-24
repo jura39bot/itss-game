@@ -8,7 +8,7 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 ## OS Penguin Rage (`rage/`)
 
-**FR** Beat them all sanglant à un ou deux joueurs : six niveaux, six boss, survie, enchaînements, projections, exécutions, Furie, neuf armes (couteau, katana, tronçonneuse, fusil à pompe...), décor destructible, poulet caché dans les poubelles. Le sang se coupe dans le menu. **EN** Gory co-op brawler: six stages, six bosses, survival, combos, throws, executions, Fury, nine weapons, breakable scenery, chicken hidden in the bins. Blood can be turned off in the menu. https://jura39bot.github.io/itss-game/rage/
+**FR** Beat them all sanglant à un ou deux joueurs, façon arcade : six niveaux, six patrons d'informatique imaginaires, neuf types d'ennemis humains, coup de pied circulaire sauté en une touche, prises, projections, vieux PC Windows à lancer, appel au support, survie. Le sang se coupe dans le menu. **EN** Gory arcade brawler for one or two players: six stages, six made-up tech CEOs, nine kinds of human enemies, one-button jumping round kick, grabs, throws, old Windows PCs to hurl, support strikes, survival. Blood can be switched off.
 
 ## Unix Flipper (`flipper/`)
 
