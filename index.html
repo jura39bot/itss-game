@@ -7,9 +7,11 @@
 <meta name="description" content="Football arcade 5 contre 5 dans une salle serveur : dix pingouins, dix systèmes d'exploitation. Arcade 5-a-side football in a server room.">
 <meta property="og:title" content="OS Penguin Soccer"><meta property="og:description" content="Ubuntu, Debian, Solaris, AIX, HP-UX, SUSE, Red Hat, Arch, FreeBSD... et Windows."><meta property="og:image" content="assets/og.jpg">
 <meta name="theme-color" content="#14505c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/touch.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body data-screen="load">
@@ -44,7 +46,6 @@
 
 <div id="market" hidden></div>
 <nav id="sys"><button id="bMarket" class="alt" data-t="kPrice"></button><button id="bPause" class="alt" aria-label="Pause">II</button><button id="bMute" class="alt" data-t="sound" aria-pressed="false"></button><button id="bLang" class="alt" data-t="lang"></button></nav>
-<div id="rotate"><p data-t="rotate"></p></div>
 <noscript>JavaScript required / JavaScript requis</noscript>
 <script type="module" src="js/main.js"></script>
 </body>

@@ -4,8 +4,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROSTER } from './roster.js';
 import { t, extend } from './i18n.js';
 import { makePenguin, animate } from './penguin.js';
-export const $ = id => document.getElementById(id), TOUCH = matchMedia('(pointer: coarse)').matches, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches, pick = a => a[Math.random() * a.length | 0], clamp = THREE.MathUtils.clamp;
-if (TOUCH) document.body.classList.add('touch');
+import { TOUCH } from './touch.js';
+export { TOUCH };
+export const $ = id => document.getElementById(id), CALM = matchMedia('(prefers-reduced-motion: reduce)').matches, pick = a => a[Math.random() * a.length | 0], clamp = THREE.MathUtils.clamp;
 export function gfx(fov, onResize) {
   let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.querySelector('#load p').textContent = t('webgl'); throw e; }
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .95; const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .3, 400); scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;

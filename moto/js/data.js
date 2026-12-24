@@ -43,7 +43,7 @@ extend({
     mtip1: 'Mets-toi à côté d\'un adversaire et frappe. Le coup part tout seul du bon côté.', mtip2: 'Un coup de poing au moment où il frappe lui vole son arme.', mtip3: 'Poing et pied poussent l\'autre sur le côté : vise une voiture ou un obstacle du bas-côté, ça paie. Le wheeling rapporte aussi, mais tu tournes mal et un coup te déporte plus.',
     pilotHp: 'Pilote', bikeHp: 'Moto', nitro: 'Nitro', wrong: 'Hors piste !', runback: 'Cours vers ta moto !', cops: 'La police arrive !', steal: 'VOLÉ !', near: 'Frôlé', jump: 'Saut', golive: 'GO !',
     busted: 'Arrêté !', bustedS: 'La police garde {a} $.', wreck: 'Moto détruite', wreckS: 'Réparation : {a} $.', finish: 'Arrivée', place: 'Place', qualified: 'Qualifié, route suivante ouverte !', notq: 'Il faut finir dans les 4 premiers.', kos: 'Pilotes éjectés', earned: 'Gagné', time: 'Temps', again: 'Recommencer', next: 'Route suivante', champion: 'Champion du réseau !', champS: 'Tu as terminé les cinq routes.',
-    m_pad: 'Manette : RT gaz, LT frein, X poing, A pied, B arme, Y nitro, LB changer d\'arme, RB wheeling.', bGas: 'Gaz', bBrake: 'Frein',
+    m_touch: 'La moto accélère toute seule. Glisse le pouce gauche sur ◀ ▶ pour tourner, frappe avec le pouce droit.', m_pad: 'Manette : RT gaz, LT frein, X poing, A pied, B arme, Y nitro, LB changer d\'arme, RB wheeling.', bGas: 'Gaz', bBrake: 'Frein',
   },
   en: {
     m_tag: 'Ten penguins, one road, no insurance.', m_ride: 'Ride', m_foot: 'Football game', m_garage: 'Garage', m_pilot: 'Rider', m_track: 'Road', m_go: 'Start', m_buy: 'Buy', m_cash: 'Cash', m_locked: 'Finish in the top 4 of the previous road', m_lockedS: 'Closed',
@@ -54,6 +54,6 @@ extend({
     mtip1: 'Ride beside an opponent and strike. The blow goes to the right side by itself.', mtip2: 'Punch them while they swing to steal their weapon.', mtip3: 'Punches and kicks shove them sideways: aim for a car or a roadside obstacle, it pays. Wheelies pay too, but you steer badly and a blow shoves you further.',
     pilotHp: 'Rider', bikeHp: 'Bike', nitro: 'Nitro', wrong: 'Off road!', runback: 'Run to your bike!', cops: 'Here come the cops!', steal: 'STOLEN!', near: 'Near miss', jump: 'Jump', golive: 'GO!',
     busted: 'Busted!', bustedS: 'The police keep ${a}.', wreck: 'Bike destroyed', wreckS: 'Repairs: ${a}.', finish: 'Finish', place: 'Place', qualified: 'Qualified, next road open!', notq: 'You need a top 4 finish.', kos: 'Riders thrown off', earned: 'Earned', time: 'Time', again: 'Try again', next: 'Next road', champion: 'Champion of the network!', champS: 'You finished all five roads.',
-    m_pad: 'Gamepad: RT gas, LT brake, X punch, A kick, B weapon, Y nitro, LB next weapon, RB wheelie.', bGas: 'Gas', bBrake: 'Brake',
+    m_touch: 'The bike accelerates by itself. Slide your left thumb on ◀ ▶ to steer, strike with your right thumb.', m_pad: 'Gamepad: RT gas, LT brake, X punch, A kick, B weapon, Y nitro, LB next weapon, RB wheelie.', bGas: 'Gas', bBrake: 'Brake',
   },
 });

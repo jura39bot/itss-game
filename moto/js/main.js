@@ -1,4 +1,5 @@
 // Penguin Rash: rendering, input, garage and screens. The race itself lives in sim.js.
+import { TOUCH, steer } from '../../js/touch.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROSTER, byId, INSULTS } from '../../js/roster.js';
@@ -11,8 +12,7 @@ import { Race } from './sim.js';
 import { gamesNav } from '../../js/kit.js';
 import { World, makeBike, makeWeapon, makeCar, makePost, makeGnu, makeItem, canvasTex } from './world.js';
 
-const $ = id => document.getElementById(id), $$ = q => document.querySelector(q), body = document.body, sfx = audio.sfx, TOUCH = matchMedia('(pointer: coarse)').matches, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (TOUCH) body.classList.add('touch');
+const $ = id => document.getElementById(id), $$ = q => document.querySelector(q), body = document.body, sfx = audio.sfx, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp, pick = a => a[Math.random() * a.length | 0], money = n => lang === 'fr' ? `${n} $` : `$${n}`;
 let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { $$('#load p').textContent = t('webgl'); throw e; }
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .95;
@@ -124,7 +124,7 @@ const on = (id, f) => { $(id).onclick = e => { audio.unlock(); sfx.click(); f(e)
 sel('grid', b => { save.rider = b.dataset.id; }); sel('tracks', b => { save.track = +b.dataset.i; }); sel('level', b => { save.level = +b.dataset.i; }); sel('bikes', b => { const i = +b.dataset.i; if (!save.bikes.includes(i)) { save.cash -= BIKES[i].price; save.bikes.push(i); sfx.special(); } save.bike = i; });
 let after = null; function go() { if (!store.get('itss-moto-keys')) { store.set('itss-moto-keys', '1'); after = go; keysScreen(); return; } start(false); show('race'); }
 const KEYS = () => [['↑ ↓ ← →', 'kGas'], ['S', 'kFist'], ['D', 'kKick'], ['Q', 'kArm'], ['Z', 'kNitro'], ['A', 'kSwapArm'], [lang === 'fr' ? 'Espace' : 'Space', 'kWheel'], ['X', 'kInsult'], ['P', 'pause']];
-function keysScreen() { $('kbody').innerHTML = `<dl>${KEYS().map(([k, l]) => `<dt>${k.split(' ').map(x => `<kbd>${x}</kbd>`).join('')}</dt><dd>${t(l)}</dd>`).join('')}</dl><p>${t('mtip1')}</p><p>${t('mtip2')}</p><p>${t('mtip3')}</p><p>${t('m_pad')}</p>`; show('keys'); }
+function keysScreen() { $('kbody').innerHTML = `${TOUCH ? `<p>${t('m_touch')}</p>` : ''}<dl>${(TOUCH ? [] : KEYS()).map(([k, l]) => `<dt>${k.split(' ').map(x => `<kbd>${x}</kbd>`).join('')}</dt><dd>${t(l)}</dd>`).join('')}</dl><p>${t('mtip1')}</p><p>${t('mtip2')}</p><p>${t('mtip3')}</p>${TOUCH ? '' : `<p>${t('m_pad')}</p>`}`; show('keys'); }
 const hints = () => { $('hints').innerHTML = KEYS().slice(0, 8).map(([k, l]) => `<span><kbd>${k.replace(/ /g, '')}</kbd><small>${t(l === 'kGas' ? 'kMove' : l)}</small></span>`).join(''); };
 on('bPlay', garage); on('bHelp', () => { after = () => show('title'); keysScreen(); }); on('bOk', () => { const f = after; after = null; f?.(); }); on('bGo', go); on('bResume', () => show('race')); on('bAgain0', go); on('bQuit', garage); on('bKeys', () => { after = () => show('pause'); keysScreen(); }); on('bPause', () => pause()); $$('#select .back').onclick = () => { start(true); show('title'); };
 on('bLang', () => { setLang(lang === 'fr' ? 'en' : 'fr'); hints(); if (screen === 'select') garage(); else if (screen === 'keys') keysScreen(); else if (screen === 'title') start(true); }); on('bMute', () => $('bMute').setAttribute('aria-pressed', audio.toggleMute())); $('bMute').setAttribute('aria-pressed', audio.muted);
@@ -134,6 +134,7 @@ function pause() { if (screen === 'race') show('pause'); else if (screen === 'pa
 const held = {}, hit = {}, MAP = { arrowup: 'gas', arrowdown: 'brake', arrowleft: 'left', arrowright: 'right', s: 'fist', d: 'kick', q: 'arm', z: 'nitro', shift: 'nitro', ' ': 'wheel', a: 'swap', x: 'insult' };
 addEventListener('keydown', e => { const k = e.key.toLowerCase(); audio.unlock(); if (k === 'p' || k === 'escape') { if (!e.repeat) pause(); return; } if (k === 'm' && !e.repeat) $('bMute').click(); const a = MAP[k]; if (!a || screen !== 'race') return; e.preventDefault(); if (!e.repeat) { hit[a] = true; if (a === 'nitro' && race.me.nitro > .1) sfx.nitro(); } held[a] = true; });
 addEventListener('keyup', e => { const a = MAP[e.key.toLowerCase()]; if (a) held[a] = false; }); addEventListener('blur', () => { if (screen === 'race') pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && screen === 'race') pause(); });
+steer($('steer'), v => { held.left = v < 0; held.right = v > 0; });
 for (const b of document.querySelectorAll('#pad button')) { const k = b.dataset.k; b.onpointerdown = e => { e.preventDefault(); audio.unlock(); b.setPointerCapture(e.pointerId); held[k] = hit[k] = true; }; b.onpointerup = b.onpointercancel = () => { held[k] = false; }; b.oncontextmenu = e => e.preventDefault(); }
 let padOld = []; function input() {
   const I = { x: (held.right ? 1 : 0) - (held.left ? 1 : 0), gas: held.gas || (TOUCH && !held.brake) ? 1 : 0, brake: held.brake ? 1 : 0, nitro: held.nitro, wheel: held.wheel }; for (const k of ['fist', 'kick', 'arm', 'swap', 'insult']) { I[k] = hit[k]; hit[k] = false; }

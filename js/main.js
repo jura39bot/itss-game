@@ -1,3 +1,4 @@
+import { TOUCH, stick } from './touch.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROSTER, ROLES, byId, INSULTS } from './roster.js';
@@ -10,8 +11,7 @@ import * as audio from './audio.js';
 import * as market from './market.js';
 import { gamesNav } from './kit.js';
 
-const $ = id => document.getElementById(id), body = document.body, sfx = audio.sfx, TOUCH = matchMedia('(pointer: coarse)').matches, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (TOUCH) body.classList.add('touch');
+const $ = id => document.getElementById(id), body = document.body, sfx = audio.sfx, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = THREE.MathUtils.clamp, pick = a => a[Math.random() * a.length | 0];
 let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.querySelector('#load p').textContent = t('webgl'); throw e; }
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .92;
@@ -125,8 +125,7 @@ function inputs() {
   else r = [mix({ x: arr.x || tk.x, z: arr.z || tk.z, ...btn(map1) }, g0)];
   if (TOUCH) { r[0].shoot ||= tk.shoot; r[0].sprint ||= tk.sprint; for (const k of EDGE) r[0][k] ||= once.has('t' + k); } return r;
 }
-{ const s = $('stick'), n = s.firstElementChild; const mv = e => { const q = s.getBoundingClientRect(), x = (e.clientX - q.left - q.width / 2) / (q.width / 2), y = (e.clientY - q.top - q.height / 2) / (q.height / 2), m = Math.max(1, Math.hypot(x, y)); tk.x = x / m; tk.z = y / m; n.style.transform = `translate(${tk.x * 48}px,${tk.z * 48}px)`; }, up = () => { tk.x = tk.z = 0; n.style.transform = ''; };
-  s.addEventListener('pointerdown', e => { s.setPointerCapture(e.pointerId); mv(e); }); s.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') mv(e); }); s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
+{ stick($('stick'), (x, z) => { tk.x = x; tk.z = z; });
   for (const b of document.querySelectorAll('#btns button')) { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (k === 'shoot') tk.shoot = true; else if (k === 'sprint') { tk.sprint = !tk.sprint; b.setAttribute('aria-pressed', tk.sprint); } else once.add('t' + k); }); const off = () => { if (k === 'shoot') tk.shoot = false; }; b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); } }
 
 // ---- screens
@@ -149,7 +148,7 @@ const cluster = (m, a, sp) => `<div class="r">${a}${m[0]}${m[1]}</div><div class
 const arrows = a => `<div class="r">${gap}${cap(a[0])}${gap}</div><div class="r">${cap(a[1])}${cap(a[2])}${cap(a[3])}</div><p>${t('kMove')}</p>`;
 const keysP1 = () => cluster([cap('Z', 'kRun'), cap('E', 'kItem'), cap('Q', 'kTackle'), cap('S', 'kPass'), cap('D', 'kShoot', 'y'), cap('W', 'kSpit'), cap('X', 'kInsult'), cap('C', 'kPrice')], cap('A', 'kSwap'), `<div class="r">${gap}${cap(lang === 'fr' ? 'Espace' : 'Space', 'kPower', 'w')}</div>`);
 const keysP2 = () => cluster([cap('T', 'kRun'), cap('Y', 'kItem'), cap('F', 'kTackle'), cap('G', 'kPass'), cap('H', 'kShoot', 'y'), cap('V', 'kSpit'), cap('B', 'kInsult'), cap('N', 'kSwap')], cap('R', 'kPower'), '');
-const tips = () => `<ul><li>${t('tip1')}</li><li>${t('tip2')}</li><li>${t('tip3')}</li></ul>`;
+const tips = () => `<ul><li>${t('tip1')}</li><li>${t(TOUCH ? 'tip2t' : 'tip2')}</li><li>${t(TOUCH ? 'tip3t' : 'tip3')}</li></ul>`;
 const keysHTML = both => (TOUCH ? '' : `<div>${both ? `<h3>${t('p1')}</h3>` : ''}${keysP1()}</div><div>${both ? '<h3>&nbsp;</h3>' : ''}${arrows(['↑', '←', '↓', '→'])}</div>${both ? `<div><h3>${t('p2')}</h3>${keysP2()}</div><div><h3>&nbsp;</h3>${arrows(['I', 'J', 'K', 'L'])}</div>` : ''}`) + tips();
 function renderHelp() { const k = a => a.map(x => `<kbd>${x}</kbd>`).join(''), dl = r => `<dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${t(b)}</dd>`).join('')}</dl>`;
   $('helpBody').innerHTML = `<div><h3>${t('p1')}</h3><div class="kb"><div>${keysP1()}</div><div>${arrows(['↑', '←', '↓', '→'])}</div>${tips()}</div><p>${t('pad')}</p></div><div><h3>${t('p2')} (${t('two')})</h3><div class="kb"><div>${keysP2()}</div><div>${arrows(['I', 'J', 'K', 'L'])}</div></div></div><div><h3>${t('crates')}</h3>${dl(['rmrf', 'kill9', 'fork', 'coffee', 'ddos'].map(i => [k([t('item_' + i)]), 'd_' + i]))}</div><div><h3>${t('fouls')}</h3><p>${t('fouls1')}</p><p>${t('fouls2')}</p><p>${t('fouls3')}</p></div>`; }
@@ -209,8 +208,8 @@ let hero = null;
 function camera(dt) {
   const show = screen === 'select'; if (hero && (!show || hero.userData.id !== cur)) { podium.remove(hero); hero = null; } podium.visible = show;
   if (show) { if (!hero) { hero = heroes[cur] ??= makePenguin(cur); podium.add(hero); hero.rotation.y = -.5; heroT = now; } hero.rotation.y += dt * .7; animate(hero, { t: now, run: 0, joy: now - heroT < .8 ? 1 : 0, stun: 0 }); const wide = innerWidth / innerHeight; cam.position.set(1.35 * Math.min(1.6, wide) * .8, 2.9, SZ + 10.4); cam.lookAt(1.35 * Math.min(1.6, wide) * .8, .55, SZ); snap = true; return; }
-  const b = M.ball, asp = innerWidth / innerHeight, k = clamp(1.75 / asp, .88, 1.5); let px, py, pz, lx, ly, lz;
-  if (attract) { const a = now * .09; px = Math.sin(a) * 15 - 5; py = 8; pz = 23; lx = b.x * .4 - 6; ly = 1.5; lz = -1; } else { lx = clamp(b.x * .9, -L + 13, L - 13); lz = b.z * .72 + .8; ly = 0; const near = M.phase === 'goal' ? .8 : M.phase === 'card' ? .7 : 1.32; if (M.phase === 'card') { const o = M.players.find(p => p.leaving) || M.fk; lx = clamp(o.x, -L + 8, L - 8); lz = o.z * .6 - 1; } px = lx * .93; py = 19 * k * near; pz = lz + 24.5 * k * near; }
+  const b = M.ball, asp = innerWidth / innerHeight, tall = asp < .8, k = tall ? 1.95 : clamp(1.75 / asp, .88, 1.5); let px, py, pz, lx, ly, lz;
+  if (attract) { const a = now * .09; px = Math.sin(a) * 15 - 5; py = 8; pz = 23; lx = b.x * .4 - 6; ly = 1.5; lz = -1; } else { lx = clamp(b.x * .9, -L + 13, L - 13); lz = b.z * .72 + .8; ly = 0; const near = M.phase === 'goal' ? .8 : M.phase === 'card' ? .7 : 1.32; if (M.phase === 'card') { const o = M.players.find(p => p.leaving) || M.fk; lx = clamp(o.x, -L + 8, L - 8); lz = o.z * .6 - 1; } px = lx * .93; py = 19 * k * near; pz = lz + 24.5 * k * near; if (tall) { lz += 7; pz += 4; } }
   const s = snap ? 1 : 1 - Math.exp(-dt * 3.6); cp.lerp(v3.set(px, py, pz), s); cl.lerp(v3.set(lx, ly, lz), s); snap = false; const j = CALM ? 0 : shake * .45; shake = Math.max(0, shake - dt * 2.4); cam.position.set(cp.x + (Math.random() - .5) * j, cp.y + (Math.random() - .5) * j, cp.z); cam.lookAt(cl); sun.target.position.set(cl.x, 0, cl.z - 3); sun.position.set(cl.x - 14, 30, cl.z + 13);
 }
 let heroT = 0;
