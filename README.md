@@ -26,4 +26,6 @@ Déposer `assets/models/<id>.glb` et ajouter l'id à `assets/models/manifest.jso
 
 ## Crédits / Credits
 
+Le nom et le logo Swissquote appartiennent à Swissquote ; ce projet n'est ni sponsorisé ni approuvé par elle. / The Swissquote name and logo belong to Swissquote; not sponsored or endorsed.
+
 three.js (MIT), Lilita One et Nunito (SIL OFL). Tux d'après Larry Ewing / Tux after Larry Ewing. Projet parodique de fan, sans lien avec les marques citées. / Fan parody, not affiliated with the brands named.
