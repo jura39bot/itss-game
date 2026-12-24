@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>OS Penguin Rage</title>
+<meta name="description" content="Beat them all à un ou deux joueurs : pingouins, couteaux, barres à mine et poulet dans les poubelles. A co-op penguin brawler.">
+<meta property="og:title" content="OS Penguin Rage"><meta property="og:description" content="Beat them all à un ou deux joueurs : pingouins, couteaux, barres à mine et poulet dans les poubelles. A co-op penguin brawler."><meta property="og:image" content="../assets/rage.jpg">
+<meta name="theme-color" content="#14505c">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="css/rage.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="OS Penguin Rage"></canvas><div id="flash"></div>
+<section id="load" class="screen"><h1 class="logo"><span>OS Penguin</span><span>Rage</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS Penguin</span><span>Rage</span></h1><p class="tag" data-t="r_tag"></p><button id="bOne" class="big" data-t="r_one"></button><button id="bTwo" class="big" data-t="r_two"></button><button id="bHelp" data-t="keys"></button></div></section>
+<section id="select" class="screen"><header><button class="back alt" data-t="back"></button><div><h2 id="pickT"></h2></div></header><aside id="card"></aside><div class="dock"><div id="grid"></div><div class="opts"><div class="seg" id="stages"></div><div class="seg" id="level"></div><button id="bGo" class="big" data-t="r_go"></button></div></div></section>
+<section id="hud"><div id="pl"></div><div id="bossbar"><b></b><div class="g"><i></i></div></div><div id="go"></div><div id="msgs"></div><div id="banner"></div>
+<div id="pad"><div class="l"><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="up">▲</button><button data-k="down">▼</button></div><div class="r"><button data-k="special" data-t="rSpec"></button><button data-k="jump" data-t="rJump"></button><button data-k="grab">↗</button><button data-k="kick" data-t="rKick"></button><button data-k="hit" data-t="rHit"></button></div></div></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="menu"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -6,6 +6,16 @@
 
 Jouer / Play: https://jura39bot.github.io/itss-game/
 
+## OS Penguin Rage (`rage/`)
+
+**FR** Beat them all à un ou deux joueurs : quatre niveaux, quatre boss, couteaux et barres à mine à lancer, décor destructible, poulet caché dans les poubelles. **EN** Co-op brawler: four stages, four bosses, knives and crowbars to throw, breakable scenery, chicken hidden in the bins. https://jura39bot.github.io/itss-game/rage/
+
+## Unix Flipper (`flipper/`)
+
+**FR** Flipper : Maj gauche, Maj droite, Espace pour lancer puis secouer, tilt compris. **EN** Pinball: left Shift, right Shift, Space to launch then nudge, tilt included. https://jura39bot.github.io/itss-game/flipper/
+
+Tests: `node tools/arcade-play.mjs`, `node tools/rage-balance.mjs`, `node tools/flipper-balance.mjs`.
+
 ## OS Penguin Rash (`moto/`)
 
 **FR** Course de motos et bagarre sur cinq routes : poing, pied, batte de baseball, barre à mine, vol d'arme, circulation, police, garage. **EN** Motorbike racing and brawling on five roads: fists, kicks, baseball bat, crowbar, weapon stealing, traffic, police, garage.

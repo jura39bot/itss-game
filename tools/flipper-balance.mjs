@@ -1,0 +1,4 @@
+// Autopilot games of the pinball. Usage: node tools/flipper-balance.mjs [games]
+const { Pinball, bot } = await import('../flipper/js/sim.js'); const N = +(process.argv[2] ?? 30), A = {}, T = [], S = []; let bad = 0;
+for (let n = 0; n < N; n++) { const P = new Pinball({}); let k = 0; while (P.phase !== 'over' && k++ < 60 * 900) { P.step(1 / 60, bot(P)); for (const e of P.events.splice(0)) A[e.type] = (A[e.type] || 0) + 1; } if (k >= 60 * 900) { bad++; console.log('endless', P.balls); } T.push(P.t / P.ball); S.push(P.score); }
+const med = a => a.sort((x, y) => x - y)[a.length >> 1]; console.log({ secsPerBall: med(T).toFixed(1), medianScore: med(S), best: S[S.length - 1], perGame: Object.fromEntries(Object.entries(A).map(([k, v]) => [k, +(v / N).toFixed(1)])), bad }); process.exit(bad || A.lost ? 1 : 0);

@@ -8,6 +8,7 @@ import { buildArena, ballTexture } from './arena.js';
 import { radar } from './radar.js';
 import * as audio from './audio.js';
 import * as market from './market.js';
+import { gamesNav } from './kit.js';
 
 const $ = id => document.getElementById(id), body = document.body, sfx = audio.sfx, TOUCH = matchMedia('(pointer: coarse)').matches, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (TOUCH) body.classList.add('touch');
@@ -23,7 +24,7 @@ const bar = v => { $('loadbar').style.width = v + '%'; return new Promise(r => s
 const team = i => t(i ? 'away' : 'home'), TC = ['#ffd23f', '#a66bff'], NC = ['#ffd23f', '#d9c2ff'], CARD = ['#ffd23f', '#e3202c'];
 
 // ---- persistent scene objects
-apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(15); await loadModels(); await bar(30);
+gamesNav('foot', ''); apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(15); await loadModels(); await bar(30);
 const logo = new Image(); logo.src = 'assets/swissquote.svg'; await logo.decode().catch(() => 0);
 const A = buildArena(scene, logo.naturalWidth ? logo : null); await bar(55);
 const ball = new THREE.Mesh(new THREE.SphereGeometry(.48, 32, 20), new THREE.MeshPhysicalMaterial({ map: ballTexture(), roughness: .3, clearcoat: .6 })); ball.castShadow = true; scene.add(ball);

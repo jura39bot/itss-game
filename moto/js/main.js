@@ -8,6 +8,7 @@ import { radar } from '../../js/radar.js';
 import * as audio from '../../js/audio.js';
 import { AXES, STATS, BIO, BIKES, WEAPONS, TRACKS, PRIZES } from './data.js';
 import { Race } from './sim.js';
+import { gamesNav } from '../../js/kit.js';
 import { World, makeBike, makeWeapon, makeCar, makePost, makeGnu, makeItem, canvasTex } from './world.js';
 
 const $ = id => document.getElementById(id), $$ = q => document.querySelector(q), body = document.body, sfx = audio.sfx, TOUCH = matchMedia('(pointer: coarse)').matches, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,7 +24,7 @@ const bar = v => { $('loadbar').style.width = v + '%'; return new Promise(r => s
 // ---- saved career
 const save = Object.assign({ cash: 0, bikes: [0], bike: 0, open: 1, rider: 'ubuntu', level: 0, track: 0 }, JSON.parse(store.get('itss-moto') || '{}')), keep = () => store.set('itss-moto', JSON.stringify(save));
 
-apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(20);
+gamesNav('moto'); apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(20);
 const thumbs = {};
 { const s = new THREE.Scene(); s.environment = scene.environment; s.environmentIntensity = .7; const k = new THREE.DirectionalLight('#fff', 2.6); k.position.set(2, 4, 5); s.add(k, new THREE.AmbientLight('#fff', .5)); const c = new THREE.PerspectiveCamera(24, 1, .1, 30); c.position.set(1.1, 2.2, 7); c.lookAt(0, 1.32, 0); R.setPixelRatio(1); R.setSize(192, 192, false); R.setClearColor(0, 0); for (const [i, p] of ROSTER.entries()) { const g = makePenguin(p.id); s.add(g); animate(g, { t: .5, run: 0 }); R.render(s, c); thumbs[p.id] = R.domElement.toDataURL('image/png'); s.remove(g); await bar(24 + i * 5); } }
 resize();
