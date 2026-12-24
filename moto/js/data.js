@@ -19,8 +19,8 @@ export const BIKES = [
 ];
 // range is lateral reach in metres, wind is the time before the blow lands
 export const WEAPONS = {
-  fist: { dmg: 9, range: 2.3, wind: .1, cd: .4, push: 9 }, kick: { dmg: 6, range: 2.7, wind: .14, cd: .7, push: 17 },
-  bat: { dmg: 20, range: 2.7, wind: .2, cd: .7, push: 10, uses: 12 }, bar: { dmg: 30, range: 2.6, wind: .3, cd: 1.05, push: 12, uses: 9 },
+  fist: { dmg: 9, range: 2.3, wind: .1, cd: .4, push: 13 }, kick: { dmg: 6, range: 2.7, wind: .14, cd: .7, push: 25 },
+  bat: { dmg: 20, range: 2.7, wind: .2, cd: .7, push: 13, uses: 12 }, bar: { dmg: 30, range: 2.6, wind: .3, cd: 1.05, push: 15, uses: 9 },
   cable: { dmg: 14, range: 3.7, wind: .17, cd: .6, push: 5, uses: 14 }, keyboard: { dmg: 24, range: 2.4, wind: .18, cd: .65, push: 9, uses: 4 }, baton: { dmg: 12, range: 2.6, wind: .2, cd: .9, push: 6, uses: 99 },
 };
 export const ARMS = ['bat', 'bar', 'cable', 'keyboard'];

@@ -25,7 +25,7 @@ export class Race {
     this.riders.forEach(r => { if (r !== this.me && rnd() < .3 + track * .07) this.arm(r, ARMS[rnd() * ARMS.length | 0]); });
     this.arm(this.me, 'bat');
     this.cars = []; this.gnus = []; this.items = []; for (let s = 170; s < this.road.len - 120; s += 95 + rnd() * 70) this.items.push({ id: ++this.uid, s, x: (rnd() * 4 | 0) * LANE - 4.2, kind: ['cash', 'cash', 'nitro', 'coffee', 'wrench', 'bat', 'bar', 'cable', 'keyboard'][rnd() * 9 | 0] });
-    this.posts = []; const T = TRACKS[track], KP = POSTS[T.id]; for (const d of [-1, 1]) for (let s = 90 + rnd() * 30; s < this.road.len - 40; s += 17 + rnd() * 26) this.posts.push({ id: ++this.uid, s, x: d * (7.3 + rnd() * 3.6), kind: KP[rnd() * KP.length | 0] });
+    this.posts = []; const T = TRACKS[track], KP = POSTS[T.id]; for (const d of [-1, 1]) for (let s = 90 + rnd() * 30; s < this.road.len - 40; s += 17 + rnd() * 26) this.posts.push({ id: ++this.uid, s, x: d * (6.9 + rnd() * 3), kind: KP[rnd() * KP.length | 0] });
     if (T.night) for (let s = 34; s < this.road.len; s += 34) this.posts.push({ s, x: 7.6, kind: 'lamp' }, { s: s + 17, x: -7.6, kind: 'lamp' });
     this.copAt = [.2, .5, .75].slice(0, this.L.cops).map(f => f * this.road.len); this.bust = 0; this.nextCar = 130; this.nextGnu = 500 + rnd() * 300;
   }
@@ -56,7 +56,7 @@ export class Race {
     const top = this.top(r) * (r.boost ? 1.24 : 1), off = Math.abs(r.x) > HALF + .4, R = this.road, k = R.curv(r.s), sl = R.slope(r.s), ground = r.air <= 0;
     if (ground) { const lim = off ? 24 : top; if (r.v < lim) r.v += r.B.accel * (.8 + r.S.accel * .05) * (r.boost ? 1.8 : 1) * gas * Math.max(.08, 1 - (r.v / top) ** 1.6) * dt; else r.v -= (off ? 26 : 9) * dt; r.v -= (brake * 32 + (gas > 0 ? 0 : 4) + sl * 9) * dt; }
     r.v = Math.max(0, r.v); r.s += r.v * dt;
-    const want = steer * (6 + r.S.grip * .42) * r.B.grip * Math.min(1, r.v / 13) * (r.stag > 0 ? .3 : 1) * (1 - .45 * r.wh / .8); r.vx += (want - r.vx) * Math.min(1, dt * (ground ? 7 : 1.2));
+    const want = steer * (6 + r.S.grip * .42) * r.B.grip * Math.min(1, r.v / 13) * (r.stag > 0 ? .08 : 1) * (1 - .45 * r.wh / .8); r.vx += (want - r.vx) * Math.min(1, dt * (ground ? 7 : 1.2));
     r.sh *= Math.exp(-dt * 2.6); if (Math.abs(r.sh) < .2) r.sh = 0; r.x += (r.vx + r.sh - (ground ? k * r.v * r.v * .15 : 0)) * dt; r.lean += (clamp((r.vx + r.sh) * .075 + k * r.v * .8, -.75, .75) - r.lean) * Math.min(1, dt * 8);
     const g = R.elev(r.s), gv = R.slope(r.s) * r.v; r.Y += r.vy * dt; r.vy -= G * dt;
     if (r.Y <= g + .02 || (r.air <= 0 && r.vy + G * dt - gv < 2.2)) { if (r.air > .35) { this.emit('land', { r, t: r.air }); if (r.me && r.air > .7) { this.cash += 20; this.emit('bonus', { k: 'jump', n: 20 }); } } r.Y = g; r.vy = gv; r.air = 0; } else r.air += dt;
@@ -105,7 +105,7 @@ export class Race {
       a.hit = true; const swing = q.atk && !q.atk.hit && q.arms[0] && q.atk.k === q.arms[0].k;
       if (a.k === 'fist' && q.arms[0] && (swing || this.rnd() < (r.me ? .3 : .1))) { const w = q.arms.shift(); q.atk = null; this.arm(r, w.k === 'baton' ? 'bat' : w.k); this.emit('steal', { r, q, k: w.k }); }
       const own = r.arms[0]; if (own && own.k === a.k && --own.n <= 0) { r.arms.shift(); this.emit('broke', { r, k: a.k }); }
-      q.sh = a.side * W.push * (1.25 - q.S.tough * .04) * (q.me ? [.45, .7, .9][this.level] : 1) * (q.wh > .3 ? 1.5 : 1); q.stag = a.k === 'kick' ? .75 : .5; q.pb = r; q.pt = 2.5; if (a.k === 'cable') q.v *= .82; q.foe = r; q.mood = Math.min(1.5, q.mood + .15);
+      q.sh = a.side * W.push * (1.25 - q.S.tough * .04) * (q.me ? [.3, .5, .7][this.level] : 1) * (q.wh > .3 ? 1.5 : 1); q.stag = a.k === 'kick' ? .95 : .6; q.pb = r; q.pt = 2.5; if (a.k === 'cable') q.v *= .82; q.foe = r; q.mood = Math.min(1.5, q.mood + .15);
       this.hurt(q, W.dmg * (.7 + r.S.punch * .06) * (q.me ? this.L.dmg : 1), r, a.k); break;
     }
   }
@@ -142,7 +142,7 @@ export class Race {
         if (dx < V.w / 2 + .42) { if (rel > (r.me ? 15 - this.level * 2 : 17)) { c.hit = .5; this.crash(r, 'car'); } else if (ds > 0 && Math.abs(ds) > V.len / 2) { r.v = Math.max(0, Math.min(r.v, c.v - 1)); this.emit('bump', { r }); } else { r.x += (r.x < c.x ? -1 : 1) * dt * 9; } break; }
         if (r.me && dx < V.w / 2 + 1.15 && rel > 28 && c.near !== 1) { c.near = 1; this.cash += 10; r.nitro = Math.min(1, r.nitro + .12); this.emit('bonus', { k: 'near', n: 10 }); }
       }
-      if (Math.abs(r.x) > 6.4 && h < 1.6) for (const p of this.posts) if (Math.abs(p.s - r.s) < 1.3 && Math.abs(p.x - r.x) < .95 && r.v > 8) { this.crash(r, 'post'); break; }
+      if (Math.abs(r.x) > 5.9 && h < 1.6) for (const p of this.posts) if (Math.abs(p.s - r.s) < 1.3 && Math.abs(p.x - r.x) < .95 && r.v > 8) { this.crash(r, 'post'); break; }
       for (const g of this.gnus) if (r.state === 'ride' && Math.abs(g.s - r.s) < 1.5 && Math.abs(g.x - r.x) < 1.2 && h < 1.4 && r.v > 9) { this.emit('gnu', { r }); this.crash(r, 'gnu'); }
     }
   }
