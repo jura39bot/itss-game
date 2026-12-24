@@ -12,7 +12,7 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 ## Unix Flipper (`flipper/`)
 
-**FR** Flipper : rampes, orbites, cinq missions, un serveur Windows à faire planter pour la multibille, jackpots, ROOT ACCESS, tilt et records à trois lettres. Maj gauche, Maj droite, Espace. **EN** Pinball: ramps, orbits, five missions, a Windows server to crash for multiball, jackpots, ROOT ACCESS, tilt and three-letter high scores. Left Shift, right Shift, Space. https://jura39bot.github.io/itss-game/flipper/
+**FR** Flipper : mises à niveau Ubuntu de 18.04 à 26.04 LTS (nouveau décor, mascotte et cadeau à chaque version), rampes, orbites, douze missions, tunnel ssh, lots mystère, mode vidéo, pingouins perdus, un serveur Windows à faire planter pour la multibille, jackpots, ROOT ACCESS, tilt et records à trois lettres. Maj gauche, Maj droite, Espace. **EN** Pinball: Ubuntu upgrades from 18.04 to 26.04 LTS (new scenery, mascot and gift with each release), ramps, orbits, twelve missions, ssh tunnel, mystery prizes, video mode, lost penguins, a Windows server to crash for multiball, jackpots, ROOT ACCESS, tilt and three-letter high scores. Left Shift, right Shift, Space. https://jura39bot.github.io/itss-game/flipper/
 
 ## Arkanux (`arkanoid/`)
 
