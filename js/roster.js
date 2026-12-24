@@ -47,3 +47,7 @@ export const ROSTER = [
 ];
 export const byId = id => ROSTER.find(p => p.id === id);
 export const ROLES = ['gk', 'def', 'mid', 'att', 'att'];
+export const INSULTS = {
+  fr: ['Espèce de fichier temporaire !', 'Retourne sur Vista !', 'T\'as été codé en VBA !', 'Face de pop-up !', 'Même Clippy joue mieux !', 'Ton uptime fait pitié !', 'Vieux driver d\'imprimante !', 'Tu pues le Java 6 !', 'Sac à cookies !', 'Va te faire défragmenter !', 'T\'es un ticket sans réponse !', 'Ta mère est en RAID 0 !'],
+  en: ['You temporary file!', 'Go back to Vista!', 'You were written in VBA!', 'Pop-up face!', 'Clippy plays better!', 'Your uptime is a joke!', 'You old printer driver!', 'You smell like Java 6!', 'Bag of cookies!', 'Go defrag yourself!', 'You unanswered ticket!', 'Your mum runs RAID 0!'],
+};

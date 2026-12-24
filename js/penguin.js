@@ -77,9 +77,10 @@ export function buildPenguin(id, team) {
   const sleeve = team === undefined ? m.a : mat(TEAM[team].main); mats.push(sleeve);
   const wound = new THREE.Group(), tape = mat('#fff6ea', { roughness: .95, clearcoat: 0 }), red = mat('#c4121f', { roughness: .25 }); wound.visible = false; head.add(wound);
   add(wound, new THREE.TorusGeometry(.565, .05, 8, 30), tape, [0, .02, 0], [1.03, .97, 1.8], [1.2, .35, 0]); for (const [x, y, z, q] of [[-.33, .3, .4, .11], [-.36, .16, .44, .06], [.3, -.28, .42, .07]]) add(wound, S(q, 12, 8), red, [x, y, z], [1, 1.2, .45]); for (const [x, y, z, q] of [[.25, .75, .6, .1], [.12, .6, .68, .06], [-.3, .5, .62, .08]]) { const o = add(body, S(q, 12, 8), red, [x, y + .12, z * fat], [1, 1.5, .3]); o.visible = false; (wound.userData.spots ??= []).push(o); }
+  const goo = new THREE.Group(), slime = mat('#a6e22e', { roughness: .1, transparent: true, opacity: .9 }); goo.visible = false; head.add(goo); for (const [x, y, q, v] of [[-.12, .28, .17, 1], [.1, .2, .11, 1.6], [-.2, .06, .08, 2.4]]) add(goo, S(q, 14, 10), slime, [x, y, .56], [1, v, .4]);
   const wing = s => { const g = new THREE.Group(); g.position.set(s * .5 * fat, 1.08, 0); add(g, S(.3, 18, 14), mats[3] === hm ? mat(BLACK) : black, [s * .1, -.34, 0], [.32, 1.35, .75]); add(g, S(.22, 16, 12), sleeve, [s * .05, -.06, 0], [.7, .9, 1]); body.add(g); return g; };
   const foot = s => { const g = new THREE.Group(); g.position.set(s * .28, .1, .08); for (const a of [-.4, 0, .4]) add(g, S(.14, 12, 10), orange, [Math.sin(a) * .22, 0, .1 + Math.cos(a) * .2], [.75, .55, 1.6], [0, a, 0]); add(g, S(.16, 12, 10), orange, [0, .02, .05], [1, .7, 1.1]); root.add(g); return g; };
-  root.userData = { id, body, head, eyes, wl: wing(-1), wr: wing(1), fl: foot(-1), fr: foot(1), mats, wound, prop: head.userData.prop };
+  root.userData = { id, body, head, eyes, wl: wing(-1), wr: wing(1), fl: foot(-1), fr: foot(1), mats, wound, goo, prop: head.userData.prop };
   return root;
 }
 // Optional Tripo models: list ids in assets/models/manifest.json and put <id>.glb beside it.
@@ -106,6 +107,7 @@ export function animate(g, a) {
   else if (a.joy) { py = Math.abs(Math.sin(t * 7 + a.joy)) * .8; rz = Math.sin(t * 7) * .15; sy = 1 + Math.sin(t * 14) * .06; } else if (a.kind === 'dazed' && a.stun > 0) { rz = Math.sin(t * 9) * .22; } else if (froze) { rx = 0; rz = .12; py = 0; }
   if (a.limp && !down && !a.slide) rz += Math.max(0, Math.sin(ph)) * .3 * run;
   if (u.wound && u.wound.visible !== !!a.limp) { u.wound.visible = !!a.limp; for (const o of u.wound.userData.spots) o.visible = !!a.limp; }
+  if (u.goo) u.goo.visible = !!a.goo;
   if (down && a.air > .3) b.rotation.x = rx; else lerp(b.rotation, 'x', rx); lerp(b.rotation, 'z', rz); lerp(b.position, 'y', py); b.scale.y = sy;
   if (u.wl) {
     const flap = a.joy || down && a.air > .3 ? Math.sin(t * 24) * .6 + 1.5 : a.slide ? 1.3 : .18 + run * (.45 + Math.sin(ph * 2) * .2); lerp(u.wl.rotation, 'z', -flap, .4); lerp(u.wr.rotation, 'z', flap, .4);
