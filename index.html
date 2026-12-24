@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>OS Penguin Soccer</title>
+<meta name="description" content="Football arcade 5 contre 5 dans une salle serveur : dix pingouins, dix systèmes d'exploitation. Arcade 5-a-side football in a server room.">
+<meta property="og:title" content="OS Penguin Soccer"><meta property="og:description" content="Ubuntu, Debian, Solaris, AIX, HP-UX, SUSE, Red Hat, Arch, FreeBSD... et Windows."><meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#14505c">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="OS Penguin Soccer"></canvas>
+<div id="world" aria-hidden="true"></div>
+
+<section id="load" class="screen"><h1 class="logo"><span>OS Penguin</span><span>Soccer</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+
+<section id="title" class="screen">
+  <div class="menu"><h1 class="logo"><span>OS Penguin</span><span>Soccer</span></h1><p class="tag" data-t="tagline"></p>
+    <button id="bPlay" class="big" data-t="play"></button><button id="bTwo" data-t="two"></button><button id="bPlayers" data-t="players"></button><button id="bHelp" data-t="help"></button></div>
+</section>
+
+<section id="select" class="screen">
+  <header><button class="back alt" data-t="back"></button><div><h2 data-t="pick"></h2><p id="pickHelp"></p></div></header>
+  <aside id="card"></aside>
+  <div class="dock"><div id="grid"></div>
+    <div class="opts"><div class="seg" id="diff" role="group"></div><div class="seg" id="dur" role="group"></div><button id="bAuto" class="alt" data-t="auto"></button><button id="bKick" class="big" data-t="kickoff"></button></div></div>
+</section>
+
+<section id="players" class="screen scroll"><header><button class="back alt" data-t="back"></button><h2 data-t="players"></h2></header><div id="cards"></div></section>
+<section id="help" class="screen scroll"><header><button class="back alt" data-t="back"></button><h2 data-t="help"></h2></header><div id="helpBody"></div></section>
+
+<section id="hud">
+  <div id="score"><b id="nA"></b><strong id="sA">0</strong><time id="clock">2:00</time><strong id="sB">0</strong><b id="nB"></b></div>
+  <div class="me" id="me0"></div><div class="me r" id="me1"></div><div id="log" role="log"></div><div id="banner" aria-live="polite"></div>
+  <div id="touch"><div id="stick"><i></i></div><div id="btns"><button data-k="item" data-t="bObj"></button><button data-k="special" data-t="bPow"></button><button data-k="pass" data-t="bPasse"></button><button data-k="shoot" data-t="bTir"></button></div></div>
+</section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bQuit" class="alt" data-t="quit"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+
+<nav id="sys"><button id="bPause" class="alt" aria-label="Pause">II</button><button id="bMute" class="alt" data-t="sound" aria-pressed="false"></button><button id="bLang" class="alt" data-t="lang"></button></nav>
+<div id="rotate"><p data-t="rotate"></p></div>
+<noscript>JavaScript required / JavaScript requis</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

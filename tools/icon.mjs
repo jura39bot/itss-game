@@ -1,0 +1,4 @@
+// Writes assets/icon.png and assets/og.jpg from the running game.
+import * as P from 'puppeteer-core'; import fs from 'fs'; const p = P.default?.launch ? P.default : P;
+const b = await p.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--use-angle=gl-egl', '--ignore-gpu-blocklist', '--enable-gpu'] }), g = await b.newPage(); await g.setViewport({ width: 1200, height: 630 }); await g.goto('http://127.0.0.1:8931/'); await g.waitForFunction(() => window.__itss?.screen === 'title'); await new Promise(r => setTimeout(r, 4500));
+await g.addStyleTag({ content: '.menu button,.tag,#sys{display:none!important}' }); await g.screenshot({ path: '../assets/og.jpg', type: 'jpeg', quality: 86 }); await g.evaluate(() => __itss.show('select')); fs.writeFileSync('../assets/icon.png', Buffer.from((await g.$eval('.slot[data-id=ubuntu] img', i => i.src)).split(',')[1], 'base64')); await b.close();
