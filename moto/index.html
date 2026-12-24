@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>OS Penguin Rash</title>
+<meta name="description" content="Course de motos et bagarre entre pingouins : poing, pied, batte de baseball, barre à mine. Penguins, motorbikes and crowbars.">
+<meta property="og:title" content="OS Penguin Rash"><meta property="og:description" content="Dix pingouins, cinq routes, aucune assurance."><meta property="og:image" content="../assets/moto.jpg">
+<meta name="theme-color" content="#14505c">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="css/moto.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="OS Penguin Rash"></canvas><div id="flash"></div>
+
+<section id="load" class="screen"><h1 class="logo"><span>OS Penguin</span><span>Rash</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS Penguin</span><span>Rash</span></h1><p class="tag" data-t="m_tag"></p>
+  <button id="bPlay" class="big" data-t="m_ride"></button><button id="bHelp" data-t="keys"></button><a class="btn" href="../" data-t="m_foot"></a></div></section>
+
+<section id="select" class="screen">
+  <header><button class="back alt" data-t="back"></button><div><h2 data-t="m_garage"></h2><p><span data-t="m_cash"></span> <b id="cash"></b></p></div></header>
+  <aside id="card"></aside>
+  <div class="dock"><div class="opts"><div class="seg" id="bikes"></div></div><div id="grid"></div>
+    <div class="opts"><div class="seg" id="tracks"></div><div class="seg" id="level"></div><button id="bGo" class="big" data-t="m_go"></button></div></div>
+</section>
+
+<section id="hud">
+  <div id="pos"><b></b><small></small></div><div id="prog"><i></i></div><time id="time"></time>
+  <div id="foe"><b></b><div class="g"><i></i></div></div>
+  <div class="me"><img alt=""><div><small data-t="pilotHp"></small><div class="g hp"><i></i></div><small data-t="bikeHp"></small><div class="g bk"><i></i></div><small data-t="nitro"></small><div class="g ni"><i></i></div></div><div id="arm"><b></b><small></small></div></div>
+  <div id="speed"><b></b><small>km/h</small><em></em></div>
+  <div id="hints"></div><div id="msgs"></div><div id="banner"></div>
+  <div id="pad"><div class="l"><button data-k="left" aria-label="Gauche">◀</button><button data-k="right" aria-label="Droite">▶</button></div><div class="r"><button data-k="brake" data-t="bBrake"></button><button data-k="swap" data-t="kSwapArm"></button><button data-k="nitro" data-t="kNitro"></button><button data-k="kick" data-t="kKick"></button><button data-k="fist" data-t="kFist"></button><button data-k="arm" data-t="kArm"></button></div></div>
+</section>
+
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bAgain0" data-t="again"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="m_garage"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

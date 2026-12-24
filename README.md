@@ -6,6 +6,14 @@
 
 Jouer / Play: https://jura39bot.github.io/itss-game/
 
+## OS Penguin Rash (`moto/`)
+
+**FR** Course de motos et bagarre sur cinq routes : poing, pied, batte de baseball, barre à mine, vol d'arme, circulation, police, garage. **EN** Motorbike racing and brawling on five roads: fists, kicks, baseball bat, crowbar, weapon stealing, traffic, police, garage.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/moto/
+
+Tests: `node tools/moto-play.mjs`, `node tools/moto-balance.mjs`. Hommage à Road Rash, sans lien avec Electronic Arts. / A tribute to Road Rash, not affiliated with Electronic Arts.
+
 ## Lancer en local / Run locally
 
     python3 -m http.server 8000

@@ -24,3 +24,9 @@ export const sfx = {
   goal() { swell(.4, 2); [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { tone(f, .2, { v: .2, at: ac?.currentTime + i * .1 }); tone(f / 2, .2, { type: 'triangle', v: .3, at: ac?.currentTime + i * .1 }); }); }, crate() { [880, 1174].forEach((f, i) => tone(f, .1, { v: .1, at: ac?.currentTime + i * .09 })); }, pick() { [660, 880, 1320].forEach((f, i) => tone(f, .09, { v: .16, at: ac?.currentTime + i * .06 })); },
   special() { [220, 330, 440, 660, 880].forEach((f, i) => tone(f, .14, { type: 'sawtooth', v: .13, at: ac?.currentTime + i * .045 })); }, crash() { [392, 311, 233].forEach((f, i) => tone(f, .22, { type: 'triangle', v: .35, at: ac?.currentTime + i * .17 })); }, click() { tone(700, .05, { v: .1, to: 900 }); },
 };
+// ---- motorbike sounds
+let eng; export function engine(rev, vol) { // rev 0..1.3, vol 0 stops it
+  if (!ac) return; if (!eng) { if (!vol) return; const f = ac.createBiquadFilter(), g = ac.createGain(), o = [1, .5, 1.01].map((k, i) => { const q = ac.createOscillator(); q.type = i === 1 ? 'square' : 'sawtooth'; q.connect(f); q.start(); return [q, k]; }); f.type = 'lowpass'; g.gain.value = 0; f.connect(g).connect(master); eng = { f, g, o }; }
+  const t = ac.currentTime; for (const [q, k] of eng.o) q.frequency.setTargetAtTime((46 + rev * 105) * k, t, .04); eng.f.frequency.setTargetAtTime(260 + rev * 900, t, .05); eng.g.gain.setTargetAtTime(vol, t, .06);
+}
+Object.assign(sfx, { siren() { tone(620, .3, { type: 'triangle', to: 900, v: .1 }); tone(900, .3, { type: 'triangle', to: 620, v: .1, at: ac?.currentTime + .3 }); }, whoosh() { hiss(.16, { f: 900, to: 2600, v: .3 }); }, clang() { for (const f of [540, 1210, 2050]) tone(f, .22, { type: 'triangle', v: .16 }); hiss(.08, { f: 1500, v: .6 }); }, nitro() { hiss(.9, { type: 'lowpass', f: 600, to: 4200, v: .45 }); }, horn() { tone(330, .4, { type: 'sawtooth', v: .1 }); tone(415, .4, { type: 'sawtooth', v: .1 }); } });

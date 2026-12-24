@@ -1,6 +1,6 @@
 const D = {
   fr: {
-    tagline: 'Dix systèmes, un ballon, zéro sauvegarde.', play: 'Jouer', two: '2 joueurs', players: 'Les joueurs', help: 'Comment jouer', loading: 'Démarrage des serveurs',
+    tagline: 'Dix systèmes, un ballon, zéro sauvegarde.', play: 'Jouer', two: '2 joueurs', players: 'Les joueurs', help: 'Comment jouer', moto: 'Jeu de moto', loading: 'Démarrage des serveurs',
     speed: 'Vitesse', shot: 'Frappe', pass: 'Passe', defense: 'Défense', uptime: 'Stabilité', chaos: 'Chaos',
     gk: 'Gardien', def: 'Défenseur', mid: 'Milieu', att: 'Attaquant', back: 'Retour', kickoff: 'Coup d\'envoi',
     pick: 'Compose ton cinq', pickHelp: 'Clique sur un joueur pour le prendre ou le rendre. Les cinq autres jouent contre toi.', pickHelp2: 'Le joueur 1 compose son équipe, le joueur 2 prend les cinq autres.', auto: 'Au hasard', add: 'Prendre', remove: 'Rendre', special: 'Pouvoir',
@@ -20,7 +20,7 @@ const D = {
     webgl: 'Ce jeu a besoin de WebGL. Active l\'accélération graphique ou essaie un autre navigateur.',
   },
   en: {
-    tagline: 'Ten systems, one ball, zero backups.', play: 'Play', two: '2 players', players: 'The players', help: 'How to play', loading: 'Booting the servers',
+    tagline: 'Ten systems, one ball, zero backups.', play: 'Play', two: '2 players', players: 'The players', help: 'How to play', moto: 'Motorbike game', loading: 'Booting the servers',
     speed: 'Speed', shot: 'Shot', pass: 'Pass', defense: 'Defence', uptime: 'Stability', chaos: 'Chaos',
     gk: 'Goalkeeper', def: 'Defender', mid: 'Midfielder', att: 'Forward', back: 'Back', kickoff: 'Kick off',
     pick: 'Pick your five', pickHelp: 'Click a player to take or return them. The other five play against you.', pickHelp2: 'Player 1 picks a team, player 2 gets the other five.', auto: 'Random', add: 'Take', remove: 'Return', special: 'Power',
@@ -40,8 +40,9 @@ const D = {
     webgl: 'This game needs WebGL. Turn on graphics acceleration or try another browser.',
   },
 };
+export const extend = o => { for (const l in o) Object.assign(D[l], o[l]); }; // other games add their own texts
 const mem = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-export let lang = mem.get('itss-lang') || (/^fr/i.test(navigator.language || '') ? 'fr' : 'en');
+export let lang = mem.get('itss-lang') || (/^fr/i.test(globalThis.navigator?.language || '') ? 'fr' : 'en');
 export const t = (k, v = {}) => (D[lang][k] ?? k).replace(/\{(\w)\}/g, (_, x) => v[x] ?? '');
 export function setLang(l) { lang = l; mem.set('itss-lang', l); apply(); }
 export function apply() {
