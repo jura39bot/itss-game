@@ -32,7 +32,7 @@ export function picture(R, { glow = .55, from = 1.12, ao = .75, radius = .55, vi
   return { set(o) { for (const k in o) k === 'glow' ? mOut.uniforms.glow.value = o[k] / N * 2.2 : k === 'from' ? from = o[k] : mOut.uniforms[k].value = o[k]; },
     render(scene, camera) {
       R.info.reset(); size(); const sm = R.shadowMap.autoUpdate; R.setRenderTarget(rt); R.render(scene, camera); R.shadowMap.autoUpdate = false; mOut.uniforms.ex.value = R.toneMappingExposure;
-      if (useAO) { const q = mAO.uniforms; q.pi.value.copy(camera.projectionMatrixInverse); q.px.value.set(1 / W, 1 / Hh); q.pj.value = camera.projectionMatrix.elements[0] / 2; pass(mAO, aoA); mBlur.uniforms.t.value = aoA.texture; mBlur.uniforms.px.value.set(1 / aoA.width, 1 / aoA.height); pass(mBlur, aoB); }
+      if (useAO && mOut.uniforms.ao.value > 0) { const q = mAO.uniforms; q.pi.value.copy(camera.projectionMatrixInverse); q.px.value.set(1 / W, 1 / Hh); q.pj.value = camera.projectionMatrix.elements[0] / 2; pass(mAO, aoA); mBlur.uniforms.t.value = aoA.texture; mBlur.uniforms.px.value.set(1 / aoA.width, 1 / aoA.height); pass(mBlur, aoB); }
       let s = rt; for (let i = 0; i < N; i++) { const q = mDown.uniforms; q.t.value = s.texture; q.px.value.set(1 / s.width, 1 / s.height); q.from.value = i ? 0 : from; pass(mDown, down[i]); s = down[i]; }
       for (let i = N - 2; i >= 0; i--) { const q = mUp.uniforms; q.t.value = s.texture; q.b.value = down[i].texture; q.px.value.set(1 / s.width, 1 / s.height); pass(mUp, up[i]); s = up[i]; }
       pass(mOut, null); R.shadowMap.autoUpdate = sm;

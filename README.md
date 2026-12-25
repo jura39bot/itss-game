@@ -16,6 +16,14 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec ses éditeurs. / A tribute to Fighting Force, not affiliated with its publishers.
 
+## Penguin Home (`maison/`)
+
+**FR** Dessine ta maison sur un plan 2D avec la vue 3D en direct, meuble-la avec 1 654 objets, douze cuisines complètes en quatorze finitions et vingt balustrades et clôtures, puis visite la maison et le jardin avec un pingouin : portes, tiroirs, lampes, escaliers, piscine, jour et nuit. Sauvegarde automatique, fichier, lien à partager, photo. **EN** Draw a house on a 2D plan with a live 3D view, furnish it with 1,654 objects, twelve complete kitchens in fourteen finishes and twenty railings and fences, then walk through the house and garden as a penguin: doors, drawers, lamps, stairs, pool, day and night. Autosave, file, share link, photo. https://jura39bot.github.io/itss-game/maison/
+
+1 510 modèles viennent des bibliothèques libres de Sweet Home 3D (Licence Art Libre, CC-BY, CC0) : auteurs et licences dans `maison/CREDITS.md` et `maison/licences/`. Projet sans lien avec Sweet Home 3D. / 1,510 models come from the free Sweet Home 3D libraries (Free Art License, CC-BY, CC0): authors and licences in `maison/CREDITS.md` and `maison/licences/`. Not affiliated with Sweet Home 3D.
+
+Tests: `node tools/maison-play.mjs`. Vignettes / icons: `node tools/maison-icons.mjs`.
+
 ## Unix Flipper (`flipper/`)
 
 **FR** Flipper : mises à niveau Ubuntu de 18.04 à 26.04 LTS (nouveau décor, mascotte et cadeau à chaque version), rampes, orbites, douze missions, tunnel ssh, lots mystère, mode vidéo, pingouins perdus, un serveur Windows à faire planter pour la multibille, jackpots, ROOT ACCESS, tilt et records à trois lettres. Maj gauche, Maj droite, Espace. **EN** Pinball: Ubuntu upgrades from 18.04 to 26.04 LTS (new scenery, mascot and gift with each release), ramps, orbits, twelve missions, ssh tunnel, mystery prizes, video mode, lost penguins, a Windows server to crash for multiball, jackpots, ROOT ACCESS, tilt and three-letter high scores. Left Shift, right Shift, Space. https://jura39bot.github.io/itss-game/flipper/
