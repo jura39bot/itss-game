@@ -16,6 +16,14 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec ses éditeurs. / A tribute to Fighting Force, not affiliated with its publishers.
 
+## Penguin Stunts (`stunts/`)
+
+**FR** Simulation de conduite : pneus, suspension et boîte de vitesses calculés 240 fois par seconde, automatique ou manuelle, frein à main, trois niveaux d'aide. Huit voitures, huit circuits (bitume, terre, glace, pavés, loopings, vrilles, tremplins, tubes, ponts), des adversaires et du trafic en face. Trois accidents et la course recommence. L'éditeur construit un circuit en 3D, le ferme tout seul et le partage par un lien. **EN** Driving simulation with automatic or manual gearbox, handbrake and three levels of help. Eight cars, eight circuits (asphalt, dirt, ice, cobbles, loops, corkscrews, jumps, pipes, bridges), rivals and oncoming traffic. Three crashes and the race starts again. The editor builds a circuit in 3D, closes it by itself and shares it with a link.
+
+Hommage à Stunts / 4D Sports Driving (1990), sans lien avec ses auteurs. Les voitures viennent des bibliothèques libres du jeu de la maison : auteurs et licences dans `maison/CREDITS.md`. / A tribute to Stunts / 4D Sports Driving (1990), not affiliated with its authors. Car models come from the free libraries of the house game: authors and licences in `maison/CREDITS.md`.
+
+Tests: `GPU=gl-egl node tools/stunts-play.mjs http://127.0.0.1:8931/stunts/ [race race2 race3 edit rules phone fps]`.
+
 ## Penguin Home (`maison/`)
 
 **FR** Dessine ta maison sur un plan 2D avec la vue 3D en direct, meuble-la avec 1 654 objets, douze cuisines complètes en quatorze finitions et vingt balustrades et clôtures, puis visite la maison et le jardin avec un pingouin : portes, tiroirs, lampes, escaliers, piscine, jour et nuit. Sauvegarde automatique, fichier, lien à partager, photo. **EN** Draw a house on a 2D plan with a live 3D view, furnish it with 1,654 objects, twelve complete kitchens in fourteen finishes and twenty railings and fences, then walk through the house and garden as a penguin: doors, drawers, lamps, stairs, pool, day and night. Autosave, file, share link, photo. https://jura39bot.github.io/itss-game/maison/

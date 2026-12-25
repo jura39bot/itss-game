@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Penguin Stunts</title>
+<meta name="description" content="Voitures, loopings, tremplins et ponts : une simulation de conduite avec éditeur de circuits. Cars, loops, jumps and bridges: a driving simulation with a circuit editor.">
+<meta property="og:title" content="Penguin Stunts"><meta property="og:description" content="Voitures, loopings, tremplins et ponts : une simulation de conduite avec éditeur de circuits. Cars, loops, jumps and bridges: a driving simulation with a circuit editor."><meta property="og:image" content="../assets/stunts.jpg">
+<meta name="theme-color" content="#14505c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/stunts.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="Penguin Stunts"></canvas><div id="flash"></div>
+<section id="load" class="screen"><h1 class="logo"><span>Penguin</span><span>Stunts</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Penguin</span><span>Stunts</span></h1><p class="tag" data-t="c_tag"></p><button id="bRace" class="big" data-t="c_race"></button><button id="bEdit" data-t="c_edit"></button><button id="bHelp" data-t="keys"></button></div></section>
+<section id="garage" class="screen"><div class="gtop"><button id="bBackG" class="alt" data-t="back"></button><h2 data-t="c_garage"></h2></div><div class="gmid"><aside id="carcard"></aside><aside id="look"></aside></div><div class="gbot"><div id="tracks"></div><div class="gopt"><div id="opts"></div><div class="row"><button id="bEditT" data-t="e_copy"></button><button id="bGo" class="big" data-t="c_go"></button></div></div></div></section>
+<section id="edit" class="screen"></section>
+<section id="hud"><div id="race1"><div id="posn"></div><div id="lapn"></div><div id="tm"></div><div id="bs"></div></div><div id="acc"></div><canvas id="mini" width="260" height="260"></canvas><canvas id="inst" width="300" height="300"></canvas><div id="wrong" hidden data-t="c_wrong"></div><div id="rwd" hidden data-t="c_rw"></div><div id="msgs"></div><div id="banner"></div>
+<div id="pad"><div id="steer"><i>‹</i><i>›</i></div><div class="r drive"><button data-k="rw" data-t="t_rw"></button><button data-k="cam" data-t="t_cam"></button><button data-k="dn">−</button><button data-k="up">+</button><button data-k="hb" data-t="t_hand"></button><button data-k="brk" data-t="t_brake"></button><button data-k="thr" data-t="t_gas"></button></div></div></section>
+<section id="replay"><button id="bSkip" class="big" data-t="c_skip"></button></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="kbody"></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bAgain" data-t="c_paused"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="back"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
