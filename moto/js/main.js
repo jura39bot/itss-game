@@ -1,6 +1,7 @@
 // Penguin Rash: rendering, input, garage and screens. The race itself lives in sim.js.
 import { TOUCH, steer } from '../../js/touch.js';
 import * as THREE from 'three';
+import { picture } from '../../js/post.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROSTER, byId, INSULTS } from '../../js/roster.js';
 import { t, lang, setLang, apply, store } from '../../js/i18n.js';
@@ -14,8 +15,8 @@ import { World, makeBike, makeWeapon, makeCar, makePost, makeGnu, makeItem, canv
 
 const $ = id => document.getElementById(id), $$ = q => document.querySelector(q), body = document.body, sfx = audio.sfx, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp, pick = a => a[Math.random() * a.length | 0], money = n => lang === 'fr' ? `${n} $` : `$${n}`;
-let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { $$('#load p').textContent = t('webgl'); throw e; }
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .95;
+let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' }); } catch (e) { $$('#load p').textContent = t('webgl'); throw e; }
+const post = picture(R, { glow: .5, radius: .5, ao: .6, vig: .16 }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .95;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .3, 1300); scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const hemi = new THREE.HemisphereLight('#fff', '#888', 1), sun = new THREE.DirectionalLight('#fff', 2.4); sun.castShadow = true; sun.shadow.mapSize.setScalar(TOUCH ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 34, bottom: -26, far: 110 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05; scene.add(hemi, sun, sun.target);
 let dpr = Math.min(devicePixelRatio, TOUCH ? 1.5 : 2); const resize = () => { R.setPixelRatio(dpr); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', resize);
@@ -37,7 +38,7 @@ function spark(n, p, cols, { v = 5, size = .16, life = .7, up = 4, dir, g = 13 }
 const tagTex = (txt, col) => canvasTex(256, 64, g => { g.font = '40px "Lilita One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 11; g.strokeStyle = '#0c2429'; g.fillStyle = col; g.strokeText(txt, 128, 32); g.fillText(txt, 128, 32); });
 const hpB = new THREE.SpriteMaterial({ color: '#0c2429', depthTest: false }), hpF = ['#3dff8b', '#ffb020', '#ff4a4a'].map(c => new THREE.SpriteMaterial({ color: c, depthTest: false, toneMapped: false }));
 const pens = {}, copPens = [];
-function penFor(r) { if (r.id !== 'cop') return pens[r.id] ??= makePenguin(r.id); let p = copPens.find(p => !p.parent); if (!p) { p = makePenguin('hpux'); for (const [i, c] of [[0, '#1c2f6e'], [2, '#6f86d8']]) p.userData.mats[i].color.set(c); copPens.push(p); } return p; }
+function penFor(r) { if (r.id !== 'cop') return pens[r.id] ??= makePenguin(r.id); let p = copPens.find(p => !p.parent); if (!p) { p = makePenguin('hpux', undefined, { c1: '#2f4fa8', c2: '#e8eefc' }); copPens.push(p); } return p; }
 function view(r) {
   const g = new THREE.Group(), lean = new THREE.Group(), tier = r.cop ? 2 : Math.max(0, BIKES.indexOf(r.B)), bike = makeBike(tier, r.cop ? '#f3fbfa' : r.me ? BIKES[tier].color : byId(r.id).c1, r.cop), pen = penFor(r); g.rotation.order = 'YXZ'; bike.rotation.order = 'YXZ'; pen.scale.setScalar(.74); lean.scale.setScalar(1.12); g.add(lean); lean.add(bike, pen); scene.add(g);
   const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(r.cop ? 'Police' : byId(r.id).name, r.cop ? '#8fb4ff' : '#fff'), depthTest: false, transparent: true })), hb = new THREE.Sprite(hpB), hf = new THREE.Sprite(hpF[0]); tag.scale.set(2.2, .55, 1); hb.scale.set(1.2, .17, 1); hb.renderOrder = 5; hf.renderOrder = tag.renderOrder = 6; g.add(tag, hb, hf); tag.visible = hb.visible = hf.visible = false;
@@ -51,6 +52,7 @@ function pose(v, now, dt) {
   v.spin += r.v * dt / .46; bike.userData.wf.rotation.x = bike.userData.wb.rotation.x = v.spin; if (bike.userData.be) bike.userData.be.forEach((b, i) => { b.visible = (now * 7 + i | 0) % 2 === 0; });
   const a = r.atk, held = r.arms[0]?.k, side = a?.side || 1, near = side > 0 ? u.wl : u.wr, far = side > 0 ? u.wr : u.wl, sg = side > 0 ? -1 : 1;
   for (const k in v.arms) v.arms[k].visible = false; if (held && ride) { const w = v.arms[held] ??= makeWeapon(held); (a && a.k === held ? near : u.wl).add(w); w.visible = true; w.position.set(0, -.72, 0); w.rotation.set(a && a.k === held ? 0 : 2.3, 0, 0); }
+  
   if (ride) {
     pen.position.set(0, .82, -.42); u.body.rotation.set(.42 + (r.boost ? .22 : 0), 0, 0); u.body.position.set(0, 0, 0); u.body.scale.y = 1 + Math.sin(now * 30 + r.key) * .006 * Math.min(1, r.v / 20); u.head.rotation.set(-.32, 0, 0);
     for (const w of [u.wl, u.wr]) { w.rotation.set(-1.25, 0, w === u.wl ? -.12 : .12); w.scale.y = 1; } u.fl.visible = u.fr.visible = true; u.fl.rotation.set(.1, 0, 0); u.fr.rotation.set(.1, 0, 0); u.fl.position.set(-.5, -.42, .34); u.fr.position.set(.5, -.42, .34);
@@ -173,7 +175,7 @@ function frame(ts) {
   if (race.phase !== 'show' && screen !== 'end') { const I = screen === 'race' ? input() : {}, n = Math.max(1, Math.ceil(dt * 60 - .2)); for (let i = 0; i < n; i++) { race.step(dt / n, I); I.fist = I.kick = I.arm = I.swap = I.insult = false; } events(); }
   if (screen === 'race') { hud(); const m = race.me; audio.engine(m.state === 'ride' ? .15 + (m.v % 17) / 17 * .45 + m.v / 90 : .1, m.state === 'ride' ? .055 + (m.boost ? .03 : 0) : .02); if (race.riders.some(r => r.cop && r.life > 0 && Math.abs(r.s - m.s) < 90) && now - sirenT > .62) { sirenT = now; sfx.siren(); } const f = $('flash'); if (f.style.opacity > 0) f.style.opacity = Math.max(0, f.style.opacity - dt * 1.6); }
   while (msgs[0]?.t < now) msgs.shift().e.remove(); if (banT && now > banT) { $('banner').innerHTML = ''; banT = 0; }
-  draw(dt); camera(dt); R.render(scene, cam);
+  draw(dt); camera(dt); post.render(scene, cam);
   fpsT += real; if (++fpsN === 90) { if (fpsT / 90 > .027 && dpr > .7 && screen === 'race') { dpr = Math.max(.7, dpr * .8); resize(); } fpsT = fpsN = 0; }
 }
 let sirenT = 0; hints(); await bar(85); save.track = Math.min(save.track, save.open - 1); start(true); await bar(100); show('title'); requestAnimationFrame(frame);

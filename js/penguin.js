@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { ROSTER } from './roster.js';
+import { rim } from './post.js';
+import { bend } from './rig.js';
 
-const S = (r, a = 24, b = 18) => new THREE.SphereGeometry(r, a, b);
-const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .38, clearcoat: .6, clearcoatRoughness: .3, ...o });
+const S = (r, a = 16, b = 11) => new THREE.SphereGeometry(r, a, b);
+const mat = (color, o = {}) => { const { clearcoat, ...q } = o; return rim(new THREE.MeshStandardMaterial({ color, roughness: .36, ...q })); };
 const add = (g, geo, m, p = [0, 0, 0], s = [1, 1, 1], r = [0, 0, 0]) => { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.scale.set(...s); o.rotation.set(...r); o.castShadow = true; g.add(o); return o; };
 
 const BLACK = '#17191f';
@@ -37,21 +39,32 @@ function kit(d, team) {
   c.scale(own ? 1.75 : 1.5, own ? 1.75 : 1.5); c.fillStyle = c.strokeStyle = own ? '#fff' : d.c1;
   if (own && d.id === 'windows') c.fillRect(-37, -37, 74, 74); emblems[d.id](c, own); c.restore();
   // Number on the back, wrapped around the seam at u=0/1.
-  c.font = '900 170px "Lilita One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = own ? '#fff' : c2; const n = String(ROSTER.indexOf(d) + 1);
+  c.font = '900 170px "Lilita One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = own ? '#fff' : c2; const n = String(ROSTER.findIndex(q => q.id === d.id) + 1);
   c.fillText(n, 0, 238); c.fillText(n, w, 238);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return t;
 }
+const JY = [1.36 * (1 - 353 / 512), 1.36 * (1 - 114 / 512)]; // the jersey, from hem to collar
+const surf = f => { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; f(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
+const plume = (c, y0, y1, n) => { for (let i = 0; i < n; i++) { const x = Math.random() * 1024, y = y0 + Math.random() * (y1 - y0), l = 7 + Math.random() * 13, k = 70 + Math.random() * 130 | 0; c.strokeStyle = `rgb(${k},${k},${k})`; c.lineWidth = 1.5 + Math.random() * 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (Math.random() - .5) * 5, y + l); c.stroke(); } };
+const reliefT = surf(c => { c.fillStyle = '#808080'; c.fillRect(0, 0, 1024, 512); plume(c, 0, 512, 9000); c.fillStyle = 'rgba(128,128,128,.82)'; c.beginPath(); c.ellipse(512, 330, 190, 250, 0, 0, 7); c.fill(); c.fillStyle = '#909090'; c.fillRect(0, 114, 1024, 239); c.fillStyle = '#606060'; for (let y = 116; y < 352; y += 6) for (let x = (y / 6 & 1) * 4; x < 1024; x += 8) c.fillRect(x, y, 4, 3); c.fillStyle = '#c8c8c8'; c.fillRect(0, 126, 1024, 3); c.fillRect(0, 336, 1024, 3); });
+const roughT = surf(c => { c.fillStyle = 'rgb(0,120,0)'; c.fillRect(0, 0, 1024, 512); c.fillStyle = 'rgb(0,215,0)'; c.fillRect(0, 114, 1024, 239); c.fillStyle = 'rgb(0,190,0)'; c.beginPath(); c.ellipse(512, 330, 190, 250, 0, 0, 7); c.fill(); c.fillStyle = 'rgb(0,215,0)'; c.fillRect(0, 114, 1024, 239); });
+const furT = surf(c => { c.fillStyle = '#808080'; c.fillRect(0, 0, 1024, 512); plume(c, 0, 512, 10000); });
 const PROFILE = [[0, 0], [.36, .02], [.56, .12], [.68, .32], [.7, .52], [.64, .78], [.52, 1.0], [.43, 1.16], [.38, 1.28], [0, 1.36]].map(p => new THREE.Vector2(...p));
-const bodyGeo = new THREE.LatheGeometry(new THREE.SplineCurve(PROFILE).getPoints(30).map(p => new THREE.Vector2(Math.max(0, p.x), p.y)), 40);
+const bodyGeo = new THREE.LatheGeometry(new THREE.SplineCurve(PROFILE).getPoints(40).flatMap(p => { const on = p.y > JY[0] && p.y < JY[1], k = on ? .028 + .02 * Math.max(0, 1 - (p.y - JY[0]) / .07) + .012 * Math.max(0, 1 - (JY[1] - p.y) / .05) : 0; return [new THREE.Vector2(Math.max(0, p.x + k), p.y)]; }), 36);
 { // v by height so the kit texture is not stretched by the profile
   const u = bodyGeo.attributes.uv, p = bodyGeo.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) + .5, p.getY(i) / 1.36); }
-const headGeo = S(.56, 40, 28);
+const headGeo = S(.56, 32, 22);
 // The face mask is painted per pixel so its edge stays smooth.
 const faceTex = (() => { const w = 1024, h = 512, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), B = [23, 25, 31], F = [251, 250, 244], mix = v => Math.max(0, Math.min(1, v));
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const th = y / h * Math.PI, ph = x / w * Math.PI * 2, X = -Math.cos(ph) * Math.sin(th), Y = Math.cos(th), Z = Math.sin(ph) * Math.sin(th); const e = Math.min(((Math.abs(X) - .29) / .37) ** 2 + ((Y - .1) / .5) ** 2, (X / .52) ** 2 + ((Y + .35) / .44) ** 2), k = Z > 0 ? mix((1.03 - e) / .06) : 0, i = (y * w + x) * 4; for (let j = 0; j < 3; j++) im.data[i + j] = B[j] + (F[j] - B[j]) * k; im.data[i + 3] = 255; }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const th = y / h * Math.PI, ph = x / w * Math.PI * 2, X = -Math.cos(ph) * Math.sin(th), Y = Math.cos(th), Z = Math.sin(ph) * Math.sin(th); const e = Math.min(((Math.abs(X) - .29) / .37) ** 2 + ((Y - .1) / .5) ** 2, (X / .52) ** 2 + ((Y + .35) / .44) ** 2), k = Z > 0 ? mix((1.03 - e) / .06) : 0, i = (y * w + x) * 4; for (let j = 0; j < 3; j++) im.data[i + j] = (B[j] + (F[j] - B[j]) * k) * (1 - (Z > 0 ? k : 0) * [0, .3, .26][j] * Math.exp(-(((Math.abs(X) - .5) / .13) ** 2 + ((Y + .2) / .1) ** 2))); im.data[i + 3] = 255; }
   g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
 const orange = mat('#ff9b1a'), white = mat('#ffffff', { roughness: .15 }), black = mat('#101217', { roughness: .1 }), metal = mat('#c9d3d6', { metalness: .8, roughness: .3 });
 
+const irisM = ['#3a7bd5', '#6b4a2a', '#2f8f5a', '#8a4fd0'].map(c => mat(c, { roughness: .1 })), lidM = mat('#23262e', { roughness: .6, clearcoat: .1 }), beakD = mat('#e8740a'), mouth = mat('#5a1420'), cuffs = {};
+const beakG = bend(S(.23, 18, 12), v => { const k = Math.max(0, v.z / .23); v.x *= 1.12 - .62 * k * k; v.y = v.y * (.62 - .22 * k) - .05 * k * k; v.z *= 1.32; }), jawG = bend(S(.18, 14, 8), v => { const k = Math.max(0, v.z / .18); v.x *= 1.1 - .6 * k * k; v.y *= .38; v.z *= 1.25; });
+const wingG = bend(S(.3, 14, 14), v => { const k = (.3 - v.y) / .6; v.x *= .3 + .1 * (1 - k); v.z *= .92 - .3 * k * k; v.y *= 1.42; v.z -= .1 * k * k; v.x += .05 * Math.sin(k * 3); }), sleeveG = new THREE.LatheGeometry([[.02, .2], [.13, .18], [.2, .1], [.235, 0], [.245, -.12], [.25, -.2], [.262, -.215], [.262, -.24], [.24, -.245], [.2, -.2]].reverse().map(p => new THREE.Vector2(...p)), 18), cuffG = new THREE.TorusGeometry(.252, .022, 6, 20).rotateX(Math.PI / 2);
+const footG = (() => { const s = new THREE.Shape(); s.moveTo(-.1, -.1); s.bezierCurveTo(-.16, .05, -.2, .16, -.25, .27); s.bezierCurveTo(-.26, .37, -.15, .37, -.115, .28); s.bezierCurveTo(-.09, .3, -.085, .36, -.07, .39); s.bezierCurveTo(-.04, .46, .04, .46, .07, .39); s.bezierCurveTo(.085, .36, .09, .3, .115, .28); s.bezierCurveTo(.15, .37, .26, .37, .25, .27); s.bezierCurveTo(.2, .16, .16, .05, .1, -.1); s.bezierCurveTo(.06, -.17, -.06, -.17, -.1, -.1); const g = new THREE.ExtrudeGeometry(s, { depth: .03, bevelEnabled: true, bevelThickness: .045, bevelSize: .035, bevelSegments: 2, curveSegments: 5 }); g.rotateX(Math.PI / 2); g.scale(1, 1, -1); const q = g.index ? g.toNonIndexed() : g; const a = q.attributes.position; for (let i = 0; i < a.count; i += 3) { const t = [a.getX(i), a.getY(i), a.getZ(i)]; a.setXYZ(i, a.getX(i + 1), a.getY(i + 1), a.getZ(i + 1)); a.setXYZ(i + 1, ...t); } q.computeVertexNormals(); q.translate(0, -.0, 0); return q; })(), legG = new THREE.CylinderGeometry(.09, .11, .24, 14);
+const MOOD = { aix: -.18, freebsd: -.32, arch: -.22, windows: .3, hpux: .22, redhat: -.1, debian: .05 };
 const gear = {
   ubuntu(h, m) { add(h, new THREE.TorusGeometry(.545, .06, 12, 40), m.a, [0, .2, 0], [1, 1, 1.6], [Math.PI / 2, 0, 0]); for (const s of [-1, 1]) { add(h, new THREE.CylinderGeometry(.2, .2, .14, 24), m.b, [s * .58, 0, 0], [1, 1, 1], [0, 0, Math.PI / 2]); add(h, S(.1), m.a, [s * .67, 0, 0], [.4, 1, 1]); } add(h, new THREE.TorusGeometry(.6, .05, 10, 30, Math.PI), m.b); },
   debian(h, m, b) { const pts = []; for (let a = 0; a < 12; a += .3) pts.push(new THREE.Vector3(Math.cos(a) * a * .026, .82 + Math.sin(a) * a * .026, 0)); add(h, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .04, 8), m.a); add(h, new THREE.CylinderGeometry(.03, .03, .2), m.a, [0, .58, 0]); add(b, new THREE.TorusGeometry(.43, .11, 12, 30), m.a, [0, 1.16, 0], [1, 1, 1], [Math.PI / 2, 0, 0]); add(b, new THREE.BoxGeometry(.2, .5, .08), m.a, [.25, .92, .5], [1, 1, 1], [-.25, 0, .15]); },
@@ -65,39 +78,35 @@ const gear = {
   windows(h, m) { add(h, new THREE.SphereGeometry(.58, 30, 12, 0, 7, 0, 1.1), m.a, [0, .1, -.02]); add(h, new THREE.CylinderGeometry(.03, .03, .2), metal, [0, .74, 0]); const pr = new THREE.Group(); ['#ff5a3c', '#7cc62f', '#2f8fe8', '#ffc526'].forEach((k, i) => add(pr, new THREE.BoxGeometry(.38, .03, .13), mat(k), [Math.cos(i * 1.571) * .22, 0, Math.sin(i * 1.571) * .22], [1, 1, 1], [.25, -i * 1.571, 0])); pr.position.y = .84; h.add(pr); h.userData.prop = pr; add(h, new THREE.CylinderGeometry(.03, .03, .4), white, [.2, -.2, .66], [1, 1, 1], [1.2, 0, -.5]); add(h, S(.055), mat('#e23b3b'), [.3, -.12, .84]); for (const r of [.7, -.7]) add(h, new THREE.BoxGeometry(.3, .08, .03), mat('#f3c99a', { roughness: .9 }), [-.36, .36, .36], [1, 1, 1], [-.5, -.7, r]); },
 };
 
-export function buildPenguin(id, team) {
-  const d = ROSTER.find(r => r.id === id), root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+// all plain-coloured parts of one joint become a single mesh: ten penguins cost few draw calls
+const packs = {};
+function pack(g, key, m) {
+  const L = g.children.filter(o => o.isMesh && !o.userData.keep && !o.material.map && !o.material.transparent); if (!L.length) return; let geo = packs[key];
+  if (!geo) { const P = [], N = [], C = []; for (const o of L) { o.updateMatrix(); const q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); q.applyMatrix4(o.matrix); const c = o.material.color; for (const v of q.attributes.position.array) P.push(v); for (const v of q.attributes.normal.array) N.push(v); for (let i = q.attributes.position.count; i--;) C.push(c.r, c.g, c.b); } geo = packs[key] = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); }
+  for (const o of L) g.remove(o); const o = new THREE.Mesh(geo, m); o.castShadow = true; g.add(o);
+}
+export function buildPenguin(id, team, dress) { // dress: other colours, for the police
+  const d = { ...ROSTER.find(r => r.id === id), ...dress }, root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const m = { a: mat(d.c1), b: mat(d.c2) }, mats = [m.a, m.b], fat = id === 'aix' ? 1.14 : id === 'hpux' ? 1.08 : id === 'arch' ? .92 : 1;
-  const trunk = add(body, bodyGeo, mat('#fff', { map: kit(d, team) }), [0, .12, 0], [fat, 1, fat]); trunk.rotation.y = 0; mats.push(trunk.material);
+  const trunk = add(body, bodyGeo, mat('#fff', { map: kit(d, team), bumpMap: reliefT, bumpScale: 1.6, roughness: 1, roughnessMap: roughT, clearcoat: .12 }), [0, .12, 0], [fat, 1, fat]); trunk.rotation.y = 0; mats.push(trunk.material);
   const head = new THREE.Group(); head.position.set(0, 1.62, .02); body.add(head);
-  const hm = mat('#fff', { map: faceTex }); mats.push(hm); add(head, headGeo, hm, [0, 0, 0], [1.05, .96, 1]);
-  const eyes = []; for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * .2, .12, .47); head.add(e); add(e, S(.15), white, [0, 0, 0], [.85, 1.1, .55]); const x = id === 'windows' ? -s * .06 : 0; add(e, S(.08), black, [x, id === 'windows' ? s * .05 : 0, .065], [1, 1.1, .6]); add(e, S(.028, 8, 6), white, [x + .03, .05, .115]); eyes.push(e); }
-  add(head, S(.2), orange, [0, -.1, .6], [1.15, .5, 1.15]); add(head, S(.17), mat('#f07f0c'), [0, -.17, .56], [1, .4, 1]);
+  const hm = mat('#fff', { map: faceTex, bumpMap: furT, bumpScale: 1.2, roughness: .5, clearcoat: .25 }); mats.push(hm); add(head, headGeo, hm, [0, 0, 0], [1.05, .96, 1]);
+  const eyes = [], mood = MOOD[id] || 0, iris = irisM[ROSTER.findIndex(q => q.id === id) % 4]; for (const s of [-1, 1]) { const e = new THREE.Group(), x = id === 'windows' ? -s * .05 : -s * .012, y = id === 'windows' ? s * .05 : 0; e.position.set(s * .2, .13, .455); head.add(e); add(e, S(.165, 18, 12), white, [0, 0, 0], [.88, 1.12, .55]); add(e, S(.098, 14, 10), iris, [x, y, .056], [1, 1.12, .5]); add(e, S(.062, 12, 8), black, [x, y, .084], [1, 1.12, .5]); add(e, S(.03, 8, 6), white, [x + .035, y + .045, .112]); add(e, S(.014, 8, 6), white, [x - .03, y - .04, .11]); add(e, new THREE.SphereGeometry(.176, 16, 6, 0, 7, 0, 1.15), lidM, [0, .012, -.004], [.9, 1.12, .58], [.12, 0, s * mood]); eyes.push(e); }
+  add(head, beakG, orange, [0, -.09, .55]); add(head, jawG, beakD, [0, -.19, .52], [1, 1, 1], [.12, 0, 0]); add(head, S(.13, 14, 8), mouth, [0, -.155, .56], [1.2, .25, 1.2]); for (const s of [-1, 1]) add(head, S(.018, 8, 6), beakD, [s * .06, -.02, .69]);
+  if (['debian', 'solaris', 'freebsd'].includes(id)) for (const [x, q] of [[-.05, .3], [0, 0], [.05, -.3]]) add(head, new THREE.ConeGeometry(.035, .22, 7), lidM, [x, .58, .02], [1, 1, 1], [-.5, 0, q]);
   gear[id](head, m, body);
-  const sleeve = team === undefined ? m.a : mat(TEAM[team].main); mats.push(sleeve);
+  const sleeve = team === undefined ? m.a : mat(TEAM[team].main); mats.push(sleeve); sleeve.roughness = .85; const trim = cuffs[(team ?? id) + (dress ? 'x' : '')] ??= mat(team === undefined ? d.c2 : TEAM[team].trim, { roughness: .8, clearcoat: 0 });
   const wound = new THREE.Group(), tape = mat('#fff6ea', { roughness: .95, clearcoat: 0 }), red = mat('#c4121f', { roughness: .25 }); wound.visible = false; head.add(wound);
-  add(wound, new THREE.TorusGeometry(.565, .05, 8, 30), tape, [0, .02, 0], [1.03, .97, 1.8], [1.2, .35, 0]); for (const [x, y, z, q] of [[-.33, .3, .4, .11], [-.36, .16, .44, .06], [.3, -.28, .42, .07]]) add(wound, S(q, 12, 8), red, [x, y, z], [1, 1.2, .45]); for (const [x, y, z, q] of [[.25, .75, .6, .1], [.12, .6, .68, .06], [-.3, .5, .62, .08]]) { const o = add(body, S(q, 12, 8), red, [x, y + .12, z * fat], [1, 1.5, .3]); o.visible = false; (wound.userData.spots ??= []).push(o); }
+  add(wound, new THREE.TorusGeometry(.565, .05, 8, 30), tape, [0, .02, 0], [1.03, .97, 1.8], [1.2, .35, 0]); for (const [x, y, z, q] of [[-.33, .3, .4, .11], [-.36, .16, .44, .06], [.3, -.28, .42, .07]]) add(wound, S(q, 12, 8), red, [x, y, z], [1, 1.2, .45]); for (const [x, y, z, q] of [[.25, .75, .6, .1], [.12, .6, .68, .06], [-.3, .5, .62, .08]]) { const o = add(body, S(q, 12, 8), red, [x, y + .12, z * fat], [1, 1.5, .3]); o.visible = false; o.userData.keep = true; (wound.userData.spots ??= []).push(o); }
   const goo = new THREE.Group(), slime = mat('#a6e22e', { roughness: .1, transparent: true, opacity: .9 }); goo.visible = false; head.add(goo); for (const [x, y, q, v] of [[-.12, .28, .17, 1], [.1, .2, .11, 1.6], [-.2, .06, .08, 2.4]]) add(goo, S(q, 14, 10), slime, [x, y, .56], [1, v, .4]);
-  const wing = s => { const g = new THREE.Group(); g.position.set(s * .5 * fat, 1.08, 0); add(g, S(.3, 18, 14), mats[3] === hm ? mat(BLACK) : black, [s * .1, -.34, 0], [.32, 1.35, .75]); add(g, S(.22, 16, 12), sleeve, [s * .05, -.06, 0], [.7, .9, 1]); body.add(g); return g; };
-  const foot = s => { const g = new THREE.Group(); g.position.set(s * .28, .1, .08); for (const a of [-.4, 0, .4]) add(g, S(.14, 12, 10), orange, [Math.sin(a) * .22, 0, .1 + Math.cos(a) * .2], [.75, .55, 1.6], [0, a, 0]); add(g, S(.16, 12, 10), orange, [0, .02, .05], [1, .7, 1.1]); root.add(g); return g; };
-  root.userData = { id, body, head, eyes, wl: wing(-1), wr: wing(1), fl: foot(-1), fr: foot(1), mats, wound, goo, prop: head.userData.prop };
+  const wing = s => { const g = new THREE.Group(); g.position.set(s * .5 * fat, 1.08, 0); add(g, wingG, black, [s * .1, -.36, 0]); add(g, wingG, white, [s * .1 - s * .02, -.37, .004], [.96, .93, .9]); add(g, sleeveG, sleeve, [s * .07, -.02, 0], [.62, 1.12, 1.24], [0, 0, s * .1]); add(g, cuffG, trim, [s * .095, -.27, 0], [.62, 1.12, 1.24], [0, 0, s * .1]); body.add(g); return g; };
+  const foot = s => { const g = new THREE.Group(); g.position.set(s * .28, .1, .08); add(g, footG, orange, [0, -.02, .02], [1, 1, 1], [0, s * .16, 0]); add(g, legG, orange, [0, .08, -.02]); root.add(g); return g; };
+  const wl = wing(-1), wr = wing(1), fl = foot(-1), fr = foot(1), vc = mat('#fff', { vertexColors: true, roughness: .4, clearcoat: .35 }), key = [id, team ?? '', dress ? 'x' : ''].join(); mats.push(vc);
+  for (const [q, k] of [[body, 'b'], [head, 'h'], [wl, 'l'], [wr, 'r'], [eyes[0], 'e'], [eyes[1], 'f'], [fl, 'p'], [fr, 'q'], ...(head.userData.prop ? [[head.userData.prop, 'v']] : [])]) pack(q, key + k, vc);
+  root.userData = { id, body, head, eyes, wl, wr, fl, fr, mats, wound, goo, prop: head.userData.prop };
   return root;
 }
-// Optional Tripo models: list ids in assets/models/manifest.json and put <id>.glb beside it.
-const glb = {};
-export async function loadModels() {
-  let ids = []; try { ids = await (await fetch('assets/models/manifest.json')).json(); } catch { return; }
-  if (!ids.length) return;
-  const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
-  const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  await Promise.all(ids.map(async id => { try { glb[id] = (await L.loadAsync(`assets/models/${id}.glb`)).scene; } catch (e) { console.warn('model', id, e); } }));
-}
-export function makePenguin(id, team) {
-  if (!glb[id]) return buildPenguin(id, team);
-  const root = new THREE.Group(), body = new THREE.Group(), m = glb[id].clone(true), b = new THREE.Box3().setFromObject(m), k = 2.25 / (b.max.y - b.min.y);
-  m.scale.multiplyScalar(k); m.position.set(-(b.min.x + b.max.x) / 2 * k, -b.min.y * k, -(b.min.z + b.max.z) / 2 * k); const mats = [];
-  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material = o.material.clone(); mats.push(o.material); } }); body.add(m); root.add(body); root.userData = { id, body, mats }; return root;
-}
+export const makePenguin = buildPenguin;
 // a: {run, stun, kind, slide, kick, joy, air, t, cloak}
 export function animate(g, a) {
   const u = g.userData, b = u.body, t = a.t, run = a.run, ph = t * (9 + run * 7), lerp = (o, k, v, s = .3) => { o[k] += (v - o[k]) * s; };

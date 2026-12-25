@@ -1,10 +1,11 @@
 import { TOUCH, stick } from './touch.js';
 import * as THREE from 'three';
+import { picture } from './post.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROSTER, ROLES, byId, INSULTS } from './roster.js';
 import { Match, L, W, GOAL, GOALH, SWEET } from './sim.js';
 import { t, lang, setLang, apply, store } from './i18n.js';
-import { makePenguin, animate, loadModels } from './penguin.js';
+import { makePenguin, animate } from './penguin.js';
 import { buildArena, ballTexture } from './arena.js';
 import { radar } from './radar.js';
 import * as audio from './audio.js';
@@ -13,18 +14,18 @@ import { gamesNav } from './kit.js';
 
 const $ = id => document.getElementById(id), body = document.body, sfx = audio.sfx, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = THREE.MathUtils.clamp, pick = a => a[Math.random() * a.length | 0];
-let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.querySelector('#load p').textContent = t('webgl'); throw e; }
+let R; try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' }); } catch (e) { document.querySelector('#load p').textContent = t('webgl'); throw e; }
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .92;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, .5, 240); scene.background = new THREE.Color('#2d7885'); scene.fog = new THREE.Fog('#2d7885', 85, 200);
 scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
 scene.add(new THREE.HemisphereLight('#e6fbff', '#3b7a55', 1.0)); const sun = new THREE.DirectionalLight('#fff3d8', 2.3); sun.position.set(-14, 30, 16); sun.castShadow = true; sun.shadow.mapSize.setScalar(TOUCH ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 26, bottom: -26, far: 95 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; scene.add(sun, sun.target);
-let dpr = Math.min(devicePixelRatio, TOUCH ? 1.5 : 2);
+const post = picture(R, { glow: .6, radius: .6, vig: .2 }); let dpr = Math.min(devicePixelRatio, TOUCH ? 1.5 : 2);
 const resize = () => { R.setPixelRatio(dpr); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', resize);
 const bar = v => { $('loadbar').style.width = v + '%'; return new Promise(r => setTimeout(r)); };
 const team = i => t(i ? 'away' : 'home'), TC = ['#ffd23f', '#a66bff'], NC = ['#ffd23f', '#d9c2ff'], CARD = ['#ffd23f', '#e3202c'];
 
 // ---- persistent scene objects
-gamesNav('foot', ''); apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(15); await loadModels(); await bar(30);
+gamesNav('foot', ''); apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(15); await bar(30);
 const logo = new Image(); logo.src = 'assets/swissquote.svg'; await logo.decode().catch(() => 0);
 const A = buildArena(scene, logo.naturalWidth ? logo : null); await bar(55);
 const ball = new THREE.Mesh(new THREE.SphereGeometry(.48, 32, 20), new THREE.MeshPhysicalMaterial({ map: ballTexture(), roughness: .3, clearcoat: .6 })); ball.castShadow = true; scene.add(ball);
@@ -220,7 +221,7 @@ function frame(ts) {
   if (run) { acc += dt; let I = attract ? [] : inputs(); while (acc >= 1 / 60) { acc -= 1 / 60; M.step(1 / 60, I); I = I.map(i => ({ ...i, ...OFF })); once.clear(); } events(); sync(dt); fx(dt); gauge(); if (!attract) { hud(); if (!TOUCH) minimap(); } } else once.clear();
   if (screen === 'players' || screen === 'help') return;
   const k = M.score.join() + clock() + lastLog + (M.phase === 'goal'); if (k !== scrKey) { scrKey = k; A.screen([team(0), team(1)], M.score, clock(), lastLog, M.phase === 'goal' && t('goal')); }
-  A.update(now, M.phase === 'goal' || M.phase === 'end', M.phase === 'end' ? M.winner : M.scorer || 0); camera(dt); R.render(scene, cam);
+  A.update(now, M.phase === 'goal' || M.phase === 'end', M.phase === 'end' ? M.winner : M.scorer || 0); camera(dt); post.render(scene, cam);
 }
 demo(); await bar(100); show('title'); requestAnimationFrame(frame);
 window.__itss = { A, get M() { return M; }, get screen() { return screen; }, info: R.info, show, get dpr() { return dpr; } }; // used by tools/play.mjs
