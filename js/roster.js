@@ -44,6 +44,10 @@ export const ROSTER = [
     { id: 'update', name: 'Windows Update', fr: 'Redémarre... lui-même. Rarement, tous les autres.', en: 'Reboots... itself. On rare occasions, everyone else.' },
     { fr: 'Le plus mauvais, évidemment. Plante balle au pied, puis demande si vous voulez envoyer un rapport.', en: 'The worst one, obviously. Crashes on the ball, then asks to send a report.' },
     { fr: ['Ne pas éteindre...', 'Ça marchait hier', 'Redémarrage requis'], en: ['Do not turn off...', 'It worked yesterday', 'Restart required'] }),
+  P('sparc', 'Solaris SPARC', '#4d3f94', '#ffa51f', [7, 8, 6, 8, 9, 9],
+    { id: 'flare', name: 'Fork bomb', fr: 'Éblouit tous les adversaires proches avec ses fourchettes.', en: 'Dazzles every nearby opponent with his forks.' },
+    { fr: 'Casquette vissée, deux fourchettes en guise de lunettes. Le seul processus qui forke à l\'heure du repas.', en: 'Cap on tight, two forks for glasses. The only process that forks at lunchtime.' },
+    { fr: ['fork() !', 'À table !', '64 bits, 8 dents'], en: ['fork()!', 'Dinner time!', '64 bits, 8 prongs'] }),
 ];
 export const byId = id => ROSTER.find(p => p.id === id);
 export const ROLES = ['gk', 'def', 'mid', 'att', 'att'];

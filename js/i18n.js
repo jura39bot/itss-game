@@ -1,9 +1,9 @@
 const D = {
   fr: {
-    tagline: 'Dix systèmes, un ballon, zéro sauvegarde.', play: 'Jouer', two: '2 joueurs', players: 'Les joueurs', help: 'Comment jouer', moto: 'Jeu de moto', loading: 'Démarrage des serveurs',
+    tagline: 'Onze systèmes, un ballon, zéro sauvegarde.', play: 'Jouer', two: '2 joueurs', players: 'Les joueurs', help: 'Comment jouer', moto: 'Jeu de moto', loading: 'Démarrage des serveurs',
     speed: 'Vitesse', shot: 'Frappe', pass: 'Passe', defense: 'Défense', uptime: 'Stabilité', chaos: 'Chaos',
     gk: 'Gardien', def: 'Défenseur', mid: 'Milieu', att: 'Attaquant', back: 'Retour', kickoff: 'Coup d\'envoi',
-    pick: 'Compose ton cinq', pickHelp: 'Clique sur un joueur pour le prendre ou le rendre. Les cinq autres jouent contre toi.', pickHelp2: 'Le joueur 1 compose son équipe, le joueur 2 prend les cinq autres.', auto: 'Au hasard', add: 'Prendre', remove: 'Rendre', special: 'Pouvoir',
+    pick: 'Compose ton cinq', pickHelp: 'Clique sur un joueur pour le prendre ou le rendre. Cinq des autres jouent contre toi.', pickHelp2: 'Le joueur 1 compose son équipe, le joueur 2 prend les cinq autres.', auto: 'Au hasard', add: 'Prendre', remove: 'Rendre', special: 'Pouvoir',
     easy: 'Facile', normal: 'Normal', hard: 'Difficile', level: 'Niveau', length: 'Durée', home: 'FC Uptime', away: 'Kernel Panic',
     pause: 'Pause', resume: 'Reprendre', quit: 'Quitter le match', rematch: 'Revanche', menu: 'Menu',
     win: 'Victoire !', lose: 'Défaite...', win1: 'Le joueur 1 gagne !', win2: 'Le joueur 2 gagne !', golden: 'But en or !', goldenSub: 'Le prochain but gagne',
@@ -20,10 +20,10 @@ const D = {
     webgl: 'Ce jeu a besoin de WebGL. Active l\'accélération graphique ou essaie un autre navigateur.',
   },
   en: {
-    tagline: 'Ten systems, one ball, zero backups.', play: 'Play', two: '2 players', players: 'The players', help: 'How to play', moto: 'Motorbike game', loading: 'Booting the servers',
+    tagline: 'Eleven systems, one ball, zero backups.', play: 'Play', two: '2 players', players: 'The players', help: 'How to play', moto: 'Motorbike game', loading: 'Booting the servers',
     speed: 'Speed', shot: 'Shot', pass: 'Pass', defense: 'Defence', uptime: 'Stability', chaos: 'Chaos',
     gk: 'Goalkeeper', def: 'Defender', mid: 'Midfielder', att: 'Forward', back: 'Back', kickoff: 'Kick off',
-    pick: 'Pick your five', pickHelp: 'Click a player to take or return them. The other five play against you.', pickHelp2: 'Player 1 picks a team, player 2 gets the other five.', auto: 'Random', add: 'Take', remove: 'Return', special: 'Power',
+    pick: 'Pick your five', pickHelp: 'Click a player to take or return them. Five of the others play against you.', pickHelp2: 'Player 1 picks a team, player 2 gets the other five.', auto: 'Random', add: 'Take', remove: 'Return', special: 'Power',
     easy: 'Easy', normal: 'Normal', hard: 'Hard', level: 'Level', length: 'Length', home: 'Uptime FC', away: 'Kernel Panic',
     pause: 'Paused', resume: 'Resume', quit: 'Quit match', rematch: 'Rematch', menu: 'Menu',
     win: 'You win!', lose: 'You lose...', win1: 'Player 1 wins!', win2: 'Player 2 wins!', golden: 'Golden goal!', goldenSub: 'Next goal wins',

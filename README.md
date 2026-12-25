@@ -1,8 +1,8 @@
 # OS Penguin Soccer
 
-**FR** Football arcade 5 contre 5 dans une salle serveur. Dix pingouins, dix systèmes d'exploitation, des caisses piégées et beaucoup d'explosions. Windows est le plus mauvais, évidemment.
+**FR** Football arcade 5 contre 5 dans une salle serveur. Onze pingouins, onze systèmes d'exploitation, des caisses piégées et beaucoup d'explosions. Windows est le plus mauvais, évidemment.
 
-**EN** Arcade 5-a-side football in a server room. Ten penguins, ten operating systems, crates full of weapons and plenty of explosions. Windows is the worst, obviously.
+**EN** Arcade 5-a-side football in a server room. Eleven penguins, eleven operating systems, crates full of weapons and plenty of explosions. Windows is the worst, obviously.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/
 
@@ -12,7 +12,7 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 ## Penguin Force (`tower/`)
 
-**FR** Baston en 3D à un ou deux joueurs dans une tour Swissquote de seize étages : hall, étages, deux bagarres dans l'ascenseur et terrasse. Déplacement libre, caméra qui suit, tout le mobilier se casse, chaises, PC et barres de baby-foot servent d'armes, ennemis jetés par les fenêtres, six patrons. L'emblème du hall est `assets/babyfoot.png` : remplacer ce fichier suffit. **EN** 3D brawler for one or two players up a sixteen-floor Swissquote tower: hall, floors, two fights inside the lift and a terrace. Free movement, follow camera, everything breaks, chairs, PCs and football-table rods become weapons, enemies go out of the windows, six bosses. The emblem in the hall is `assets/babyfoot.png`: replace that file to change it. https://jura39bot.github.io/itss-game/tower/
+**FR** Baston en 3D à un ou deux joueurs dans la tour Swissquote de seize étages : atrium, cafétéria au mur végétal, toit-jardin, espaces communs, SQ Lounge, salle du conseil, deux bagarres dans l'ascenseur et terrasse au coucher du soleil. Déplacement libre, caméra qui suit, tout le mobilier se casse, chaises, PC et barres de baby-foot servent d'armes, ennemis jetés par les fenêtres, six patrons. L'emblème du hall est `assets/babyfoot.png` : remplacer ce fichier suffit. **EN** 3D brawler for one or two players up a sixteen-floor Swissquote tower: hall, floors, two fights inside the lift and a terrace. Free movement, follow camera, everything breaks, chairs, PCs and football-table rods become weapons, enemies go out of the windows, six bosses. The emblem in the hall is `assets/babyfoot.png`: replace that file to change it. https://jura39bot.github.io/itss-game/tower/
 
 Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec ses éditeurs. / A tribute to Fighting Force, not affiliated with its publishers.
 

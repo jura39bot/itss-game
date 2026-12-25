@@ -5,11 +5,11 @@ export const AXES = ['top', 'accel', 'grip', 'punch', 'tough', 'chaos'];
 const st = (...v) => Object.fromEntries(AXES.map((a, i) => [a, v[i]]));
 export const STATS = {
   ubuntu: st(7, 7, 8, 6, 7, 5), debian: st(6, 5, 8, 7, 10, 2), solaris: st(8, 6, 7, 7, 7, 4), aix: st(6, 5, 5, 10, 9, 3), hpux: st(7, 3, 5, 9, 9, 5),
-  suse: st(8, 8, 9, 5, 6, 5), redhat: st(7, 7, 7, 8, 8, 3), arch: st(10, 9, 7, 5, 3, 8), freebsd: st(7, 7, 7, 9, 7, 7), windows: st(3, 3, 2, 3, 2, 10),
+  suse: st(8, 8, 9, 5, 6, 5), redhat: st(7, 7, 7, 8, 8, 3), arch: st(10, 9, 7, 5, 3, 8), freebsd: st(7, 7, 7, 9, 7, 7), windows: st(3, 3, 2, 3, 2, 10), sparc: st(8, 7, 7, 8, 7, 9),
 };
 export const BIO = {
-  fr: { ubuntu: 'Roule cool, partage son essence, cogne quand même.', debian: 'Ne tombe jamais. Arrive quand il est prêt.', solaris: 'Lunettes noires, moteur des années 90, toujours là.', aix: 'Un poing, une facture.', hpux: 'Met trois jours à démarrer. Personne ne le double ensuite.', suse: 'Se faufile partout, même entre deux camions.', redhat: 'Chapeau vissé, coups certifiés.', arch: 'A compilé son moteur lui-même. Il en parle au feu rouge.', freebsd: 'Un vrai petit diable, surtout avec une barre à mine.', windows: 'Cale au démarrage, tombe tout seul, accuse le pilote.' },
-  en: { ubuntu: 'Rides easy, shares his fuel, still hits you.', debian: 'Never falls. Arrives when ready.', solaris: 'Dark shades, a 90s engine, still around.', aix: 'One punch, one invoice.', hpux: 'Takes three days to start. Nobody overtakes after that.', suse: 'Slips through anything, even between two trucks.', redhat: 'Hat on tight, certified blows.', arch: 'Compiled the engine from source. Tells you at red lights.', freebsd: 'A real little devil, above all with a crowbar.', windows: 'Stalls at the start, falls off alone, blames the driver.' },
+  fr: { ubuntu: 'Roule cool, partage son essence, cogne quand même.', debian: 'Ne tombe jamais. Arrive quand il est prêt.', solaris: 'Lunettes noires, moteur des années 90, toujours là.', aix: 'Un poing, une facture.', hpux: 'Met trois jours à démarrer. Personne ne le double ensuite.', suse: 'Se faufile partout, même entre deux camions.', redhat: 'Chapeau vissé, coups certifiés.', arch: 'A compilé son moteur lui-même. Il en parle au feu rouge.', freebsd: 'Un vrai petit diable, surtout avec une barre à mine.', windows: 'Cale au démarrage, tombe tout seul, accuse le pilote.', sparc: 'Deux fourchettes devant les yeux : il ne voit rien, il double quand même.' },
+  en: { ubuntu: 'Rides easy, shares his fuel, still hits you.', debian: 'Never falls. Arrives when ready.', solaris: 'Dark shades, a 90s engine, still around.', aix: 'One punch, one invoice.', hpux: 'Takes three days to start. Nobody overtakes after that.', suse: 'Slips through anything, even between two trucks.', redhat: 'Hat on tight, certified blows.', arch: 'Compiled the engine from source. Tells you at red lights.', freebsd: 'A real little devil, above all with a crowbar.', windows: 'Stalls at the start, falls off alone, blames the driver.', sparc: 'Two forks over his eyes: sees nothing, overtakes anyway.' },
 };
 export const BIKES = [
   { id: 'floppy', name: 'Floppy 125', price: 0, top: 50, accel: 13, grip: 1, tough: 1, color: '#8b9aa3' },
@@ -35,7 +35,7 @@ export const PRIZES = [1000, 650, 420, 250];
 
 extend({
   fr: {
-    m_tag: 'Dix pingouins, une route, aucune assurance.', m_ride: 'Rouler', m_foot: 'Jeu de foot', m_garage: 'Garage', m_pilot: 'Pilote', m_track: 'Route', m_go: 'Démarrer', m_buy: 'Acheter', m_cash: 'Argent', m_locked: 'Finis dans les 4 premiers de la route précédente', m_lockedS: 'Fermée',
+    m_tag: 'Onze pingouins, une route, aucune assurance.', m_ride: 'Rouler', m_foot: 'Jeu de foot', m_garage: 'Garage', m_pilot: 'Pilote', m_track: 'Route', m_go: 'Démarrer', m_buy: 'Acheter', m_cash: 'Argent', m_locked: 'Finis dans les 4 premiers de la route précédente', m_lockedS: 'Fermée',
     top: 'Vitesse', accel: 'Accélération', grip: 'Tenue', punch: 'Cogne', tough: 'Solidité', chaos: 'Chaos',
     coast: 'Côte Fibre', forest: 'Col du Cloud', desert: 'Désert Legacy', snow: 'Allée Froide', city: 'Data City',
     fist: 'Poing', kick: 'Pied', bat: 'Batte de baseball', bar: 'Barre à mine', cable: 'Câble réseau', keyboard: 'Clavier mécanique', baton: 'Matraque', noarm: 'Pas d\'arme',
@@ -46,7 +46,7 @@ extend({
     m_touch: 'La moto accélère toute seule. Glisse le pouce gauche sur ◀ ▶ pour tourner, frappe avec le pouce droit.', m_pad: 'Manette : RT gaz, LT frein, X poing, A pied, B arme, Y nitro, LB changer d\'arme, RB wheeling.', bGas: 'Gaz', bBrake: 'Frein',
   },
   en: {
-    m_tag: 'Ten penguins, one road, no insurance.', m_ride: 'Ride', m_foot: 'Football game', m_garage: 'Garage', m_pilot: 'Rider', m_track: 'Road', m_go: 'Start', m_buy: 'Buy', m_cash: 'Cash', m_locked: 'Finish in the top 4 of the previous road', m_lockedS: 'Closed',
+    m_tag: 'Eleven penguins, one road, no insurance.', m_ride: 'Ride', m_foot: 'Football game', m_garage: 'Garage', m_pilot: 'Rider', m_track: 'Road', m_go: 'Start', m_buy: 'Buy', m_cash: 'Cash', m_locked: 'Finish in the top 4 of the previous road', m_lockedS: 'Closed',
     top: 'Speed', accel: 'Acceleration', grip: 'Handling', punch: 'Punch', tough: 'Toughness', chaos: 'Chaos',
     coast: 'Fibre Coast', forest: 'Cloud Pass', desert: 'Legacy Desert', snow: 'Cold Aisle', city: 'Data City',
     fist: 'Fist', kick: 'Kick', bat: 'Baseball bat', bar: 'Crowbar', cable: 'Network cable', keyboard: 'Mechanical keyboard', baton: 'Baton', noarm: 'No weapon',

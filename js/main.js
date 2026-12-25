@@ -110,7 +110,7 @@ function events() {
     case 'end': if (attract) demo(); else setTimeout(showEnd, 700); break;
   } }
 }
-const demo = () => { attract = true; const s = ROSTER.map(r => r.id).sort(() => Math.random() - .5); mount(new Match({ home: s.slice(0, 5), away: s.slice(5), humans: [false, false] })); };
+const demo = () => { attract = true; const s = ROSTER.map(r => r.id).sort(() => Math.random() - .5); mount(new Match({ home: s.slice(0, 5), away: s.slice(5, 10), humans: [false, false] })); };
 
 // ---- input
 const K = {}, once = new Set(), tk = { x: 0, z: 0, shoot: false };
@@ -155,7 +155,7 @@ const tips = () => `<ul><li>${t('tip1')}</li><li>${t(TOUCH ? 'tip2t' : 'tip2')}<
 const keysHTML = both => (TOUCH ? '' : `<div>${both ? `<h3>${t('p1')}</h3>` : ''}${keysP1()}</div><div>${both ? '<h3>&nbsp;</h3>' : ''}${arrows(['↑', '←', '↓', '→'])}</div>${both ? `<div><h3>${t('p2')}</h3>${keysP2()}</div><div><h3>&nbsp;</h3>${arrows(['I', 'J', 'K', 'L'])}</div>` : ''}`) + tips();
 function renderHelp() { const k = a => a.map(x => `<kbd>${x}</kbd>`).join(''), dl = r => `<dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${t(b)}</dd>`).join('')}</dl>`;
   $('helpBody').innerHTML = `<div><h3>${t('p1')}</h3><div class="kb"><div>${keysP1()}</div><div>${arrows(['↑', '←', '↓', '→'])}</div>${tips()}</div><p>${t('pad')}</p></div><div><h3>${t('p2')} (${t('two')})</h3><div class="kb"><div>${keysP2()}</div><div>${arrows(['I', 'J', 'K', 'L'])}</div></div></div><div><h3>${t('crates')}</h3>${dl(['rmrf', 'kill9', 'fork', 'coffee', 'ddos'].map(i => [k([t('item_' + i)]), 'd_' + i]))}</div><div><h3>${t('fouls')}</h3><p>${t('fouls1')}</p><p>${t('fouls2')}</p><p>${t('fouls3')}</p></div>`; }
-function start() { if (picks.filter(Boolean).length !== 5) return; attract = false; logs.length = 0; $('log').textContent = ''; const away = order(ROSTER.map(r => r.id).filter(i => !picks.includes(i))); mount(new Match({ home: [...picks], away, humans: [true, two], difficulty: level, duration: length })); body.classList.toggle('two', two); hud(true); sync(0); snap = true; const k = two ? 'itss-keys2' : 'itss-keys'; if (store.get(k)) show('match'); else { store.set(k, '1'); show('keys'); } }
+function start() { if (picks.filter(Boolean).length !== 5) return; attract = false; logs.length = 0; $('log').textContent = ''; const rest = ROSTER.map(r => r.id).filter(i => !picks.includes(i)); while (rest.length > 5) { const k = Math.random() * rest.length | 0; if (rest[k] !== 'windows') rest.splice(k, 1); } const away = order(rest); mount(new Match({ home: [...picks], away, humans: [true, two], difficulty: level, duration: length })); body.classList.toggle('two', two); hud(true); sync(0); snap = true; const k = two ? 'itss-keys2' : 'itss-keys'; if (store.get(k)) show('match'); else { store.set(k, '1'); show('keys'); } }
 function hints() { $('hints').innerHTML = [['↑↓←→', 'kMove', ''], ['Q', 'kTackle', 'q'], ['S', 'kPass', 's'], ['A', 'kSwap', 'a'], ['D', 'kShoot', 'd'], ['Z', 'kRun', 'z'], ['X', 'kInsult', 'x'], ['W', 'kSpit', 'w'], [lang === 'fr' ? 'Espace' : 'Space', 'kPower', ' '], ['E', 'kItem', 'e'], ['C', 'kPrice', 'c']].map(([a, l, k]) => `<span data-key="${k}"><kbd>${a}</kbd>${t(l)}</span>`).join(''); }
 function stocks(on = $('market').hidden) { $('market').hidden = !on; if (on) { const d = () => market.render($('market')); d(); market.refresh(d); } }
 setInterval(() => { if (!$('market').hidden && !document.hidden) market.refresh(() => market.render($('market'))); }, 60000);
