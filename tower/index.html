@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Penguin Force</title>
+<meta name="description" content="Baston en 3D dans la tour Swissquote : seize étages, une terrasse, des pingouins et tout le mobilier à casser. A 3D penguin brawler up a sixteen-floor tower.">
+<meta property="og:title" content="Penguin Force"><meta property="og:description" content="Baston en 3D dans la tour Swissquote : seize étages, une terrasse, des pingouins et tout le mobilier à casser. A 3D penguin brawler up a sixteen-floor tower."><meta property="og:image" content="../assets/tower.jpg">
+<meta name="theme-color" content="#14505c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../rage/css/rage.css"><link rel="stylesheet" href="css/tower.css"><link rel="stylesheet" href="../css/touch.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="Penguin Force"></canvas><div id="vig"></div><div id="flash"></div>
+<section id="load" class="screen"><h1 class="logo"><span>Penguin</span><span>Force</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Penguin</span><span>Force</span></h1><p class="tag" data-t="w_tag"></p><button id="bOne" class="big" data-t="r_one"></button><button id="bTwo" class="big" data-t="r_two"></button><div class="row"><button id="bHelp" data-t="keys"></button><button id="bBlood"></button></div></div></section>
+<section id="select" class="screen"><header><button class="back alt" data-t="back"></button><div><h2 id="pickT"></h2></div></header><aside id="card"></aside><div class="dock"><div id="grid"></div><div class="opts"><div class="seg" id="stages"><button data-d="-1" aria-label="-">‹</button><b id="floorN"></b><button data-d="1" aria-label="+">›</button></div><div class="seg" id="level"></div><button id="bGo" class="big" data-t="w_go"></button></div></div></section>
+<section id="hud"><div id="pl"></div><div id="bossbar"><b></b><div class="g"><i></i></div></div><div id="go"></div><div id="info"></div><div id="lift"></div><div id="combo"></div><div id="msgs"></div><div id="banner"></div>
+<div id="pad"><div id="stick"><i></i></div><div class="r rage"><button data-k="roll" data-t="p_roll"></button><button data-k="special" data-t="p_spec"></button><button data-k="jump" data-t="rJump"></button><button data-k="grab" data-t="p_grab"></button><button data-k="kick" data-t="p_kick"></button><button data-k="hit" data-t="p_hit"></button></div></div></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="menu"></button></div></section>
+<section id="cont" class="screen dim"><h2 data-t="r_cont"></h2><div id="contN">9</div><p id="contC"></p><div class="row"><button id="bCoin" class="big" data-t="r_yes"></button><button id="bNo" data-t="menu"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

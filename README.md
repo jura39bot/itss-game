@@ -10,6 +10,12 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 **FR** Beat them all sanglant à un ou deux joueurs, façon arcade : six niveaux, six patrons d'informatique imaginaires, neuf types d'ennemis humains, coup de pied circulaire sauté en une touche, prises, projections, vieux PC Windows à lancer, appel au support, survie. Le sang se coupe dans le menu. **EN** Gory arcade brawler for one or two players: six stages, six made-up tech CEOs, nine kinds of human enemies, one-button jumping round kick, grabs, throws, old Windows PCs to hurl, support strikes, survival. Blood can be switched off.
 
+## Penguin Force (`tower/`)
+
+**FR** Baston en 3D à un ou deux joueurs dans une tour Swissquote de seize étages : hall, étages, deux bagarres dans l'ascenseur et terrasse. Déplacement libre, caméra qui suit, tout le mobilier se casse, chaises, PC et barres de baby-foot servent d'armes, ennemis jetés par les fenêtres, six patrons. L'emblème du hall est `assets/babyfoot.png` : remplacer ce fichier suffit. **EN** 3D brawler for one or two players up a sixteen-floor Swissquote tower: hall, floors, two fights inside the lift and a terrace. Free movement, follow camera, everything breaks, chairs, PCs and football-table rods become weapons, enemies go out of the windows, six bosses. The emblem in the hall is `assets/babyfoot.png`: replace that file to change it. https://jura39bot.github.io/itss-game/tower/
+
+Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec ses éditeurs. / A tribute to Fighting Force, not affiliated with its publishers.
+
 ## Unix Flipper (`flipper/`)
 
 **FR** Flipper : mises à niveau Ubuntu de 18.04 à 26.04 LTS (nouveau décor, mascotte et cadeau à chaque version), rampes, orbites, douze missions, tunnel ssh, lots mystère, mode vidéo, pingouins perdus, un serveur Windows à faire planter pour la multibille, jackpots, ROOT ACCESS, tilt et records à trois lettres. Maj gauche, Maj droite, Espace. **EN** Pinball: Ubuntu upgrades from 18.04 to 26.04 LTS (new scenery, mascot and gift with each release), ramps, orbits, twelve missions, ssh tunnel, mystery prizes, video mode, lost penguins, a Windows server to crash for multiball, jackpots, ROOT ACCESS, tilt and three-letter high scores. Left Shift, right Shift, Space. https://jura39bot.github.io/itss-game/flipper/

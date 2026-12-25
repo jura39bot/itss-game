@@ -1,0 +1,8 @@
+#title .tag{max-width:30ch}.hp1 .mt i{transition:transform .12s}#stages{align-items:center}#stages b{font:400 19px/1.1 var(--disp);min-width:230px;text-align:center;color:#fff}#stages button{font-size:26px;min-width:46px}
+#info{line-height:1.35}#info b{font-size:40px;display:block;line-height:1}#info small{font-size:15px;display:block}
+/* the lift gauge: one light per floor */
+#lift{position:absolute;right:max(16px,env(safe-area-inset-right));top:54%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:4px;align-items:flex-end}#lift i{width:16px;height:9px;border-radius:3px;background:var(--teal);border:2px solid var(--ink)}#lift i.b{width:22px}#lift i.ok{background:var(--yel)}#lift i.on{width:32px;background:#fa5b35}
+body.ride #pl,body.ride #info,body.ride #combo,body.ride #go,body.ride #pad,body.ride #bossbar{visibility:hidden}
+#keys .mv span{flex-basis:215px}#combo div{top:auto;bottom:26%;font-size:74px}
+.touch #lift{display:none}.touch #combo div{bottom:auto}.touch #info b{font-size:26px}.touch #info{font-size:17px}#pad .rage{grid-template-areas:". special roll jump" ". grab kick hit"}@media(orientation:portrait){#pad .rage{grid-template-areas:"special roll jump" ". grab kick" ". . hit"}}
+@media(max-height:500px){#lift{display:none}#stages b{font-size:16px;min-width:180px}}@media(max-width:700px){#lift{display:none}}

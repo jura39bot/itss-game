@@ -34,3 +34,6 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}button,a,canvas,#sti
 .touch[data-screen=keys] #sys{display:none}.touch #keys{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.touch #keys .panel{display:flex;flex-direction:column;align-items:center;max-height:100%;overflow:hidden;padding:12px 18px;gap:10px}.touch #keys #helpBody,.touch #keys #keysBody{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}.touch #keys .big,.touch #keys .row{flex:none;position:static}.touch #keys h2{flex:none;font-size:28px}.touch #keys #helpBody{display:block}.touch #kbody p{font-size:15px;margin:6px 0}.touch #keys .mv span{flex:0 0 40%}
 .touch .panel{max-height:100%;overflow:auto}.touch #endBody .abc+p{display:none}
 .touch .kb ul{width:auto;max-width:100%;white-space:normal;text-align:left;list-style-position:outside;padding-left:20px}.touch .kb li+li{margin-top:7px}
+
+/* six games in the menu of a phone held sideways */
+@media(max-height:500px){.games{gap:6px}.games a,.games b{font-size:15px;padding:11px 9px}}
