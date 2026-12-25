@@ -6,3 +6,5 @@ body.ride #pl,body.ride #info,body.ride #combo,body.ride #go,body.ride #pad,body
 #keys .mv span{flex-basis:215px}#combo div{top:auto;bottom:26%;font-size:74px}
 .touch #lift{display:none}.touch #combo div{bottom:auto}.touch #info b{font-size:26px}.touch #info{font-size:17px}#pad .rage{grid-template-areas:". special roll jump" ". grab kick hit"}@media(orientation:portrait){#pad .rage{grid-template-areas:"special roll jump" ". grab kick" ". . hit"}}
 @media(max-height:500px){#lift{display:none}#stages b{font-size:16px;min-width:180px}}@media(max-width:700px){#lift{display:none}}
+#title .logo{position:relative;width:max-content}#title .cup{position:absolute;left:calc(100% + .15em);top:50%;height:1.55em;width:1.55em;transform:translateY(-50%) rotate(8deg);filter:drop-shadow(0 6px 0 #0c2227)}@media(orientation:portrait){#title .cup{left:50%;top:auto;bottom:calc(100% + .15em);transform:translateX(-50%) rotate(8deg)}}
+@media(max-height:400px){#title .tag{display:none}#title .logo{margin-bottom:.35em}}
