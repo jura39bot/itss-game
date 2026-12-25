@@ -1,6 +1,7 @@
 // Penguin Rage: rendering, input and screens of the street brawler. Rules live in sim.js.
 import { stick } from '../../js/touch.js';
 import * as THREE from 'three';
+import { picture } from '../../js/post.js';
 import { ROSTER, byId } from '../../js/roster.js';
 import { t, lang, setLang, apply, store } from '../../js/i18n.js';
 import { makePenguin, animate } from '../../js/penguin.js';
@@ -12,8 +13,9 @@ import { Rage, bot, STAGES, ARMS, PCS, D, W } from './sim.js';
 import { buildStage, dispose, LOOK, makeProp, makeThing, makePc, makeTrain, COLS } from './world.js';
 import { makeHuman, armHuman, animHuman } from './human.js';
 import { gore, flashes, rain, lens } from './fx.js';
+import { mirror, light, thrift } from '../../js/shape.js';
 import { canvasTex } from '../../moto/js/world.js';
-const sfx = audio.sfx, body = document.body, G = gfx(34), { R, scene, cam } = G, lerp = THREE.MathUtils.lerp, PI = Math.PI;
+const sfx = audio.sfx, body = document.body, G = gfx(34), { R, scene, cam } = G, post = picture(R, { glow: .85, radius: .5, vig: .42, sat: 1.1, con: 1.1 }), wet = mirror(R, TOUCH ? .22 : .35), shade = thrift(R), neons = [0, 1].map(() => { const l = new THREE.PointLight('#fff', 0, 11, 1.3); scene.add(l); return l; }), lerp = THREE.MathUtils.lerp, PI = Math.PI;
 const hemi = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight(); sun.castShadow = true; sun.shadow.mapSize.setScalar(TOUCH ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 12, bottom: -10, far: 60 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; scene.add(hemi, sun, sun.target);
 const save = Object.assign({ open: 1, level: 0, best: 0, wave: 0, blood: true, picks: ['ubuntu', 'arch'] }, JSON.parse(store.get('itss-rage') || '{}')), keep = () => store.set('itss-rage', JSON.stringify(save));
 gamesNav('rage'); apply(); await document.fonts.load('40px "Lilita One"').catch(() => 0); await bar(20); const thumbs = await portraits(G), fx = particles(scene), BL = gore(scene), FL = flashes(scene), RN = rain(scene), LN = lens($('lens')), train = makeTrain(); scene.add(train); BL.on = save.blood;
@@ -21,7 +23,7 @@ const N = STAGES.length, isFlat = s => ['fall', 'down', 'dead'].includes(s);
 
 let M = null, set = null, setK = '', views = new Map(), screen = 'load', attract = true, two = false, endless = false, turn = 0, stage = 0, now = 0, shake = 0, slow = 0, zoom = 0, cx = 8, carry = null, credits = 0, boss = null, tgt = [null, null], contT = 0; const pens = {};
 function start(k, auto, o = {}) {
-  attract = auto; stage = k; const q = STAGES[k].set; if (setK !== q + lang) { if (set) dispose(set); set = buildStage(q); scene.add(set); setK = q + lang; const L = LOOK[q]; scene.background = new THREE.Color(L.fog); scene.fog = new THREE.Fog(L.fog, 26, 75); hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2]; sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; }
+  attract = auto; stage = k; const q = STAGES[k].set; if (setK !== q + lang) { if (set) dispose(set); set = buildStage(q, wet); scene.add(set); setK = q + lang; const L = LOOK[q]; scene.background = new THREE.Color(L.fog); scene.fog = new THREE.Fog(L.fog, 26, 75); hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2]; sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; }
   for (const v of views.values()) scene.remove(v); views.clear(); fx.clear(); BL.clear(); FL.clear(); LN.clear(); BL.wall = set.userData.wall; RN.m.visible = !!set.userData.rain && !CALM; const ids = auto ? ['ubuntu', 'freebsd'] : save.picks.slice(0, two ? 2 : 1); M = new Rage({ stage: k, heroes: ids, stats: ids.map(i => byId(i).stats), level: auto ? 1 : save.level, carry, ...o }); boss = null; tgt = [null, null]; slow = zoom = shake = 0; $('go').textContent = ''; $('bossbar').className = ''; panels(); audio.setSong({ root: [0, 3, 5, -2, 2, 7][k], boss: false });
 }
 const HC = ['#ffd23f', '#38c6ff'], ringG = new THREE.RingGeometry(.72, .92, 36).rotateX(-PI / 2), eliteM = new THREE.MeshBasicMaterial({ color: '#ff2a2a', transparent: true, opacity: .8, depthWrite: false, toneMapped: false }), WHITE = new THREE.MeshBasicMaterial({ color: '#fff', toneMapped: false }), REDM = new THREE.MeshBasicMaterial({ color: '#ff4a2a', toneMapped: false });
@@ -64,7 +66,7 @@ function draw(dt) {
 }
 const POW = { fr: ['PAF !', 'BAM !', 'SEGFAULT !', 'VLAN !', 'SIGKILL !', 'CRAC !'], en: ['POW!', 'BAM!', 'SEGFAULT!', 'WHAM!', 'SIGKILL!', 'CRACK!'] }, TR = { l1: [1.5, 0], l2: [1.5, .2], l3: [1.7, 0], l4: [2.4, 0], jk: [2.1, -.5], a1: [1.7, -.2], dive: [1.9, -1], dash: [1.8, 0] };
 const armCol = k => ['katana', 'knife'].includes(k) ? '#bfefff' : k === 'hammer' ? '#ffb020' : '#ffffff';
-function sever(b, parts, dir) { const g = views.get('f' + b.key); if (!g) return; const u = g.userData; tint(g, null); for (const [k, o, y] of [['head', u.head, 1.7], ['al', u.al, 1.2], ['ar', u.ar, 1.2]]) if (parts.includes(k)) { const c = o.clone(true); c.scale.setScalar(b.big); c.visible = true; c.rotation.set(0, 0, 0); BL.limb(c, b.x, b.y + y * b.big, b.z, dir * (3 + Math.random() * 6), 6 + Math.random() * 5); } }
+function sever(b, parts, dir) { const g = views.get('f' + b.key); if (!g) return; const u = g.userData; tint(g, null); for (const [k, o, y] of [['head', u.head, 1.7], ['al', u.al, 1.2], ['ar', u.ar, 1.2]]) if (parts.includes(k)) { const c = u.gib(k); for (const q of o.children) c.add(q.clone(true)); c.scale.setScalar(b.big); c.visible = true; c.rotation.set(0, 0, 0); BL.limb(c, b.x, b.y + y * b.big, b.z, dir * (3 + Math.random() * 6), 6 + Math.random() * 5); } }
 function events() {
   for (const e of M.events.splice(0)) { const b = e.b, on = !attract, c = b?.i ? 'b' : '';
     switch (e.type) {
@@ -136,6 +138,6 @@ let padC = true, last = performance.now(); function frame(ts) {
   if (screen !== 'end' && screen !== 'cont') { const I = attract ? M.heroes.map(h => bot(M, h)) : input(), n = Math.max(1, Math.ceil(dt * 60 - .2)); for (let i = 0; i < n; i++) { M.step(dt / n, I); for (const o of I) for (const k of ACT) o[k] = false; } events(); }
   if (screen === 'game') hud(); const f = $('flash'); if (f.style.opacity > 0) f.style.opacity = Math.max(0, f.style.opacity - dt * 1.6);
   const v = M.stop > 0 ? dt * .15 : dt; draw(dt); fx.step(v); BL.step(v); FL.step(v); RN.step(dt, cx); LN.step(real); const A = M.alive(), foc = zoom > .3 && A.length === 1 ? clamp(A[0].x - (M.cam + W), -5, 5) * .22 * Math.min(1, zoom) : 0; const tall = cam.aspect < .8 ? .66 : 1, h0 = A[0], mid = tall < 1 && h0 && !attract ? clamp(h0.x + h0.face * 1.2, M.cam + W * tall, M.cam + W * (2 - tall)) : M.cam + W; cx += (mid + foc - cx) * Math.min(1, dt * 7); zoom = Math.max(0, zoom - real * 1.7); const dist = Math.max(15.4, 15.4 * 1.72 * tall / cam.aspect) * (1 - (CALM ? 0 : Math.min(1, zoom)) * .09), s = CALM ? 0 : shake; shake = Math.max(0, shake - real * 2.8);
-  cam.position.set(cx + (Math.random() - .5) * s * .55, 5.1 + dist * .1 + (Math.random() - .5) * s * .45, dist); cam.lookAt(cx, 2.1, 0); cam.rotation.z += (Math.random() - .5) * s * .012; sun.target.position.set(cx, 0, 0); sun.position.set(cx - 7, 17, 13); R.render(scene, cam); G.pace(real, screen === 'game');
+  cam.position.set(cx + (Math.random() - .5) * s * .55, 5.1 + dist * .1 + (Math.random() - .5) * s * .45, dist); cam.lookAt(cx, 2.1, 0); cam.rotation.z += (Math.random() - .5) * s * .012; sun.target.position.set(cx, 0, 0); sun.position.set(cx - 7, 17, 13); { const NE = set.userData.neon, k0 = Math.round((cx - 4 - NE[0]?.[0]) / 8) || 0; neons.forEach((l, i) => { const n = NE[Math.max(0, k0) + i]; l.intensity = n ? 15 : 0; if (n) { l.position.set(n[0], 3.4, -D + .4); l.color.set(n[1]); } }); } light(scene); wet.render(scene, cam, [set.userData.floor, RN.m].filter(o => o.visible), now); shade(); post.render(scene, cam); G.pace(real, screen === 'game');
 }
-await bar(90); title(); requestAnimationFrame(frame); window.__rage = { get M() { return M; }, get screen() { return screen; }, makeHuman, scene, get dpr() { return G.dpr; }, get credits() { return credits; }, blood: BL, info: R.info, save };
+await bar(90); title(); requestAnimationFrame(frame); window.__rage = { gpu: { R, scene, cam, post, mirror: wet }, get M() { return M; }, get screen() { return screen; }, makeHuman, scene, get dpr() { return G.dpr; }, get credits() { return credits; }, blood: BL, info: R.info, save };

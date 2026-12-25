@@ -1,5 +1,6 @@
 // Unix Flipper: rendering, dot display, input and screens of the pinball. Physics and rules live in sim.js.
 import * as THREE from 'three';
+import { picture } from '../../js/post.js';
 import { t, lang, setLang, apply, store } from '../../js/i18n.js';
 import { makePenguin, animate } from '../../js/penguin.js';
 import * as audio from '../../js/audio.js';
@@ -7,9 +8,11 @@ import * as market from '../../js/market.js';
 import { $, TOUCH, CALM, clamp, gfx, bar, particles, banner, say, gamesNav } from '../../js/kit.js';
 import { canvasTex, merge } from '../../moto/js/world.js';
 import './data.js';
+import { hall, halo, shine } from '../../js/room.js';
+import { mirror, thrift } from '../../js/shape.js';
 import { mascot, dance } from './mascots.js';
 import { Pinball, bot, SSH, POST, PKGS, BASH, SPIN2, REL, SETS, WALLS, SLINGS, BUMPERS, BR, HOLE, UNIX, STAND, LANES, SPIN, SERVER_Y, RAMPS, MISSIONS, FL, R as BALL } from './sim.js';
-const sfx = audio.sfx, body = document.body, PI = Math.PI, G = gfx(38, frameCam), { R, scene, cam } = G, camP = new THREE.Vector3(), lerp = THREE.MathUtils.lerp;
+const sfx = audio.sfx, body = document.body, PI = Math.PI, G = gfx(38, frameCam), { R, scene, cam } = G, post = picture(R, { glow: .6, radius: .45, vig: .36, sat: 1.1, con: 1.08 }), gloss = mirror(R, TOUCH ? .22 : .35), shade = thrift(R), camP = new THREE.Vector3(), lerp = THREE.MathUtils.lerp;
 function frameCam(c) { const a = c.aspect, wide = a > 1.25, d = wide ? 30.4 : Math.max(25.5, 11.6 / a / Math.tan(c.fov * PI / 360) / 2 + 9); camP.set(.5, d * .8, -9.6 + d * .62); c.position.copy(camP); c.lookAt(.5, 0, wide ? -9.7 : -9.9); c.updateMatrixWorld(); }
 G.resize(); scene.background = new THREE.Color('#080d18'); scene.environmentIntensity = .5; scene.add(new THREE.HemisphereLight('#cfe0ff', '#2a1a4a', .75)); const sun = new THREE.DirectionalLight('#fff3dc', 1.9); sun.position.set(-6, 20, 2); sun.target.position.set(.5, 0, -10); sun.castShadow = true; sun.shadow.mapSize.setScalar(TOUCH ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, far: 45 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; scene.add(sun, sun.target);
 const flash = new THREE.PointLight('#ff7a2f', 0, 16, 1.3); scene.add(flash); const strobe = (x, y, c, n = 60) => { flash.color.set(c); flash.position.set(x, 2.5, -y); flash.intensity = CALM ? n * .3 : n; };
@@ -33,7 +36,7 @@ const floorFor = v => { const S = TOUCH ? 64 : 84, th = THEME[v], W = 11 * S, H 
   // apron under the flippers
   c.fillStyle = '#14182a'; c.beginPath(); c.moveTo(X(-5), Y(1.5)); c.lineTo(X(-1.3), Y(.1)); c.lineTo(X(1.3), Y(.1)); c.lineTo(X(5), Y(1.5)); c.lineTo(X(5), H); c.lineTo(X(-5), H); c.fill(); out('$ sudo ./flipper', -3, -.35, 34, '#3dff8b'); out('UNIX 1969', 3, -.35, 34, '#ff9b4a'); });
   }; const floorT = [], floorOf = v => floorT[v] ||= floorFor(v);
-{ const f = new THREE.Mesh(new THREE.PlaneGeometry(11, 23), floorM = new THREE.MeshPhysicalMaterial({ map: floorOf(0), roughness: .38, clearcoat: .8, clearcoatRoughness: .2 })); f.rotation.x = -PI / 2; f.position.set(.5, 0, -9.5); f.receiveShadow = true; T.add(f); }
+{ const f = new THREE.Mesh(new THREE.PlaneGeometry(11, 23), floorM = new THREE.MeshPhongMaterial({ map: floorOf(0), color: new THREE.Color().setScalar(1.25), specular: '#223344', shininess: 40 })); f.rotation.x = -PI / 2; f.position.set(.5, 0, -9.5); f.receiveShadow = true; T.add(f); }
 const wallM = std('#e9f3f5', { metalness: .6, roughness: .2 }), neon = glow('#ff7a2f'), B1 = new THREE.BoxGeometry(1, 1, 1);
 { const A = [], N = []; for (const s of WALLS) { const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], l = Math.hypot(dx, dy), p = [(s.a[0] + s.b[0]) / 2, .33, -(s.a[1] + s.b[1]) / 2], r = [0, Math.atan2(dy, dx), 0]; A.push([new THREE.BoxGeometry(l + .08, .66, .12), '#e9f3f5', p, r]); N.push([new THREE.BoxGeometry(l + .08, .05, .07), '#fff', [p[0], .69, p[2]], r]); } const a = new THREE.Mesh(merge(A), wallM); a.castShadow = true; T.add(a, new THREE.Mesh(merge(N), neon)); }
 { const wood = std('#6b1f3f'), side = std('#1a1030'); for (const [x, y, sx, sy] of [[-5.45, 9.2, .7, 24.2], [6.45, 9.2, .7, 24.2], [.5, -2.6, 12.6, .7]]) { put(B1, wood, x, .4, y).scale.set(sx, 1.5, sy); put(B1, side, x, -1.3, y).scale.set(sx, 2, sy); }
@@ -135,5 +138,9 @@ function draw(dt) {
   neon.color.set(P.tilted ? '#30343c' : P.wiz > 0 ? `hsl(${now * 300 % 360},100%,60%)` : P.dbl > 0 && bl ? '#3dff8b' : P.multi && bl ? '#38c6ff' : P.mission ? MCOL[P.mission.i] : glowC); plung.position.z = -.3 + P.pull * .75; bsod = Math.max(0, bsod - dt); srvHit = Math.max(0, srvHit - dt * 3); srv.position.x = Math.sin(now * 70) * srvHit * .09; serverScreen();
   joy = Math.max(0, joy - dt); tux.forEach((p, i) => animate(p, { t: now + i, run: 0, joy: joy > 0 ? 1 + i : 0, stun: P.tilted ? 1 : 0, kind: 'dazed', seed: i })); drawDots();
 }
-let last = performance.now(); function frame(ts) { requestAnimationFrame(frame); const real = Math.min(.1, (ts - last) / 1000); last = ts; if (screen === 'pause' || screen === 'keys' && !attract) return; let dt = Math.min(real, .04); now += dt; if (slow > 0) { slow -= real; dt *= .3; } if (screen !== 'end') { P.step(dt, attract ? bot(P) : input()); events(); } if (screen === 'game') hud(); draw(dt); trail.step(dt); const off = screen === 'title' && innerWidth > 900 ? -5.2 : 0; cam.position.x += (camP.x + off - cam.position.x) * Math.min(1, real * 4); R.render(scene, cam); G.pace(real, screen === 'game'); }
-hints(); prices(); setInterval(prices, 60000); await bar(95); title(); requestAnimationFrame(frame); window.__flip = { inView() { return [[-5, -1], [6, -1], [-5, 20], [6, 20]].every(([x, y]) => { const v = new THREE.Vector3(x, 0, -y).project(cam); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1.02 && v.z < 1; }); }, get P() { return P; }, get screen() { return screen; }, get dpr() { return G.dpr; }, get naming() { return !!nm; }, info: R.info, save };
+// arcade hall, lacquer on the playfield, a stand under the big mascot
+const room = hall({ y: -8, x: 14 }), ground = []; scene.add(room); gloss.floor(floorM, { wet: 1.1, blur: 1.2, puddles: 0 }); T.traverse(o => { if (o.material === floorM) ground.push(o); });
+{ const g = new THREE.Group(); g.position.set(9.1, -.12, -6.6); T.add(g); put(new THREE.CylinderGeometry(1.75, 1.95, .5, 48), std('#1b2240', { metalness: .6, roughness: .25 }), 0, -.25, 0, g); put(new THREE.CylinderGeometry(1.1, 1.5, 7.4, 40), std('#141a30', { metalness: .4 }), 0, -4.2, 0, g); for (const [a, y, c] of [[1.8, .0, '#ff7a2f'], [1.96, -.48, '#38c6ff']]) put(new THREE.TorusGeometry(a, .055, 8, 60).rotateX(PI / 2), glow(c), 0, y, 0, g); room.add(g); }
+for (const o of bumps) { const h = new THREE.Sprite(halo('#ffb43f', .28)); h.scale.setScalar(3.4); h.position.y = .5; o.g.add(h); } shine(scene, 1.3);
+let last = performance.now(); function frame(ts) { requestAnimationFrame(frame); const real = Math.min(.1, (ts - last) / 1000); last = ts; if (screen === 'pause' || screen === 'keys' && !attract) return; let dt = Math.min(real, .04); now += dt; if (slow > 0) { slow -= real; dt *= .3; } if (screen !== 'end') { P.step(dt, attract ? bot(P) : input()); events(); } if (screen === 'game') hud(); draw(dt); trail.step(dt); const off = screen === 'title' && innerWidth > 900 ? -5.2 : 0; cam.position.x += (camP.x + off - cam.position.x) * Math.min(1, real * 4); gloss.render(scene, cam, [...ground, room], now); shade(); post.render(scene, cam); G.pace(real, screen === 'game'); }
+hints(); prices(); setInterval(prices, 60000); await bar(95); title(); requestAnimationFrame(frame); window.__flip = { gpu: { R, scene, cam, post, mirror: gloss }, inView() { return [[-5, -1], [6, -1], [-5, 20], [6, 20]].every(([x, y]) => { const v = new THREE.Vector3(x, 0, -y).project(cam); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1.02 && v.z < 1; }); }, get P() { return P; }, get screen() { return screen; }, get dpr() { return G.dpr; }, get naming() { return !!nm; }, info: R.info, save };
