@@ -12,6 +12,8 @@ export const AXES = ['speed', 'accel', 'grip', 'weight'], RIDERS = [
   { id: 'rocco', name: 'Rocco', t: 'FreeBSD', f: 0, st: [8, 4, 6, 10], skin: '#c98d63', hair: '#14110f', cut: 'mohawk', ink: 1, c1: '#23262b', c2: '#e0141c', c3: '#8c1016' },
   { id: 'lena', name: 'Léna', t: 'HP-UX', f: 1, st: [7, 7, 7, 5], skin: '#f4cdb2', hair: '#e2b65a', cut: 'pony', c1: '#f2f4f5', c2: '#0b8bd0', c3: '#0b3d63' },
   { id: 'sacha', name: 'Sacha', t: 'SPARC', f: 0, st: [9, 7, 5, 5], skin: '#e2b08c', hair: '#2a1d16', cut: 'short', c1: '#1f6f78', c2: '#ffd23f', c3: '#0d2b30' },
+  { id: 'maeva', name: 'Maeva', t: 'Slackware', f: 1, st: [8, 8, 8, 4], skin: '#eebf9d', hair: '#4a2a1a', cut: 'long', c1: '#ff5a7a', c2: '#e6fffb', c3: '#14323a' },
+  { id: 'margaux', name: 'Margaux', t: 'Gentoo', f: 1, st: [9, 6, 8, 5], skin: '#f6d2b8', hair: '#d9a55a', cut: 'pony', c1: '#7a3df0', c2: '#ffd23f', c3: '#231548' },
 ], riderById = id => RIDERS.find(r => r.id === id) || RIDERS[0];
 // top in m/s; the order is the one of the saved games
 export const BIKES = [

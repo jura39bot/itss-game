@@ -9,4 +9,6 @@ export const AXES = ['speed', 'pop', 'bal', 'spin', 'grip', 'tough'], CAST = [
   { id: 'tom', name: 'Tom', f: 0, st: [7, 6, 6, 6, 9, 9], skin: '#f0bd9c', hair: '#c9602a', cut: 'short', beard: 1, top: 'shirt', c1: '#b32a33', leg: '#23324a', shoe: '#8a5a32', hat: 'cap', hc: '#23324a', deck: ['#b32a33', '#f3e6c8'] },
   { id: 'yuna', name: 'Yuna', f: 1, st: [7, 9, 9, 8, 4, 5], skin: '#f2c8a0', hair: '#8b5cff', cut: 'long', top: 'hoodie', c1: '#e9edf2', leg: '#2a2438', shoe: '#8b5cff', hat: 'beanie', hc: '#2a2438', deck: ['#8b5cff', '#ff9ad0'] },
   { id: 'rocco', name: 'Rocco', f: 0, st: [6, 6, 7, 5, 10, 10], skin: '#c98d63', hair: '#14110f', cut: 'mohawk', top: 'tank', c1: '#e9edf2', leg: '#31343b', shoe: '#e9edf2', ink: 1, deck: ['#a6e22e', '#14110f'] },
+  { id: 'maeva', name: 'Maeva', f: 1, st: [8, 9, 7, 9, 5, 5], skin: '#eebf9d', hair: '#4a2a1a', cut: 'long', top: 'hoodie', c1: '#ff5a7a', leg: '#5b83b5', shoe: '#ffffff', deck: ['#ff5a7a', '#38e0d0'] },
+  { id: 'margaux', name: 'Margaux', f: 1, st: [9, 7, 9, 6, 7, 5], skin: '#f6d2b8', hair: '#d9a55a', cut: 'pony', top: 'tee', c1: '#38c6ff', leg: '#f1efe8', shoe: '#ffd23f', hat: 'cap', hc: '#7a3df0', deck: ['#7a3df0', '#ffd23f'] },
 ], byId = id => CAST.find(c => c.id === id) || CAST[0];

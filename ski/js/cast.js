@@ -8,4 +8,6 @@ export const AXES = ['speed', 'turn', 'air', 'bal', 'style', 'tough'], CAST = [
   { id: 'ski_paco', name: 'Paco', f: 0, st: [6, 8, 8, 6, 10, 6], skin: '#dba57d', hair: '#2a1a12', cut: 'dreads', top: 'hoodie', c1: '#2fb56a', leg: '#7a3f9d', shoe: '#ffffff', ski: ['#2fb56a', '#ff5ad0'], lens: '#ffd23f' },
   { id: 'ski_noor', name: 'Noor', f: 1, st: [8, 8, 7, 9, 6, 6], skin: '#8a5636', hair: '#120d0b', cut: 'afro', top: 'hoodie', c1: '#f3f5f7', leg: '#d4335c', shoe: '#d4335c', ski: ['#d4335c', '#ffffff'], lens: '#38c6ff' },
   { id: 'ski_gus', name: 'Gus', f: 0, st: [7, 5, 6, 8, 7, 10], skin: '#f0bd9c', hair: '#b9562a', cut: 'short', beard: 1, top: 'hoodie', c1: '#5f6b3a', leg: '#8a5a32', shoe: '#22262b', hat: 'beanie', hc: '#d4335c', ski: ['#d9a566', '#5f6b3a'], lens: '#e9edf2' },
+  { id: 'ski_maeva', name: 'Maeva', f: 1, st: [8, 7, 9, 7, 8, 5], skin: '#eebf9d', hair: '#4a2a1a', cut: 'long', top: 'hoodie', c1: '#ff5a7a', leg: '#ffffff', shoe: '#38e0d0', hat: 'beanie', hc: '#38e0d0', ski: ['#ff5a7a', '#38e0d0'], lens: '#ffd23f' },
+  { id: 'ski_margaux', name: 'Margaux', f: 1, st: [9, 8, 6, 8, 7, 6], skin: '#f6d2b8', hair: '#d9a55a', cut: 'pony', top: 'hoodie', c1: '#ffd23f', leg: '#3d2b7a', shoe: '#ffffff', hat: 'beanie', hc: '#7a3df0', ski: ['#7a3df0', '#ffd23f'], lens: '#ff5ad0' },
 ], byId = id => CAST.find(c => c.id === id) || CAST[0];
