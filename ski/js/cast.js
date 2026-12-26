@@ -1,0 +1,11 @@
+// Who skis. Invented people. st: speed, turn, air, balance, style, tough. The fields after that dress the body made by skate/js/skaters.js
+export const AXES = ['speed', 'turn', 'air', 'bal', 'style', 'tough'], CAST = [
+  { id: 'ski_lou', name: 'Lou', f: 1, st: [7, 8, 8, 7, 9, 5], skin: '#efc3a4', hair: '#d9a24a', cut: 'pony', top: 'hoodie', c1: '#19b8c9', leg: '#f4c430', shoe: '#23262d', hat: 'beanie', hc: '#ff5a7a', ski: ['#ff5a7a', '#ffffff'], lens: '#ffb020' },
+  { id: 'ski_idris', name: 'Idris', f: 0, st: [9, 7, 7, 7, 6, 8], skin: '#6b4028', hair: '#15100d', cut: 'short', beard: 1, top: 'hoodie', c1: '#e2442f', leg: '#23324a', shoe: '#e9edf2', hat: 'helmet', hc: '#f4f6f7', ski: ['#e2442f', '#1c2330'], lens: '#38c6ff' },
+  { id: 'ski_mila', name: 'Mila', f: 1, st: [6, 7, 9, 9, 8, 5], skin: '#f1cdb0', hair: '#7a2f1c', cut: 'long', top: 'hoodie', c1: '#8a4fff', leg: '#e9edf2', shoe: '#8a4fff', hat: 'beanie', hc: '#ffd23f', ski: ['#8a4fff', '#ffd23f'], lens: '#a6e22e' },
+  { id: 'ski_sven', name: 'Sven', f: 0, st: [8, 6, 9, 8, 5, 8], skin: '#f0c4a6', hair: '#dcb878', cut: 'short', beard: 1, top: 'hoodie', c1: '#2b62d9', leg: '#ffd23f', shoe: '#1c2330', hat: 'helmet', hc: '#ffd23f', ski: ['#2b62d9', '#ffd23f'], lens: '#ff8a1f' },
+  { id: 'ski_kenza', name: 'Kenza', f: 1, st: [9, 9, 6, 6, 7, 7], skin: '#c98d63', hair: '#1b1412', cut: 'bob', top: 'hoodie', c1: '#ff8a1f', leg: '#1f2430', shoe: '#ff8a1f', hat: 'helmet', hc: '#1f2430', ski: ['#ff8a1f', '#1f2430'], lens: '#ff5ad0' },
+  { id: 'ski_paco', name: 'Paco', f: 0, st: [6, 8, 8, 6, 10, 6], skin: '#dba57d', hair: '#2a1a12', cut: 'dreads', top: 'hoodie', c1: '#2fb56a', leg: '#7a3f9d', shoe: '#ffffff', ski: ['#2fb56a', '#ff5ad0'], lens: '#ffd23f' },
+  { id: 'ski_noor', name: 'Noor', f: 1, st: [8, 8, 7, 9, 6, 6], skin: '#8a5636', hair: '#120d0b', cut: 'afro', top: 'hoodie', c1: '#f3f5f7', leg: '#d4335c', shoe: '#d4335c', ski: ['#d4335c', '#ffffff'], lens: '#38c6ff' },
+  { id: 'ski_gus', name: 'Gus', f: 0, st: [7, 5, 6, 8, 7, 10], skin: '#f0bd9c', hair: '#b9562a', cut: 'short', beard: 1, top: 'hoodie', c1: '#5f6b3a', leg: '#8a5a32', shoe: '#22262b', hat: 'beanie', hc: '#d4335c', ski: ['#d9a566', '#5f6b3a'], lens: '#e9edf2' },
+], byId = id => CAST.find(c => c.id === id) || CAST[0];

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>OS Skate</title>
-<meta name="description" content="Jeu de skate en 3D : skatepark, pumptrack et course de rue à coups de poing. A 3D skateboarding game: skatepark, pump track and a street brawl on boards.">
-<meta property="og:title" content="OS Skate"><meta property="og:description" content="Flips, grinds, pumptrack et descente à coups de poing."><meta property="og:image" content="../assets/skate.jpg">
+<meta name="description" content="Jeu de skate en 3D : skatepark, pumptrack et descente de rue. A 3D skateboarding game: skatepark, pump track and downhill street runs.">
+<meta property="og:title" content="OS Skate"><meta property="og:description" content="Flips, grinds, pumptrack et descente de rue à fond."><meta property="og:image" content="../assets/skate.jpg">
 <meta name="theme-color" content="#14505c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="../assets/icon.png">
@@ -31,14 +31,11 @@
 
 <section id="hud">
   <div id="pos"><b></b><small></small></div><div id="prog"><i></i></div><time id="time"></time>
-  <div id="foe"><b></b><div class="g"><i></i></div></div>
-  <div id="score2"><b></b><small></small></div><div id="word"></div><div id="line"><span></span><b></b></div><div id="bal"><i></i></div>
-  <div class="me"><img alt=""><div><small data-t="pilotHp"></small><div class="g hp"><i></i></div><small data-t="boardHp"></small><div class="g bk"><i></i></div><small data-t="turbo"></small><div class="g ni"><i></i></div></div><div id="arm"><b></b><small></small></div></div>
-  <div id="speed"><b></b><small>km/h</small><em></em></div>
+  <div id="score2"><b></b><small></small></div><div id="heat"><i></i></div><div id="word"></div><div id="line"><span></span><b></b></div><div id="bal"><i></i></div>
+  <div id="speed"><b></b><small>km/h</small></div>
   <div id="hints"></div><div id="msgs"></div><div id="banner"></div>
   <div id="pad"><div id="steer"><i>◀</i><i>▶</i></div>
-    <div class="r sk"><button data-k="manual" data-t="k_manual"></button><button data-k="down" data-t="b_pump"></button><button data-k="flip" data-t="k_flip"></button><button data-k="grab" data-t="k_grab"></button><button data-k="grind" data-t="k_grind"></button><button data-k="jump" data-t="b_ollie"></button></div>
-    <div class="r st"><button data-k="brake" data-t="b_brake"></button><button data-k="swap" data-t="k_swap"></button><button data-k="flip" data-t="k_flip"></button><button data-k="nitro" data-t="k_turbo"></button><button data-k="kick" data-t="k_kick"></button><button data-k="fist" data-t="k_fist"></button><button data-k="arm" data-t="k_arm"></button><button data-k="jump" data-t="k_jump"></button></div></div>
+    <div class="r sk"><button data-k="manual" data-t="k_manual"></button><button data-k="down"><span data-t="b_pump"></span><span data-t="b_brake"></span></button><button data-k="flip" data-t="k_flip"></button><button data-k="grab" data-t="k_grab"></button><button data-k="grind" data-t="b_grind"></button><button data-k="jump" data-t="b_ollie"></button></div></div>
 </section>
 
 <section id="keys" class="screen dim"><div class="panel wide"><h2 id="keyTitle"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>

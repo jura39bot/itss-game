@@ -18,11 +18,19 @@ Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec se
 
 ## OS Skate (`skate/`)
 
-**FR** Huit skateurs et skateuses, trois modes. Skatepark : flips, grabs, grinds, manuals et gros sauts dans les courbes, de jour ou de nuit. Pumptrack : prendre de la vitesse sans pousser, à quatre sur la piste. Descente de rue : quatre routes, poing, pied, armes, voitures et police. **EN** Eight skaters, women and men, three modes. Skatepark: flips, grabs, grinds, manuals and big airs, by day or night. Pump track: gain speed without pushing, four on the track. Street race: four roads, fists, kicks, weapons, cars and police.
+**FR** Huit skateurs et skateuses, trois modes. Skatepark : flips, grabs, grinds, manuals, reverts et gros sauts dans les courbes, de jour ou de nuit. Pumptrack : prendre de la vitesse sans pousser, à quatre sur la piste. Descente de rue : quatre rues en pente, six skateurs, des pointes au-delà de 90 km/h, barres, rebords, escaliers et tremplins, circulation dans les deux sens. Aucune bagarre : on gagne par la ligne, la vitesse et les combos. **EN** Eight skaters, women and men, three modes. Skatepark: flips, grabs, grinds, manuals, reverts and big airs, by day or night. Pump track: gain speed without pushing, four on the track. Street run: four streets that drop through town, six skaters, bursts above 90 km/h, rails, ledges, stairs and ramps, traffic both ways. No fighting: you win with your line, your speed and your combos.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/skate/
 
-Tests: `GPU=gl-egl node tools/skate-play.mjs http://127.0.0.1:8931/skate/ /tmp [menus|park|tricks|pump|road|fight|phone|fps]`.
+Tests: `GPU=gl-egl node tools/skate-play.mjs http://127.0.0.1:8931/skate/ /tmp [menus|park|tricks|pump|road|street|phone|fps]`.
+
+## OS Ski (`ski/`)
+
+**FR** Quatre épreuves de neige et une Coupe qui les enchaîne, huit skieurs et skieuses, un public de pingouins. Saut à ski : trois tremplins, élan, équilibre en vol, télémark et cinq notes. Freestyle : bosses, barres, vrilles, saltos et grabs. Skicross : quatre au départ. Avalanche : descendre le plus loin possible devant la neige. Jeu, personnages et pistes originaux. **EN** Four snow events and a Cup that links them, eight skiers, a crowd of penguins. Ski jump: three hills, in-run, balance in flight, telemark and five marks. Freestyle: kickers, rails, spins, flips and grabs. Ski cross: four at the start. Avalanche: get as far as you can ahead of the snow. Original game, characters and slopes.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/ski/
+
+Tests: `GPU=gl-egl node tools/ski-play.mjs http://127.0.0.1:8931/ski/ /tmp [menus|poses|sjump|free|cross|ava|cup|phone|fps]`.
 
 ## Penguin Stunts (`stunts/`)
 
