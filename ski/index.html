@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="icon" href="../assets/icon.png">
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../moto/css/moto.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/ski.css">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../skate/css/hud.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/ski.css">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
 </head>
 <body data-screen="load">
@@ -20,7 +20,7 @@
 <section id="load" class="screen"><h1 class="logo"><span>OS</span><span>Ski</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
 
 <section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS</span><span>Ski</span></h1><p class="tag" data-t="i_tag"></p>
-  <button id="bCup" class="big" data-t="i_cup"></button><button id="bsjump" class="big" data-t="i_sjump"></button><button id="bfree" class="big" data-t="i_free"></button><button id="bcross" class="big" data-t="i_cross"></button><button id="bava" class="big" data-t="i_ava"></button><button id="bHelp" data-t="keys"></button></div></section>
+  <button id="bCup" class="big" data-t="i_cup"></button><button id="bdown" class="big" data-t="i_down"></button><button id="bsjump" class="big" data-t="i_sjump"></button><button id="bfree" class="big" data-t="i_free"></button><button id="bcross" class="big" data-t="i_cross"></button><button id="bava" class="big" data-t="i_ava"></button><button id="bHelp" data-t="keys"></button></div></section>
 
 <section id="select" class="screen">
   <header><button class="back alt" data-t="back"></button><div><h2 id="modeName"></h2><p id="rec"></p></div></header>
@@ -32,8 +32,8 @@
 <section id="hud">
   <div id="pos"><b></b><small></small></div><div id="prog"><i></i></div><time id="time"></time><div id="score2"><b></b><small></small></div>
   <div id="line"><span></span><b></b></div><div id="bal"><i></i></div><div id="ret"><i></i></div><div id="wind"><i>➤</i><b></b></div><div id="snow"><i></i><b></b></div><div id="marks"></div>
-  <div id="speed"><b></b><small>km/h</small></div><div id="hints"></div><div id="msgs"></div><div id="banner"></div>
-  <div id="pad"><div id="stick"><i></i></div><div class="r ski"><button data-k="style" data-t="b_style"></button><button data-k="grab" data-t="b_grab"></button><button data-k="jump"></button></div></div>
+  <div id="flow"><i></i><b data-t="k_boost"></b></div><div id="speed"><b></b><small>km/h</small></div><div id="hints"></div><div id="msgs"></div><div id="banner"></div>
+  <div id="pad"><div id="stick"><i></i></div><div class="r ski"><button data-k="boost" data-t="b_boost"></button><button data-k="style" data-t="b_style"></button><button data-k="grab" data-t="b_grab"></button><button data-k="jump"></button></div></div>
 </section>
 
 <section id="keys" class="screen dim"><div class="panel wide"><h2 id="keyTitle"></h2><div id="helpBody"><div id="kbody"></div></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>

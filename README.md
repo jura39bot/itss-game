@@ -26,11 +26,11 @@ Tests: `GPU=gl-egl node tools/skate-play.mjs http://127.0.0.1:8931/skate/ /tmp [
 
 ## OS Ski (`ski/`)
 
-**FR** Quatre épreuves de neige et une Coupe qui les enchaîne, huit skieurs et skieuses, un public de pingouins. Saut à ski : trois tremplins, élan, équilibre en vol, télémark et cinq notes. Freestyle : bosses, barres, vrilles, saltos et grabs. Skicross : quatre au départ. Avalanche : descendre le plus loin possible devant la neige. Jeu, personnages et pistes originaux. **EN** Four snow events and a Cup that links them, eight skiers, a crowd of penguins. Ski jump: three hills, in-run, balance in flight, telemark and five marks. Freestyle: kickers, rails, spins, flips and grabs. Ski cross: four at the start. Avalanche: get as far as you can ahead of the snow. Original game, characters and slopes.
+**FR** Cinq épreuves de neige et une Coupe qui les enchaîne, huit skieurs et skieuses, un public de pingouins. Descente : six skieurs, falaises, canyons et forêts à plus de 100 km/h, turbo gagné par les figures. Saut à ski : trois tremplins, élan, équilibre en vol, télémark et cinq notes. Freestyle : bosses, barres, vrilles, saltos et grabs. Skicross : cinq au départ. Avalanche : descendre le plus loin possible devant la neige. Jeu, personnages et pistes originaux. **EN** Five snow events and a Cup that links them, eight skiers, a crowd of penguins. Descent: six skiers, cliffs, canyons and woods at over 100 km/h, with boost earned by tricks. Ski jump: three hills, in-run, balance in flight, telemark and five marks. Freestyle: kickers, rails, spins, flips and grabs. Ski cross: five at the start. Avalanche: get as far as you can ahead of the snow. Original game, characters and slopes.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/ski/
 
-Tests: `GPU=gl-egl node tools/ski-play.mjs http://127.0.0.1:8931/ski/ /tmp [menus|poses|sjump|free|cross|ava|cup|phone|fps]`.
+Tests: `GPU=gl-egl node tools/ski-play.mjs http://127.0.0.1:8931/ski/ /tmp [menus|poses|down|sjump|free|cross|ava|cup|phone|fps]`.
 
 ## Penguin Turbo (`turbo/`)
 

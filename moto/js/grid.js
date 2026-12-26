@@ -15,10 +15,10 @@ export const AXES = ['speed', 'accel', 'grip', 'weight'], RIDERS = [
 ], riderById = id => RIDERS.find(r => r.id === id) || RIDERS[0];
 // top in m/s; the order is the one of the saved games
 export const BIKES = [
-  { id: 'floppy', name: 'Floppy 125', file: 'k66', price: 0, top: 67, acc: 17, grip: 1.02, f: 'Un scooter. Personne ne se méfie, et c’est ton arme secrète.', e: 'A scooter. Nobody sees it coming, and that is your secret weapon.' },
-  { id: 'ssd', name: 'SSD 600', file: 's173', price: 1500, top: 70, acc: 18, grip: 1.05, f: 'Vraie sportive, vive et précise.', e: 'A real sports bike, lively and precise.' },
-  { id: 'xeon', name: 'Xeon 900', file: 's173', price: 4000, top: 73, acc: 19.5, grip: 1.06, kit: 1, f: 'Plus de couple, freins de course.', e: 'More torque, racing brakes.' },
-  { id: 'quantum', name: 'Quantum 1300', file: 's173', price: 9000, top: 76, acc: 21, grip: 1.09, kit: 2, f: 'Ailerons, deux échappements et aucune excuse.', e: 'Winglets, twin exhausts and no excuses.' },
+  { id: 'floppy', name: 'Floppy 125', file: 'k66', price: 0, top: 88, acc: 30, grip: 1.02, f: 'Un scooter. Personne ne se méfie, et c’est ton arme secrète.', e: 'A scooter. Nobody sees it coming, and that is your secret weapon.' },
+  { id: 'ssd', name: 'SSD 600', file: 's173', price: 1500, top: 93, acc: 32, grip: 1.05, f: 'Vraie sportive, vive et précise.', e: 'A real sports bike, lively and precise.' },
+  { id: 'xeon', name: 'Xeon 900', file: 's173', price: 4000, top: 98, acc: 34, grip: 1.06, kit: 1, f: 'Plus de couple, freins de course.', e: 'More torque, racing brakes.' },
+  { id: 'quantum', name: 'Quantum 1300', file: 's173', price: 9000, top: 104, acc: 37, grip: 1.09, kit: 2, f: 'Ailerons, deux échappements et aucune excuse.', e: 'Winglets, twin exhausts and no excuses.' },
 ];
 // w: how likely at the front, in the middle, at the back of the race. n: uses
 export const ITEMS = {
@@ -26,7 +26,7 @@ export const ITEMS = {
   shield: { w: [16, 6, 0], n: 1 }, bat: { w: [4, 12, 6], n: 5 }, bomb: { w: [0, 11, 6], n: 1 }, nitro: { w: [2, 14, 14], n: 1 }, nitro3: { w: [0, 5, 20], n: 3 }, bsod: { w: [0, 6, 8], n: 1 }, drone: { w: [0, 3, 8], n: 1 }, bolt: { w: [0, 0, 8], n: 1 }, root: { w: [0, 2, 16], n: 1 },
 };
 export const PRIZES = [1000, 650, 420, 250, 120, 80, 50, 40, 30, 20];
-const T = (id, fr, en, th, hour, tun, p) => ({ id, fr, en, th, hour, laps: 3, tun, p, soft: 20 });
+const T = (id, fr, en, th, hour, tun, p) => ({ id, fr, en, th, hour, laps: 3, tun, p: p.map(([x, z, y]) => [x * 1.25, z * 1.25, y * 1.3]), soft: 20 }); // wide bends: these bikes pass 400 km/h
 export const TRACKS = [
   T('coast', 'Côte Fibre', 'Fibre Coast', 'coast', 'day', [], [[0, 0, 0], [0, 190, 0], [-20, 380, 3], [60, 530, 8], [220, 560, 12], [330, 460, 10], [450, 380, 6], [600, 420, 4], [710, 320, 3], [660, 170, 6], [520, 90, 9], [430, -40, 7], [300, -150, 3], [120, -170, 0]]),
   T('forest', 'Col du Cloud', 'Cloud Pass', 'forest', 'day', [[.56, .61]], [[0, 0, 0], [0, 200, 3], [-60, 370, 10], [-30, 540, 18], [130, 600, 24], [270, 520, 26], [300, 370, 20], [420, 270, 14], [570, 330, 16], [700, 250, 20], [690, 90, 14], [560, 10, 8], [430, -80, 5], [370, -220, 3], [210, -270, 0], [60, -180, 0]]),
