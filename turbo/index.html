@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Penguin Turbo</title>
+<meta name="description" content="Course arcade à l’ancienne : 300 km/h, dérapages, aspiration, 15 rivaux et un Grand Tour à embranchements. Old-school arcade racing: 300 km/h, power slides, slipstream, 15 rivals and a branching Grand Tour.">
+<meta property="og:title" content="Penguin Turbo"><meta property="og:description" content="Course arcade à l’ancienne : 300 km/h, dérapages, aspiration, 15 rivaux et un Grand Tour à embranchements. Old-school arcade racing: 300 km/h, power slides, slipstream, 15 rivals and a branching Grand Tour."><meta property="og:image" content="../assets/turbo.jpg">
+<meta name="theme-color" content="#0a57dc">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/turbo.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="Penguin Turbo"></canvas><div id="flash"></div>
+<section id="load" class="screen"><h1 class="logo"><span>Penguin</span><span>Turbo</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Penguin</span><span>Turbo</span></h1><p class="tag" data-t="v_tag"></p><button id="bRace" class="big" data-t="v_play"></button><button id="bHelp" data-t="keys"></button><a id="oldgame" href="../stunts/" data-t="v_old"></a></div></section>
+<section id="garage" class="screen"><div class="gtop"><button id="bBackG" class="alt" data-t="back"></button></div><div class="gmid"><aside id="carcard"></aside></div><div class="gbot"><div id="tracks"></div><div class="gopt"><div id="opts"></div><button id="bGo" class="big" data-t="v_go"></button></div></div></section>
+<section id="hud"><div id="tt"><span data-t="v_time"></span><b></b></div><div id="pos"><b></b><i></i></div><div id="info"></div><canvas id="map" width="240" height="240"></canvas>
+<div id="spd"><div id="rev"></div><p><i id="gr"></i><b></b><span>km/h</span></p><div id="tur"><i></i><span data-t="v_turbo"></span></div></div><div id="wrong" hidden data-t="v_off"></div><div id="msgs"></div><div id="banner"></div>
+<div id="pad"><div id="steer"><i>‹</i><i>›</i></div><div class="r turbo"><button data-k="cam" data-t="v_cam"></button><button data-k="dn">−</button><button data-k="up">+</button><button data-k="brk" data-t="v_brake"></button><button data-k="drift" data-t="v_drift"></button><button data-k="boost" data-t="v_turbo"></button></div></div></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="kbody"></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bAgain" data-t="v_restart"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="back"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

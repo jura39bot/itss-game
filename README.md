@@ -32,9 +32,17 @@ Jouer / Play: https://jura39bot.github.io/itss-game/ski/
 
 Tests: `GPU=gl-egl node tools/ski-play.mjs http://127.0.0.1:8931/ski/ /tmp [menus|poses|sjump|free|cross|ava|cup|phone|fps]`.
 
+## Penguin Turbo (`turbo/`)
+
+**FR** Course arcade à l'ancienne : 300 km/h, dérapages, aspiration, turbo, sauts et chrono à prolonger de checkpoint en checkpoint. Le Grand Tour enchaîne cinq étapes parmi quinze, la route se sépare à la fin de chacune et c'est toi qui choisis, avec neuf rivaux et de la circulation. Quatre circuits à quinze rivaux, six voitures, trois niveaux, boîte automatique ou manuelle, trois musiques, tableau des records avec initiales. Clavier, manette ou téléphone. **EN** Old-school arcade racing: 300 km/h, power slides, slipstream, turbo, jumps, and a clock you extend from checkpoint to checkpoint. The Grand Tour runs five stages out of fifteen; the road forks at the end of each one and you choose, with nine rivals and traffic. Four circuits with fifteen rivals, six cars, three levels, automatic or manual gearbox, three tunes, high scores with initials. Keyboard, gamepad or phone.
+
+Hommage aux bornes de course des années 80 et 90, sans lien avec leurs éditeurs ; code, circuits et musiques sont à nous. Les voitures viennent des bibliothèques libres du jeu de la maison (`maison/CREDITS.md`). / A tribute to the racing cabinets of the 80s and 90s, not affiliated with their publishers; code, tracks and music are our own. Car models come from the free libraries of the house game (`maison/CREDITS.md`).
+
+Tests: `GPU=gl-egl node tools/turbo-play.mjs http://127.0.0.1:8931/turbo/ /tmp/turbo [menu|tour|circuits|drive|phone|fps]`.
+
 ## Penguin Stunts (`stunts/`)
 
-**FR** Simulation de conduite : pneus, suspension et boîte de vitesses calculés 240 fois par seconde, automatique ou manuelle, frein à main, trois niveaux d'aide. Huit voitures, huit circuits (bitume, terre, glace, pavés, loopings, vrilles, tremplins, tubes, ponts), des adversaires et du trafic en face. Trois accidents et la course recommence. L'éditeur construit un circuit en 3D, le ferme tout seul et le partage par un lien. **EN** Driving simulation with automatic or manual gearbox, handbrake and three levels of help. Eight cars, eight circuits (asphalt, dirt, ice, cobbles, loops, corkscrews, jumps, pipes, bridges), rivals and oncoming traffic. Three crashes and the race starts again. The editor builds a circuit in 3D, closes it by itself and shares it with a link.
+**FR** L'ancien jeu de voitures, accessible depuis Penguin Turbo. Simulation de conduite : pneus, suspension et boîte de vitesses calculés 240 fois par seconde, automatique ou manuelle, frein à main, trois niveaux d'aide. Huit voitures, huit circuits (bitume, terre, glace, pavés, loopings, vrilles, tremplins, tubes, ponts), des adversaires et du trafic en face. Trois accidents et la course recommence. L'éditeur construit un circuit en 3D, le ferme tout seul et le partage par un lien. **EN** The earlier car game, reached from Penguin Turbo. Driving simulation with automatic or manual gearbox, handbrake and three levels of help. Eight cars, eight circuits (asphalt, dirt, ice, cobbles, loops, corkscrews, jumps, pipes, bridges), rivals and oncoming traffic. Three crashes and the race starts again. The editor builds a circuit in 3D, closes it by itself and shares it with a link.
 
 Hommage à Stunts / 4D Sports Driving (1990), sans lien avec ses auteurs. Les voitures viennent des bibliothèques libres du jeu de la maison : auteurs et licences dans `maison/CREDITS.md`. / A tribute to Stunts / 4D Sports Driving (1990), not affiliated with its authors. Car models come from the free libraries of the house game: authors and licences in `maison/CREDITS.md`.
 
