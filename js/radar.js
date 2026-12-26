@@ -2,7 +2,7 @@ import { AXES } from './roster.js';
 import { t } from './i18n.js';
 // Spider chart of one player: a single series on a 0-10 scale, with the value printed beside each axis.
 export function radar(p, size = 260, axes = AXES) {
-  const w = size * 1.5, h = size * 1.16, cx = w / 2, cy = h / 2, r = size * .36, f = Math.max(12, size * .058);
+  const w = size * 1.7, h = size * 1.16, cx = w / 2, cy = h / 2, r = size * .36, f = Math.max(12, size * .058);
   const at = (i, k) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k]; }, pts = k => axes.map((_, i) => at(i, k).map(v => v.toFixed(1)).join()).join(' ');
   const val = axes.map((a, i) => at(i, p.stats[a] / 10));
   return `<svg class="radar" viewBox="0 0 ${w} ${h}" role="img" aria-label="${p.name}: ${axes.map(a => `${t(a)} ${p.stats[a]}/10`).join(', ')}">

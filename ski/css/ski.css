@@ -24,3 +24,5 @@
 body.touch #flow{right:calc(max(20px,env(safe-area-inset-right)) + 6px);bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 100px);width:112px;height:18px}body.touch #flow b{font-size:11px;line-height:12px}
 @media(min-height:401px){#title .menu{display:grid;grid-template-columns:1fr 1fr;width:min(520px,90vw);gap:12px}#title .menu :is(h1,p),#bCup,#bdown,#bHelp{grid-column:1/3}#title .big{min-width:0}}
 @media(max-width:480px) and (orientation:portrait){#title .menu{gap:8px}#title .big{font-size:19px;padding:8px 14px}#title .tag{display:none}body.touch #flow{top:calc(max(10px,env(safe-area-inset-top)) + 132px)}}
+.zone{font-size:.56em;line-height:1.05;display:block}
+#banner:has(.zone){top:15%}
