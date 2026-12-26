@@ -68,11 +68,11 @@ Tests: `node tools/arcade-play.mjs`, `node tools/rage-balance.mjs`, `node tools/
 
 ## OS Penguin Rash (`moto/`)
 
-**FR** Course de motos et bagarre sur cinq routes : poing, pied, batte de baseball, barre à mine, vol d'arme, circulation, police, garage. **EN** Motorbike racing and brawling on five roads: fists, kicks, baseball bat, crowbar, weapon stealing, traffic, police, garage.
+**FR** Course de motos avec objets, sur six circuits, à dix pilotes : bananes, carapaces, bombe, batte, drone, écran bleu, coup de pied qui vole l'objet, glisse avec mini-turbo, figures, garage. **EN** Motorbike racing with items, on six circuits, ten riders: bananas, shells, bomb, bat, drone, blue screen, a kick that steals items, slides with mini-turbo, tricks, garage.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/moto/
 
-Tests: `node tools/moto-play.mjs`, `node tools/moto-balance.mjs`. Hommage à Road Rash, sans lien avec Electronic Arts. / A tribute to Road Rash, not affiliated with Electronic Arts.
+Tests: `node tools/moto-play.mjs`, `node tools/moto-balance.mjs`. Motos / Bikes: Scopia, Kator Legaz (CC-BY, `maison/CREDITS.md`). Jeu original, sans lien avec Electronic Arts ni Nintendo. / An original game, not affiliated with Electronic Arts or Nintendo.
 
 ## Lancer en local / Run locally
 
