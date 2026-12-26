@@ -4,7 +4,7 @@ import { TOUCH } from './touch.js';
 const VS = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 const mat = (fs, uniforms, o = {}) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u;\n' + fs, uniforms, depthTest: false, depthWrite: false, toneMapped: false, ...o });
 const U = v => ({ value: v });
-export function picture(R, { glow = .55, from = 1.12, ao = .75, radius = .55, vig = .28, sat = 1.08, con = 1.05 } = {}) {
+export function picture(R, { glow = .55, from = 1.12, ao = .75, radius = .55, vig = .28, sat = 1.08, con = 1.05, aoFar = 0 } = {}) {
   const gl = R.getContext(), full = !!gl.getExtension('EXT_color_buffer_float'), can = full || !!gl.getExtension('EXT_color_buffer_half_float'), F = full ? { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat } : { type: THREE.HalfFloatType }; // 32 bits a pixel where possible: half the memory traffic
    R.info.autoReset = false;
   if (!can) return { render(s, c) { R.info.reset(); R.render(s, c); }, set() {} };
@@ -21,7 +21,7 @@ export function picture(R, { glow = .55, from = 1.12, ao = .75, radius = .55, vi
     vec3 P(vec2 q){ vec4 v = pi * vec4(q * 2. - 1., texture2D(d, q).x * 2. - 1., 1.); return v.xyz / v.w; }
     void main(){ if (texture2D(d, u).x > .99999) { gl_FragColor = vec4(1.); return; } vec3 p = P(u), a = P(u + vec2(px.x, 0.)) - p, b = p - P(u - vec2(px.x, 0.)), c = P(u + vec2(0., px.y)) - p, e = p - P(u - vec2(0., px.y)); vec3 n = normalize(cross(abs(a.z) < abs(b.z) ? a : b, abs(c.z) < abs(e.z) ? c : e));
       float o = 0., h = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2832, s = min(r * pj / -p.z, .12); for (int i = 0; i < 8; i++) { float f = (float(i) + .5) / 8., an = h + float(i) * 2.39996; vec2 q = u + vec2(cos(an), sin(an) * px.y / px.x) * s * sqrt(f); vec3 v = P(q) - p; float l = length(v); o += max(dot(v, n) / max(l, 1e-4) - .12, 0.) * smoothstep(r * 1.6, r * .3, l); }
-      gl_FragColor = vec4(vec3(clamp(1. - o / 3.35, 0., 1.)), 1.); }`, { d: U(rt.depthTexture), pi: U(new THREE.Matrix4()), px: U(new THREE.Vector2()), r: U(radius), pj: U(1) });
+      ${aoFar ? `o *= 1. - smoothstep(${(aoFar * .5).toFixed(1)}, ${aoFar.toFixed(1)}, -p.z);` : ''} gl_FragColor = vec4(vec3(clamp(1. - o / 3.35, 0., 1.)), 1.); }`, { d: U(rt.depthTexture), pi: U(new THREE.Matrix4()), px: U(new THREE.Vector2()), r: U(radius), pj: U(1) });
   const mBlur = useAO && mat(`uniform sampler2D t; uniform vec2 px; void main(){ float s = 0.; for (int x = -2; x < 2; x++) for (int y = -2; y < 2; y++) s += texture2D(t, u + (vec2(float(x), float(y)) + .5) * px).r; gl_FragColor = vec4(vec3(s / 16.), 1.); }`, { t: U(null), px: U(new THREE.Vector2()) });
   const mOut = mat(`uniform sampler2D t, g, o; uniform float glow, ao, vig, sat, con, ex, asp, hurt, zoom, ca; uniform vec3 tint, sun; uniform vec2 eye;
     vec3 neutral(vec3 c){ c *= ex; float x = min(c.r, min(c.g, c.b)), f = x < .08 ? x - 6.25 * x * x : .04; c -= f; float p = max(c.r, max(c.g, c.b)); if (p < .76) return c; float d = .24, n = 1. - d * d / (p + d - .76); c *= n / p; return mix(c, vec3(n), 1. - 1. / (.15 * (p - n) + 1.)); }

@@ -23,10 +23,11 @@
 <div class="main"><div id="p2"><div id="levels" role="tablist"></div><div id="pc"><canvas id="plan" aria-label="Plan"></canvas><p id="hint"></p><div id="pf"><label><span id="pfLl"></span><input id="pfL" inputmode="decimal" autocomplete="off"></label><label><span id="pfAl"></span><input id="pfA" inputmode="decimal" autocomplete="off"></label><label><span id="pfTl"></span><input id="pfT" inputmode="decimal" autocomplete="off"></label></div></div></div><div class="sph" data-sp="ry"></div><div id="p3"><div id="nav3"><button data-n="u" aria-label="↑">▲</button><button data-n="l" aria-label="←">◀</button><button data-n="r" aria-label="→">▶</button><button data-n="d" aria-label="↓">▼</button></div></div></div></div>
 <div id="drop" role="menu"></div><div id="peek"></div><i id="dg"></i><div id="dlg"></div><input id="bgf" type="file" accept="image/*" hidden></section>
 <section id="hud"><div id="act"></div><button id="stair" hidden></button><div id="bub"></div><div id="keysh"></div><div id="msgs"></div><div id="banner"></div><div id="touch"><div id="stick"><i></i></div><div id="btns"><button data-k="photo" data-t="h_photo"></button><button data-k="view" data-t="h_view"></button><button data-k="jump" data-t="h_jump"></button><button data-k="kick" data-t="h_kick"></button><button data-k="use" class="main" data-t="h_use"></button></div></div>
-<div id="wbar"><button id="wBack" data-t="h_edit"></button><button id="wSwap" data-t="h_who"></button><input id="wTime" type="range" min="0" max="24" step="0.25" aria-label="Heure"></div></section>
+<div id="remote" hidden><b id="rmT"></b><i id="rmS"></i><div class="rw"><button data-r="prev" aria-label="◀">◀◀</button><button data-r="play" aria-label="Pause">❚❚</button><button data-r="next" aria-label="▶">▶▶</button><button data-r="off" aria-label="Off">⏻</button></div><div class="rw" id="rmX"></div></div>
+<div id="wbar"><button id="wBack" data-t="h_edit"></button><button id="wSwap" data-t="h_who"></button><button id="wLand" data-t="h_land"></button><input id="wTime" type="range" min="0" max="24" step="0.25" aria-label="Heure"></div></section>
 <section id="box" class="screen dim"><div class="panel wide" id="boxIn"></div></section>
 <nav id="sys"><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
-<input id="file" type="file" accept=".json,application/json" hidden>
+<input id="file" type="file" accept=".json,application/json" hidden><input id="tunes" type="file" accept="audio/*,.mp3,.m4a,.ogg,.flac,.wav" multiple hidden><input id="film" type="file" accept="video/*" hidden>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
