@@ -37,3 +37,4 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}button,a,canvas,#sti
 
 /* six games in the menu of a phone held sideways */
 @media(max-height:500px){.games{gap:6px}.games a,.games b{font-size:15px;padding:11px 9px}}
+@media(max-height:500px) and (max-width:900px){.games a,.games b{font-size:13px;padding:11px 6px}.games{gap:5px}}

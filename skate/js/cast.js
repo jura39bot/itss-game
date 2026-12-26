@@ -1,0 +1,12 @@
+// Who skates. Plain data, no graphics.
+// speed: rolling, pop: jump, bal: balance on rails, hit: punch, tough: takes blows
+export const AXES = ['speed', 'pop', 'bal', 'spin', 'hit', 'tough'], CAST = [
+  { id: 'nina', name: 'Nina', f: 1, st: [7, 8, 8, 8, 6, 6], skin: '#eab694', hair: '#6b2f1c', cut: 'pony', top: 'hoodie', c1: '#ff4f86', leg: '#28344d', shoe: '#ffffff', hat: 'cap', hc: '#1c2330', deck: ['#ff4f86', '#ffd23f'] },
+  { id: 'malik', name: 'Malik', f: 0, st: [8, 9, 6, 7, 8, 6], skin: '#7a4a2e', hair: '#17110e', cut: 'dreads', top: 'tee', c1: '#ffd23f', leg: '#3c4657', shoe: '#e3342f', deck: ['#38c6ff', '#12313a'] },
+  { id: 'jade', name: 'Jade', f: 1, st: [9, 7, 7, 9, 5, 5], skin: '#f3cba9', hair: '#17181f', cut: 'bob', top: 'tee', c1: '#21c08b', leg: '#1d1f27', shoe: '#21c08b', hat: 'helmet', hc: '#f4f6f7', deck: ['#21c08b', '#ffffff'] },
+  { id: 'enzo', name: 'Enzo', f: 0, st: [6, 7, 9, 6, 7, 8], skin: '#dca27c', hair: '#3a2418', cut: 'short', beard: 1, top: 'hoodie', c1: '#2f7de8', leg: '#8a7a5c', shoe: '#22262b', hat: 'beanie', hc: '#e2572b', deck: ['#e2572b', '#1c2330'] },
+  { id: 'awa', name: 'Awa', f: 1, st: [8, 8, 7, 7, 8, 7], skin: '#5d3722', hair: '#120d0b', cut: 'afro', top: 'tank', c1: '#ff8a1f', leg: '#4d6a94', shoe: '#ffd23f', deck: ['#ff8a1f', '#7a3df0'] },
+  { id: 'tom', name: 'Tom', f: 0, st: [7, 6, 6, 6, 9, 9], skin: '#f0bd9c', hair: '#c9602a', cut: 'short', beard: 1, top: 'shirt', c1: '#b32a33', leg: '#23324a', shoe: '#8a5a32', hat: 'cap', hc: '#23324a', deck: ['#b32a33', '#f3e6c8'] },
+  { id: 'yuna', name: 'Yuna', f: 1, st: [7, 9, 9, 8, 4, 5], skin: '#f2c8a0', hair: '#8b5cff', cut: 'long', top: 'hoodie', c1: '#e9edf2', leg: '#2a2438', shoe: '#8b5cff', hat: 'beanie', hc: '#2a2438', deck: ['#8b5cff', '#ff9ad0'] },
+  { id: 'rocco', name: 'Rocco', f: 0, st: [6, 6, 7, 5, 10, 10], skin: '#c98d63', hair: '#14110f', cut: 'mohawk', top: 'tank', c1: '#e9edf2', leg: '#31343b', shoe: '#e9edf2', ink: 1, deck: ['#a6e22e', '#14110f'] },
+], byId = id => CAST.find(c => c.id === id) || CAST[0], COP = { id: 'cop', name: 'Police', f: 0, st: [7, 6, 7, 5, 8, 8], skin: '#d9a27c', hair: '#2a1d15', cut: 'short', top: 'shirt', c1: '#24408f', leg: '#141a2c', shoe: '#101216', hat: 'helmet', hc: '#24408f', deck: ['#24408f', '#ffffff'] };

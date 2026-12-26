@@ -16,6 +16,14 @@ Jouer / Play: https://jura39bot.github.io/itss-game/
 
 Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec ses éditeurs. / A tribute to Fighting Force, not affiliated with its publishers.
 
+## OS Skate (`skate/`)
+
+**FR** Huit skateurs et skateuses, trois modes. Skatepark : flips, grabs, grinds, manuals et gros sauts dans les courbes, de jour ou de nuit. Pumptrack : prendre de la vitesse sans pousser, à quatre sur la piste. Descente de rue : quatre routes, poing, pied, armes, voitures et police. **EN** Eight skaters, women and men, three modes. Skatepark: flips, grabs, grinds, manuals and big airs, by day or night. Pump track: gain speed without pushing, four on the track. Street race: four roads, fists, kicks, weapons, cars and police.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/skate/
+
+Tests: `GPU=gl-egl node tools/skate-play.mjs http://127.0.0.1:8931/skate/ /tmp [menus|park|tricks|pump|road|fight|phone|fps]`.
+
 ## Penguin Stunts (`stunts/`)
 
 **FR** Simulation de conduite : pneus, suspension et boîte de vitesses calculés 240 fois par seconde, automatique ou manuelle, frein à main, trois niveaux d'aide. Huit voitures, huit circuits (bitume, terre, glace, pavés, loopings, vrilles, tremplins, tubes, ponts), des adversaires et du trafic en face. Trois accidents et la course recommence. L'éditeur construit un circuit en 3D, le ferme tout seul et le partage par un lien. **EN** Driving simulation with automatic or manual gearbox, handbrake and three levels of help. Eight cars, eight circuits (asphalt, dirt, ice, cobbles, loops, corkscrews, jumps, pipes, bridges), rivals and oncoming traffic. Three crashes and the race starts again. The editor builds a circuit in 3D, closes it by itself and shares it with a link.
