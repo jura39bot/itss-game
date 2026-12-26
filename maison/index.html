@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Penguin Home</title>
-<meta name="description" content="Dessine ta maison, meuble-la avec plus de 1 600 objets, puis visite-la en 3D. Draw a house, furnish it, then walk through it in 3D.">
-<meta property="og:title" content="Penguin Home"><meta property="og:description" content="Dessine ta maison, meuble-la avec plus de 1 600 objets, puis visite-la en 3D. Draw a house, furnish it, then walk through it in 3D."><meta property="og:image" content="https://jura39bot.github.io/itss-game/assets/maison.jpg">
+<meta name="description" content="Dessine les murs, meuble la maison avec plus de 1 650 meubles, puis visite-la en 3D. Draw a house, furnish it, then walk through it in 3D.">
+<meta property="og:title" content="Penguin Home"><meta property="og:description" content="Dessine les murs, meuble la maison avec plus de 1 650 meubles, puis visite-la en 3D. Draw a house, furnish it, then walk through it in 3D."><meta property="og:image" content="https://jura39bot.github.io/itss-game/assets/maison.jpg">
 <meta name="theme-color" content="#14505c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="../assets/icon.png"><link rel="icon" href="../assets/icon.png">
@@ -17,10 +17,11 @@
 <section id="load" class="screen"><h1 class="logo"><span>Penguin</span><span>Home</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
 <section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Penguin</span><span>Home</span></h1><p class="tag" data-t="h_tag"></p><button id="bVisit" class="big" data-t="h_visit"></button><button id="bBuild" data-t="h_build"></button><button id="bMine" data-t="h_mine"></button><button id="bHomes" data-t="h_homes"></button></div></section>
 <section id="edit">
-<div id="top"><button id="eMenu" data-t="menu"></button><div class="seg" id="views"><button data-v="plan" data-t="h_plan"></button><button data-v="both" data-t="h_both"></button><button data-v="3d">3D</button></div><div class="seg" id="tools"></div><div class="seg" id="lv"></div><div class="seg" id="un"><button id="eUndo"></button><button id="eRedo" aria-label="Rétablir / Redo">↷</button><button id="eHist" aria-label="Historique / History">▾</button></div><button id="eFile" data-t="h_file"></button><button id="eWalk" class="go" data-t="h_walk"></button></div>
-<aside id="cat"><div id="tabs"></div><input id="q" type="search" autocomplete="off"><div id="list"></div><p id="count"></p></aside>
-<div id="panes"><div id="p2"><canvas id="plan" aria-label="Plan"></canvas><p id="hint"></p></div><div id="p3"><div id="day"><b id="hour"></b><input id="time" type="range" min="0" max="24" step="0.25" aria-label="Heure"><button id="bRoof" data-t="h_roof"></button></div></div></div>
-<aside id="prop"></aside><button id="bCat" data-t="h_objects"></button></section>
+<div id="menubar"><div id="menus" role="menubar"></div><b id="hname"></b></div><div id="bar" role="toolbar"></div>
+<div id="ptabs"><button data-p="cat"></button><button data-p="plan"></button><button data-p="v3"></button><button data-p="list"></button></div>
+<div id="work" data-pane="plan"><div class="side"><div id="cat"><input id="q" type="search" autocomplete="off"><div id="list" role="tree"></div></div><div class="sph" data-sp="ly"></div><div id="tbl"><div class="sc"><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div><p id="count"></p></div></div><div class="spv" data-sp="lx"></div>
+<div class="main"><div id="p2"><div id="levels" role="tablist"></div><div id="pc"><canvas id="plan" aria-label="Plan"></canvas><p id="hint"></p><div id="pf"><label><span id="pfLl"></span><input id="pfL" inputmode="decimal" autocomplete="off"></label><label><span id="pfAl"></span><input id="pfA" inputmode="decimal" autocomplete="off"></label><label><span id="pfTl"></span><input id="pfT" inputmode="decimal" autocomplete="off"></label></div></div></div><div class="sph" data-sp="ry"></div><div id="p3"><div id="nav3"><button data-n="u" aria-label="↑">▲</button><button data-n="l" aria-label="←">◀</button><button data-n="r" aria-label="→">▶</button><button data-n="d" aria-label="↓">▼</button></div></div></div></div>
+<div id="drop" role="menu"></div><div id="peek"></div><i id="dg"></i><div id="dlg"></div><input id="bgf" type="file" accept="image/*" hidden></section>
 <section id="hud"><div id="act"></div><div id="bub"></div><div id="keysh"></div><div id="msgs"></div><div id="banner"></div><div id="touch"><div id="stick"><i></i></div><div id="btns"><button data-k="photo" data-t="h_photo"></button><button data-k="view" data-t="h_view"></button><button data-k="jump" data-t="h_jump"></button><button data-k="kick" data-t="h_kick"></button><button data-k="use" class="main" data-t="h_use"></button></div></div>
 <div id="wbar"><button id="wBack" data-t="h_edit"></button><button id="wSwap" data-t="h_who"></button><input id="wTime" type="range" min="0" max="24" step="0.25" aria-label="Heure"></div></section>
 <section id="box" class="screen dim"><div class="panel wide" id="boxIn"></div></section>
