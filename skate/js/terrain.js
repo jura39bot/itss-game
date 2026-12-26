@@ -1,4 +1,4 @@
-// Ground of the skateparks and pump tracks. No rendering here: shapes are exact profiles, used for the ride and for the meshes.
+// Ground of the skateparks. No rendering here: shapes are exact profiles, used for the ride and for the meshes.
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 // a profile is a list of [length, kind, height or radius...]: 'q' curved up, 'd' curved down, 'l' straight to a height, 's' stairs down to a height
 export function profile(list, y = 0) { let u = 0; const S = []; for (const [len, k, a, b] of list) { const s = { k, u0: u, y0: y }; if (k === 'q') { s.R = a; s.H = b; s.len = Math.sqrt(a * a - (a - b) ** 2); s.y1 = y + b; } else if (k === 'd') { s.R = a; s.H = b; s.len = Math.sqrt(a * a - (a - b) ** 2); s.y1 = y - b; } else { s.len = len; s.y1 = a; } s.u1 = u + s.len; S.push(s); u = s.u1; y = s.y1; } return { S, len: u }; }
@@ -32,25 +32,3 @@ export class Park {
   }
 }
 const T0 = {};
-// ===== pump tracks: a closed line with rollers, jumps and banked turns
-export const PUMPS = [
-  { id: 'loop', seed: 3, night: false, laps: 3, gold: 52, pts: [[0, -13], [13, -14], [23, -7], [22, 5], [12, 8], [4, 3], [-5, 4], [-10, 12], [-21, 11], [-25, 0], [-16, -10]], jumps: [.06, .52] },
-  { id: 'snake', seed: 8, night: false, laps: 2, gold: 70, pts: [[0, -22], [15, -22], [27, -15], [25, -4], [13, -4], [4, -8], [-4, -1], [5, 6], [18, 6], [27, 13], [20, 23], [6, 22], [-3, 14], [-12, 16], [-20, 24], [-30, 18], [-28, 6], [-17, 2], [-17, -8], [-27, -13], [-19, -22]], jumps: [.05, .36, .7] },
-];
-export const HALF = 1.55;
-export class Pump {
-  constructor(D) {
-    this.D = D; this.rubber = true; this.pump = true; this.rails = []; const P = D.pts, n = P.length, X = [], N = 900; for (let i = 0; i < N; i++) { const f = i / N * n, j = f | 0, t = f - j, [a, b, c, d] = [-1, 0, 1, 2].map(k => P[(j + k + n) % n]), q = k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); X.push([q(0), q(1)]); }
-    let L = 0; const S = [0]; for (let i = 0; i < N; i++) { const a = X[i], b = X[(i + 1) % N]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); S.push(L); } const M = this.M = Math.round(L / .25); this.L = L; this.st = L / M; this.x = []; this.z = []; let j = 0; for (let i = 0; i < M; i++) { const s = i * this.st; while (S[j + 1] < s) j++; const t = (s - S[j]) / (S[j + 1] - S[j]), a = X[j], b = X[(j + 1) % N]; this.x.push(a[0] + (b[0] - a[0]) * t); this.z.push(a[1] + (b[1] - a[1]) * t); }
-    const w = i => (i + M * 4) % M; this.tx = []; this.tz = []; for (let i = 0; i < M; i++) { const a = w(i - 1), b = w(i + 1), h = Math.hypot(this.x[b] - this.x[a], this.z[b] - this.z[a]); this.tx.push((this.x[b] - this.x[a]) / h); this.tz.push((this.z[b] - this.z[a]) / h); }
-    let k = this.tx.map((_, i) => { const a = w(i - 3), b = w(i + 3); return (this.tx[a] * this.tz[b] - this.tz[a] * this.tx[b]) / (6 * this.st); }); for (let r = 0; r < 5; r++) k = k.map((_, i) => (k[w(i - 4)] + k[w(i - 2)] + k[i] + k[w(i + 2)] + k[w(i + 4)]) / 5); this.k = k; // turn: + is towards the left of the ride (+x when going to +z)
-    const lam = L / Math.round(L / 4.6), jz = D.jumps.map(f => f * L); this.h = k.map((c, i) => { const s = i * this.st, a = .5 * (1 - .82 * smooth(.05, .13, Math.abs(c))); let y = a * (1 - Math.cos(2 * Math.PI * s / lam)) / 2; for (const q of jz) { let d = s - q; if (d > L / 2) d -= L; if (d < -L / 2) d += L; const f = 1 - smooth(3.4, 5.4, Math.abs(d)); if (f > 0) y = y * (1 - f) + f * (.95 * (1 - smooth(1.2, 4.6, Math.abs(d)))); } return y + .16; }); for (let r = 0; r < 2; r++) this.h = this.h.map((_, i, A) => (A[w(i - 1)] + A[i] * 2 + A[w(i + 1)]) / 4); this.jumps = jz;
-    this.w = Math.max(...this.x.map(Math.abs)) + 9; this.d = Math.max(...this.z.map(Math.abs)) + 9; this.G = new Map(); for (let i = 0; i < M; i += 2) { const cx = Math.round(this.x[i] / 2), cz = Math.round(this.z[i] / 2); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const q = `${cx + a},${cz + b}`; if (!this.G.has(q)) this.G.set(q, []); this.G.get(q).push(i); } }
-  }
-  near(x, z, o) { const A = this.G.get(`${Math.round(x / 2)},${Math.round(z / 2)}`); if (!A) return null; let b = -1, m = 1e9; for (const i of A) { const d = (this.x[i] - x) ** 2 + (this.z[i] - z) ** 2; if (d < m) { m = d; b = i; } } for (const i of [b - 1, b + 1]) { const q = (i + this.M) % this.M, d = (this.x[q] - x) ** 2 + (this.z[q] - z) ** 2; if (d < m) { m = d; b = q; } } const dx = x - this.x[b], dz = z - this.z[b], e = dx * this.tx[b] + dz * this.tz[b]; o.i = b; o.s = (b * this.st + e + this.L) % this.L; o.e = e; o.dd = dx * this.tz[b] - dz * this.tx[b]; return o; } // dd: metres to the left
-  val(A, s) { const f = ((s / this.st) % this.M + this.M) % this.M, i = f | 0, t = f - i; return A[i] * (1 - t) + A[(i + 1) % this.M] * t; }
-  hgt(s, d) { const k = this.val(this.k, s), h = this.val(this.h, s), out = -d * Math.sign(k), b = Math.min(.34, Math.abs(k) * 2.1), bank = b * Math.max(0, out + .75) ** 2 * .9, a = Math.abs(d); return (h + Math.min(bank, 1.35)) * (1 - smooth(HALF + .1, HALF + (out > 0 ? 2.1 : 1.7), a)); }
-  height(x, z) { const q = this.near(x, z, Q0); return q ? this.hgt(q.s, q.dd) : 0; }
-  at(x, z, o) { const q = this.near(x, z, o); o.lip = 0; o.f = null; if (!q) { o.y = 0; o.nx = o.nz = 0; o.ny = 1; o.off = 1; o.s = -1; return o; } o.y = this.hgt(q.s, q.dd); const s = q.s, d = q.dd, e = .06, hs = (this.hgt(s + e, d) - this.hgt(s - e, d)) / (2 * e), hd = (this.hgt(s, d + e) - this.hgt(s, d - e)) / (2 * e), tx = this.val(this.tx, s), tz = this.val(this.tz, s), gx = tx * hs + tz * hd, gz = tz * hs - tx * hd, k = 1 / Math.hypot(1, gx, gz); o.nx = -gx * k; o.nz = -gz * k; o.ny = k; o.off = Math.abs(d) > HALF + .25 ? 1 : 0; o.tx = tx; o.tz = tz; return o; }
-}
-const Q0 = {};

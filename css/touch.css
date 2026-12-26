@@ -43,3 +43,5 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}button,a,canvas,#sti
 @media(max-height:400px){.touch .games{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;bottom:max(6px,env(safe-area-inset-bottom))}.touch .games :is(a,b){flex:none;font-size:12px;padding:11px 4px;border-width:2px}.touch .games{gap:4px;left:6px;right:6px}}
 /* pinball on very low screens: the stick sits beside the right flipper button, not on it */
 @media(max-height:400px) and (orientation:landscape){#pad.pin #stick{right:calc(var(--Rr) + 106px);bottom:var(--B);width:84px;height:84px}}
+/* very low screens: the title menu stays clear of the games bar */
+@media(max-height:360px){.touch #title .tag{display:none}.touch #title .logo{font-size:40px}.touch #title .menu{gap:6px;margin-bottom:44px}.touch #title .menu button{padding:6px 14px;min-height:40px;margin:0}}

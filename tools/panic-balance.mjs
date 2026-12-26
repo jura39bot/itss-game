@@ -1,0 +1,9 @@
+// Whole battles between computer players, without a picture. node tools/panic-balance.mjs [shape] [os a] [os b] [battles] [skill a] [skill b]
+const { Battle } = await import('../panic/js/sim.js'), { Brain } = await import('../panic/js/brain.js');
+const [shape = 'hills', a = 'ubuntu', b = 'arch', n = 4, ka = .6, kb = .6] = process.argv.slice(2), wins = {}, used = {}, dmg = {}; let worst = 0, bad = 0, turns = 0, secs = 0;
+for (let g = 0; g < +n; g++) {
+  const mk = (os, k) => ({ os, name: os, cpu: +k, men: Array.from({ length: 4 }, (_, i) => ({ name: os + i })) }), B = new Battle({ map: { seed: g * 13 + 5, shape }, teams: [mk(a, ka), mk(b + (a === b ? '' : ''), kb)], seed: g + 1 }), br = B.teams.map(t => new Brain(B, t.cpu)); let t = 0, st = '', since = 0, cur;
+  while (!B.over && t < 2400) { const s0 = performance.now(), I = B.act && (B.state === 'aim' || B.state === 'retreat') ? br[B.ti].step(1 / 60) : {}; B.step(1 / 60, I); worst = Math.max(worst, performance.now() - s0); t += 1 / 60; for (const e of B.ev.splice(0)) { if (e.k === 'turn') { turns++; br[B.ti].start(e.m); cur = e.m; } if (['shoot', 'strike', 'put', 'swing', 'gun'].includes(e.k)) used[e.w || e.k] = (used[e.w || e.k] || 0) + 1; if (e.k === 'harm') { const k = cur && e.m.team === cur.team ? 'own' : 'foe'; dmg[k] = (dmg[k] || 0) + e.d; } } if (B.state !== st) { st = B.state; since = 0; } since += 1 / 60; if (since > 95) { bad++; console.log('BAD  stuck in', st, B.w); break; } if (B.men.some(m => !Number.isFinite(m.x + m.y + m.hp))) { bad++; console.log('BAD  not a number'); break; } }
+  if (!B.over) { bad++; console.log('BAD  battle without an end', g); } secs += t; const w = B.over?.win?.os ?? 'draw'; wins[w] = (wins[w] || 0) + 1;
+}
+console.log(bad ? 'PROBLEMS ' + bad : 'ALL GOOD', shape, a, b, JSON.stringify({ wins, turns: +(turns / n).toFixed(1), minutes: +(secs / n / 60).toFixed(1), used, dmg, worst: +worst.toFixed(1) })); process.exit(bad ? 1 : 0);

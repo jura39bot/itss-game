@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>OS Kernel Panic</title>
+<meta name="description" content="Artillerie au tour par tour entre pingouins : terrain destructible, dix-neuf armes, huit missions et un boss à fourchettes. Turn-based penguin artillery: destructible ground, nineteen weapons, eight missions and a boss with forks.">
+<meta property="og:title" content="OS Kernel Panic"><meta property="og:description" content="Artillerie au tour par tour entre pingouins, terrain destructible et armes idiotes. Turn-based penguin artillery with destructible ground and silly weapons."><meta property="og:image" content="../assets/panic.jpg">
+<meta name="theme-color" content="#1457c4">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/panic.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="OS Kernel Panic"></canvas><div id="tags"></div>
+<section id="load" class="screen"><h1 class="logo"><span>OS Kernel</span><span>Panic</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS Kernel</span><span>Panic</span></h1><p class="tag" data-t="p_tag"></p><button id="bCamp" class="big" data-t="p_camp"></button><button id="bQuick" class="big" data-t="p_quick"></button><button id="bHelp" data-t="keys"></button></div></section>
+<section id="camp" class="screen sheet"><header><button class="alt" data-back data-t="back"></button><h2 data-t="p_camp"></h2></header><div class="body"><div id="mlist"></div><div id="brief"></div></div><footer><div id="osrow"></div><button id="bMission" class="big" data-t="p_go"></button></footer></section>
+<section id="setup" class="screen sheet"><header><button class="alt" data-back data-t="back"></button><h2 data-t="p_quick"></h2></header><div class="body"><div id="slots"></div><div id="field"><canvas id="prev" width="300" height="160"></canvas><div id="sopts"></div></div></div><footer><p id="warn"></p><button id="bBattle" class="big" data-t="p_go"></button></footer></section>
+<section id="hud"><div id="teams"></div><div id="turn"><b id="left"></b><div id="wind"><i></i><span></span></div></div><div id="holding"></div><div id="msgs"></div><div id="banner"></div><div id="hints"></div>
+<div id="pad"><div id="steer"></div><div class="r panic"><button data-k="fuse"></button><button data-k="flip" data-t="b_flip"></button><button data-k="arms" data-t="b_arms"></button><button data-k="jump" data-t="b_jump"></button><button data-k="hit" data-t="b_fire"></button></div></div><div id="arms" hidden></div></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="kbody"></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bAgain" data-t="p_again"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="p_quit"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

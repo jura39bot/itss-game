@@ -18,7 +18,7 @@ Tests: `node tools/tower-play.mjs`. Hommage à Fighting Force, sans lien avec se
 
 ## OS Skate (`skate/`)
 
-**FR** Huit skateurs et skateuses, trois modes. Skatepark : flips, grabs, grinds, manuals, reverts et gros sauts dans les courbes, de jour ou de nuit. Pumptrack : prendre de la vitesse sans pousser, à quatre sur la piste. Descente de rue : quatre rues en pente, six skateurs, des pointes au-delà de 90 km/h, barres, rebords, escaliers et tremplins, circulation dans les deux sens. Aucune bagarre : on gagne par la ligne, la vitesse et les combos. **EN** Eight skaters, women and men, three modes. Skatepark: flips, grabs, grinds, manuals, reverts and big airs, by day or night. Pump track: gain speed without pushing, four on the track. Street run: four streets that drop through town, six skaters, bursts above 90 km/h, rails, ledges, stairs and ramps, traffic both ways. No fighting: you win with your line, your speed and your combos.
+**FR** Dix skateurs et skateuses, trois modes, quatre vues. Skatepark : flips, grabs, grinds, manuals, reverts et gros sauts dans les courbes, de jour ou de nuit. Pumptrack : deux descentes en bitume dans la montagne, à quatre, avec virages relevés, bosses à pomper, tremplins, saltos et turbo. Descente de rue : quatre rues en pente, six skateurs, des pointes au-delà de 90 km/h, barres, rebords, escaliers et tremplins, circulation dans les deux sens. Aucune bagarre : on gagne par la ligne, la vitesse et les combos. **EN** Ten skaters, women and men, three modes, four views. Skatepark: flips, grabs, grinds, manuals, reverts and big airs, by day or night. Pump track: two tarmac runs down the mountain, four riders, banked turns, bumps to pump, ramps, somersaults and turbo. Street run: four streets that drop through town, six skaters, bursts above 90 km/h, rails, ledges, stairs and ramps, traffic both ways. No fighting: you win with your line, your speed and your combos.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/skate/
 
@@ -107,3 +107,11 @@ Déposer `assets/models/<id>.glb` et ajouter l'id à `assets/models/manifest.jso
 Le nom et le logo Swissquote appartiennent à Swissquote ; ce projet n'est ni sponsorisé ni approuvé par elle. / The Swissquote name and logo belong to Swissquote; not sponsored or endorsed.
 
 three.js (MIT), Lilita One et Nunito (SIL OFL). Tux d'après Larry Ewing / Tux after Larry Ewing. Projet parodique de fan, sans lien avec les marques citées. / Fan parody, not affiliated with the brands named.
+
+## OS Kernel Panic (`panic/`)
+
+**FR** Artillerie au tour par tour sur un terrain qui se détruit. Dix équipes de pingouins et un boss, 19 armes, huit missions, batailles libres jusqu'à quatre équipes contre l'ordinateur ou entre amis. L'équipe Windows n'a que son bazooka, et il plante. Le boss Solaris SPARC se bat à la fourchette. Jeu, personnages, armes et musique originaux. **EN** Turn-based artillery on ground that gets blown away. Ten penguin teams and a boss, 19 weapons, eight missions, free battles with up to four teams against the computer or friends. Team Windows only has its bazooka, and it crashes. The Solaris SPARC boss fights with forks. Original game, characters, weapons and music.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/panic/
+
+Tests: `GPU=gl-egl node tools/panic-play.mjs http://127.0.0.1:8931/panic/ /tmp [menu|arms|battle|boss|full|phone|fps]`, `node tools/panic-balance.mjs caves arch windows 5`.

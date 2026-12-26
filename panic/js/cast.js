@@ -1,0 +1,15 @@
+// The fighters on screen: a penguin, what it holds, and the way it moves.
+import * as THREE from 'three';
+import { makePenguin, animate } from '../../js/penguin.js';
+import { model } from './models.js';
+import { TALL } from './sim.js';
+const { sin, cos, PI, min, max, abs, sign } = Math, SIZE = .98;
+const SCALE = { grenade: 1.25, fork: 1.2, bug: 1, vac: .8, drone: .8, health: 1, rack: .9, ssh: 1 };
+export class Fighter {
+  constructor(scene, m) { this.m = m; this.g = new THREE.Group(); this.k = new THREE.Group(); this.p = makePenguin(m.os); const s = SIZE * (m.boss ? 1.22 : 1); this.p.scale.setScalar(s); this.p.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } }); this.p.position.y = -TALL - .02; this.k.add(this.p); this.g.add(this.k); this.arm = new THREE.Group(); this.arm.position.set(0, .12, .92 * s); this.g.add(this.arm); this.back = new THREE.Group(); this.g.add(this.back); scene.add(this.g); this.yaw = m.face; this.roll = 0; this.kick = 0; this.w = null; this.seed = m.n * 1.7; }
+  hold(w) { if (w === this.w) return; this.w = w; this.arm.clear(); this.back.clear(); if (!w) return; const o = model(w); o.scale.setScalar(SCALE[w] || .95); (w === 'jet' ? this.back : this.arm).add(o); this.o = o; }
+  update(dt, t, B, w, joy) { const m = this.m, g = this.g; g.visible = !m.dead; if (m.dead) return; g.position.set(m.x, m.y + TALL, 0); this.kick = max(0, this.kick - dt); const act = B.act === m, fly = m.air && !m.jump, rope = act && B.rope, dig = act && B.dig; this.yaw += (m.face - this.yaw) * min(1, dt * 14); const mine = act && (B.state === 'aim' || B.state === 'retreat');
+    this.p.rotation.y = this.yaw * (w && mine ? 1.12 : .8); if (fly) this.roll -= sign(m.vx || 1) * dt * min(13, 4 + abs(m.vx) * .7); else if (m.jump && m.spin) this.roll += m.face * dt * 8.2; else if (rope) { const q = Math.atan2(rope.x - m.x, rope.y - m.y - TALL); this.roll += (-q - this.roll) * min(1, dt * 10); } else { this.roll = Math.atan2(sin(this.roll), cos(this.roll)); this.roll *= max(0, 1 - dt * 16); if (m.air && B.fuel > 0 && act) this.roll = -m.vx * .035; } this.k.rotation.z = this.roll;
+    animate(this.p, { t: t + this.seed, run: m.run && !m.air ? 1 : 0, stun: m.froze > 0 ? 1 : m.ouch > 0 || fly ? .5 : 0, kind: m.froze > 0 ? 'bsod' : fly ? 'boom' : 'dazed', air: fly ? 1 : 0, kick: this.kick, joy: joy ? 1 + this.seed : 0, seed: this.seed });
+    this.hold(w); const o = this.arm; o.visible = !!w && !fly && !(m.jump && m.spin); if (w) { const melee = w === 'bat' || w === 'poke', a = dig && !dig.side ? -PI / 2 : ['grenade', 'fork', 'bug', 'pack', 'vac', 'drone', 'crash', 'ssh', 'rack', 'dinner', 'jet'].includes(w) ? 0 : m.a; let e = a; if (melee) e = this.kick > 0 ? a - 1.5 + (1 - this.kick / .3) * 2.6 : a + (w === 'bat' ? .9 : 0); else if (this.kick > 0) o.position.x = -m.face * this.kick * .9; if (this.kick <= 0) o.position.x = m.face * (melee ? .55 : .32); o.scale.x = m.face < 0 ? -1 : 1; o.rotation.z = e * m.face; o.position.y = m.boss ? .2 : .08; if (dig) o.position.x += sin(t * 60) * .05; this.back.position.set(-m.face * .62, .1, .2); this.back.rotation.z = this.roll; } }
+}
