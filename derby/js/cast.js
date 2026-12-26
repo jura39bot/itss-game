@@ -8,6 +8,6 @@ export const DRIVERS = [
 ], driver = id => DRIVERS.find(d => d.id === id) || DRIVERS[19];
 // three classes, as in the old days: easy and light, balanced, fast and nervous
 export const CLASSES = [
-  { id: 'rookie', file: 's447', m: 1050, top: 40, acc: 10, grip: 1.12, tough: .85, f: 'Légère, facile, solide.', e: 'Light, easy, sturdy.' }, { id: 'amateur', file: 's463', m: 1200, top: 45, acc: 11.5, grip: 1.05, tough: 1, f: 'Le bon équilibre.', e: 'Well balanced.' }, { id: 'pro', file: 's250', m: 1300, top: 51, acc: 13.5, grip: 1, tough: 1.08, f: 'Très rapide, part en glisse.', e: 'Very fast, loves to slide.' } ];
+  { id: 'rookie', file: 's447', m: 1050, top: 49, acc: 14, grip: 1.3, tough: .85, f: 'Légère, facile, solide.', e: 'Light, easy, sturdy.' }, { id: 'amateur', file: 's463', m: 1200, top: 55, acc: 16, grip: 1.23, tough: 1, f: 'Le bon équilibre.', e: 'Well balanced.' }, { id: 'pro', file: 's250', m: 1300, top: 62, acc: 18.5, grip: 1.17, tough: 1.08, f: 'Très rapide, part en glisse.', e: 'Very fast, loves to slide.' } ];
 export const PLACE = [20, 16, 13, 11, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1], SPIN = { 1: 2, 2: 5, 3: 9, 4: 14 }, WRECK = 10, LAST = 25;
 export const DIVISIONS = 4, SEASON = ['ferme', 'huit', 'craie', 'neige', 'port', 'ville', 'final'];
