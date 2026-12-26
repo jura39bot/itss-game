@@ -40,6 +40,6 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}button,a,canvas,#sti
 @media(max-height:380px){.touch #hud #stick{width:92px;height:92px;bottom:var(--B)}.touch #hud #stick i{width:44px;height:44px;margin:-22px}}
 @media(max-height:380px){.touch #hud>#info:first-child{transform:scale(.76);transform-origin:0 0}}
 /* very low screens: the list of games is one line you slide */
-@media(max-height:400px){.touch .games{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;bottom:max(6px,env(safe-area-inset-bottom))}.touch .games :is(a,b){flex:none}}
+@media(max-height:400px){.touch .games{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;bottom:max(6px,env(safe-area-inset-bottom))}.touch .games :is(a,b){flex:none;font-size:12px;padding:11px 4px;border-width:2px}.touch .games{gap:4px;left:6px;right:6px}}
 /* pinball on very low screens: the stick sits beside the right flipper button, not on it */
 @media(max-height:400px) and (orientation:landscape){#pad.pin #stick{right:calc(var(--Rr) + 106px);bottom:var(--B);width:84px;height:84px}}
