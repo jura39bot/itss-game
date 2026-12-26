@@ -32,6 +32,16 @@ Jouer / Play: https://jura39bot.github.io/itss-game/ski/
 
 Tests: `GPU=gl-egl node tools/ski-play.mjs http://127.0.0.1:8931/ski/ /tmp [menus|poses|down|sjump|free|cross|ava|cup|phone|fps]`.
 
+## OS Crash Derby (`derby/`)
+
+**FR** Vingt pilotes, sept circuits, quatre arènes, trois villes. Course destruction : fais tourner et détruis les autres pour marquer des points. Stock-car, arène au dernier survivant, contre la montre, championnat de sept courses à quatre divisions. Mode Carnage : portes, rivaux enragés, zombies, chrono et crédits. Les carrosseries se plient zone par zone et le moteur souffre. Clavier, manette ou téléphone. **EN** Twenty drivers, seven tracks, four arenas, three towns. Wrecking race: spin and wreck the others for points. Stock car, last-one-standing arena, time trial, a seven-race championship with four divisions. Carnage mode: gates, furious rivals, zombies, a clock and credits. Bodywork bends zone by zone and the engine suffers. Keyboard, gamepad or phone.
+
+Jeu original dans l'esprit des jeux de destruction des années 90 : circuits, pilotes, noms et images sont à nous. / An original game in the spirit of 90s demolition games: tracks, drivers, names and pictures are our own. Car models: `maison/CREDITS.md`.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/derby/
+
+Tests: `GPU=gl-egl node tools/derby-play.mjs http://127.0.0.1:8931/derby/ /tmp/derby [menu|race|arena|carnage|champ|maps|phone|fps]`.
+
 ## Penguin Turbo (`turbo/`)
 
 **FR** Course arcade à l'ancienne : 300 km/h, dérapages, aspiration, turbo, sauts et chrono à prolonger de checkpoint en checkpoint. Le Grand Tour enchaîne cinq étapes parmi quinze, la route se sépare à la fin de chacune et c'est toi qui choisis, avec neuf rivaux et de la circulation. Quatre circuits à quinze rivaux, six voitures, trois niveaux, boîte automatique ou manuelle, trois musiques, tableau des records avec initiales. Clavier, manette ou téléphone. **EN** Old-school arcade racing: 300 km/h, power slides, slipstream, turbo, jumps, and a clock you extend from checkpoint to checkpoint. The Grand Tour runs five stages out of fifteen; the road forks at the end of each one and you choose, with nine rivals and traffic. Four circuits with fifteen rivals, six cars, three levels, automatic or manual gearbox, three tunes, high scores with initials. Keyboard, gamepad or phone.

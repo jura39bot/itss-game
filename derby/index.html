@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>OS Crash Derby</title>
+<meta name="description" content="Destruction de voitures : courses, arènes, championnat à quatre divisions et mode Carnage dans des villes de zombies. Demolition racing: wrecking races, arenas, a four-division championship and a Carnage mode in zombie towns.">
+<meta property="og:title" content="OS Crash Derby"><meta property="og:description" content="Courses destruction, arènes, championnat et mode Carnage dans des villes de zombies. Wrecking races, arenas, a championship and a Carnage mode in zombie towns."><meta property="og:image" content="../assets/derby.jpg">
+<meta name="theme-color" content="#8c1016">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/derby.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="OS Crash Derby"></canvas><div id="hurt"></div>
+<section id="load" class="screen"><h1 class="logo"><span>OS Crash</span><span>Derby</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS Crash</span><span>Derby</span></h1><p class="tag" data-t="x_tag"></p><button data-m="champ" class="big" data-t="x_champ"></button><button data-m="wreck" class="big" data-t="x_wreck"></button><button data-m="derby" class="big" data-t="x_derby"></button><button data-m="carnage" class="big red" data-t="x_carnage"></button><button data-m="stock" class="big" data-t="x_stock"></button><button data-m="time" class="big" data-t="x_time"></button><button id="bHelp" data-t="keys"></button></div></section>
+<section id="garage" class="screen"><header><button id="bBackG" class="alt" data-t="back"></button><div><h2 id="mName"></h2><p id="mDesc"></p></div></header><aside id="card"></aside><footer><div id="maps"></div><div class="gopt"><div id="opts"></div><button id="bGo" class="big" data-t="x_go"></button></div></footer></section>
+<section id="hud"><div id="pos"><b></b><i></i></div><div id="info"></div><div id="clock"><b></b></div><canvas id="map" width="240" height="240"></canvas><div id="arrow"><i></i></div><div id="feed"></div><div id="msgs"></div><div id="banner"></div>
+<div id="dash"><svg id="dmg" viewBox="0 0 64 112"><path class="o" d="M14 6Q32-2 50 6L56 24V88Q56 108 32 108 8 108 8 88V24Z"/><path data-z="0" d="M22 6Q32 2 42 6V30H22Z"/><path data-z="1" d="M20 7L14 9 10 25V42H20Z"/><path data-z="2" d="M44 7L50 9 54 25V42H44Z"/><path data-z="3" d="M22 82H42V105Q32 107 22 105Z"/><path data-z="4" d="M10 66H20V104Q10 100 10 88Z"/><path data-z="5" d="M54 66H44V104Q54 100 54 88Z"/><rect class="c" x="16" y="44" width="32" height="20" rx="5"/></svg><p><b id="spd"></b><span>km/h</span></p></div>
+<div id="pad"><div id="steer"></div><div class="r derby"><button data-k="view" data-t="b_view"></button><button data-k="fix" data-t="b_fix"></button><button data-k="hb" data-t="b_hb"></button><button data-k="brk" data-t="b_brk"></button><button data-k="thr" data-t="b_gas"></button></div></div></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="kbody"></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bAgain" data-t="x_again"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="x_quit"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" aria-label="Pause">II</button><button id="bMute" data-t="sound"></button><button id="bLang" data-t="lang"></button></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
