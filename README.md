@@ -118,6 +118,8 @@ three.js (MIT), Lilita One et Nunito (SIL OFL). Tux d'après Larry Ewing / Tux a
 
 **FR** Artillerie au tour par tour sur un terrain qui se détruit. Dix équipes de pingouins et un boss, 19 armes, huit missions, batailles libres jusqu'à quatre équipes contre l'ordinateur ou entre amis. L'équipe Windows n'a que son bazooka, et il plante. Le boss Solaris SPARC se bat à la fourchette. Jeu, personnages, armes et musique originaux. **EN** Turn-based artillery on ground that gets blown away. Ten penguin teams and a boss, 19 weapons, eight missions, free battles with up to four teams against the computer or friends. Team Windows only has its bazooka, and it crashes. The Solaris SPARC boss fights with forks. Original game, characters, weapons and music.
 
+Musique seule : bouton « Musique », touche N ou menu Pause, les tirs restent audibles ; M coupe tout. / Music only: “Music” button, N key or pause menu, the shots stay; M mutes everything.
+
 Jouer / Play: https://jura39bot.github.io/itss-game/panic/
 
 Tests: `GPU=gl-egl node tools/panic-play.mjs http://127.0.0.1:8931/panic/ /tmp [menu|arms|battle|boss|full|phone|fps]`, `node tools/panic-balance.mjs caves arch windows 5`.

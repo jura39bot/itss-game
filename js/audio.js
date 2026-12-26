@@ -3,10 +3,12 @@ import { store } from './i18n.js';
 let ac, master, music, noise, step = 0, next = 0, timer; export let muted = store.get('itss-mute') === '1';
 export function unlock() {
   if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
-  const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); master = ac.createGain(); master.gain.value = muted ? 0 : .55; const cp = ac.createDynamicsCompressor(); master.connect(cp).connect(ac.destination); music = ac.createGain(); music.gain.value = .3; music.connect(master);
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); master = ac.createGain(); master.gain.value = muted ? 0 : .55; const cp = ac.createDynamicsCompressor(); master.connect(cp).connect(ac.destination); music = ac.createGain(); music.gain.value = tune ? .3 : 0; music.connect(master);
   noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   next = ac.currentTime + .1; timer = setInterval(seq, 60); crowd();
 }
+// the music alone, the other sounds stay; each game remembers its own choice
+let tune = true; export function setMusic(on) { tune = !!on; if (ac) music.gain.setTargetAtTime(tune ? .3 : 0, ac.currentTime, .03); }
 export function toggleMute() { muted = !muted; store.set('itss-mute', muted ? '1' : '0'); if (ac) master.gain.setTargetAtTime(muted ? 0 : .55, ac.currentTime, .03); return muted; }
 function tone(f, d, { type = 'square', v = .2, to = f, at = 0, out = master } = {}) { if (!ac) return; const t = Math.max(ac.currentTime, at || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .02); }
 function hiss(d, { v = .3, f = 1200, to = f, q = .8, at = 0, type = 'bandpass', out = master } = {}) { if (!ac) return; const t = Math.max(ac.currentTime, at || 0), s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(b).connect(g).connect(out); s.start(t, Math.random()); s.stop(t + d + .02); }
