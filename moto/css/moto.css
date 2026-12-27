@@ -27,3 +27,4 @@
 #title .menu .big{min-width:290px;text-align:left}@media(max-height:560px){#title .menu{grid-template-columns:auto auto;gap:9px 12px}#title .menu .logo,#title .menu .tag{grid-column:1/-1}#title .menu .big{min-width:0}}
 @media(orientation:portrait){.dirt #pad .rash{grid-template-areas:". hit" "brk ." "slide boost"}}
 #title .menu{gap:9px}#title .menu button:not(.big){min-height:0;padding:9px 20px;font-size:18px}#title .menu .big{padding:12px 24px}#title .menu .logo{font-size:clamp(46px,6.6vw,92px)}#title .menu .tag{max-width:380px;margin:0}@media(min-width:701px) and (min-height:561px){#title .menu{grid-template-columns:auto auto;margin-bottom:70px}#title .menu .logo,#title .menu .tag,#title .menu .big{grid-column:1/-1}}
+.ks kbd{white-space:nowrap;flex:none;min-width:max-content}

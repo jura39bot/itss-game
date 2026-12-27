@@ -88,7 +88,7 @@ Tests: `node tools/arcade-play.mjs`, `node tools/rage-balance.mjs`, `node tools/
 
 **FR** Course de motos avec objets, sur six circuits, à dix pilotes : bananes, carapaces, bombe, batte, drone, écran bleu, coup de pied qui vole l'objet, glisse avec mini-turbo, figures, garage. **EN** Motorbike racing with items, on six circuits, ten riders: bananas, shells, bomb, bat, drone, blue screen, a kick that steals items, slides with mini-turbo, tricks, garage.
 
-**FR** Trois modes : motocross (cinq terrains, bosses, sauts, dix figures en l'air), route, et freestyle au score. **EN** Three modes: motocross (five dirt tracks, bumps, jumps, ten tricks in the air), road, and freestyle for points.
+**FR** Quatre modes : arcade (trois circuits avec loopings, virages relevés et sauts, sans chute), motocross (cinq terrains, dix figures en l'air), route, et freestyle au score. **EN** Four modes: arcade (three tracks with loops, banked bends and jumps, no falls), motocross (five dirt tracks, ten tricks in the air), road, and freestyle for points.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/moto/
 
