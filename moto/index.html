@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>OS Penguin Rash</title>
-<meta name="description" content="Course de motos réaliste avec bananes, carapaces, bombes et batte de baseball. Six circuits, dix pilotes. Realistic motorbike racing with bananas, shells, bombs and a baseball bat. Six circuits, ten riders.">
-<meta property="og:title" content="OS Penguin Rash"><meta property="og:description" content="Course de motos réaliste avec bananes, carapaces, bombes et batte de baseball. Realistic motorbike racing with bananas, shells, bombs and a baseball bat."><meta property="og:image" content="../assets/moto.jpg">
+<meta name="description" content="Motos arcade : motocross avec saltos et figures, freestyle, et courses sur route à 400 km/h. Onze circuits, douze pilotes. Arcade bikes: motocross with flips and tricks, freestyle, and road races at 400 km/h. Eleven circuits, twelve riders.">
+<meta property="og:title" content="OS Penguin Rash"><meta property="og:description" content="Motocross, freestyle et courses sur route à 400 km/h. Motocross, freestyle and road races at 400 km/h."><meta property="og:image" content="../assets/moto.jpg">
 <meta name="theme-color" content="#0c2429">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="../assets/icon.png">
@@ -17,9 +17,9 @@
 <body data-screen="load">
 <canvas id="c" aria-label="OS Penguin Rash"></canvas><div id="flash"></div>
 <section id="load" class="screen"><h1 class="logo"><span>OS Penguin</span><span>Rash</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
-<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS Penguin</span><span>Rash</span></h1><p class="tag" data-t="r_tag"></p><button id="bRace" class="big" data-t="r_play"></button><button id="bHelp" data-t="keys"></button></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>OS Penguin</span><span>Rash</span></h1><p class="tag" data-t="r_tag"></p><button id="bCross" class="big" data-t="m_cross"></button><button id="bRace" class="big" data-t="m_road"></button><button id="bFree" data-t="m_free"></button><button id="bHelp" data-t="keys"></button></div></section>
 <section id="garage" class="screen"><div class="gtop"><button id="bBackG" class="alt" data-t="back"></button><p id="cash"></p></div><div class="gmid"><aside id="carcard"></aside><aside id="bikecard"></aside></div><div class="gbot"><div id="tracks"></div><div class="gopt"><div id="opts"></div><button id="bGo" class="big" data-t="r_go"></button></div></div></section>
-<section id="hud"><div id="pos"><b></b><i></i></div><div id="info"></div><div id="slot"><img alt=""><b></b></div><canvas id="map" width="240" height="240"></canvas><div id="spd"><p><b></b><span>km/h</span></p></div><div id="jet"><i></i><b data-t="r_boost"></b></div><div id="warn"><i>!</i><b></b></div><div id="blue"></div><div id="wrong" hidden data-t="r_off"></div><div id="msgs"></div><div id="banner"></div>
+<section id="hud"><div id="pos"><b></b><i></i></div><div id="info"></div><div id="slot"><img alt=""><b></b></div><canvas id="map" width="240" height="240"></canvas><div id="spd"><p><b></b><span>km/h</span></p></div><div id="jet"><i></i><b data-t="r_boost"></b></div><div id="warn"><i>!</i><b></b></div><div id="blue"></div><div id="wrong" hidden data-t="r_off"></div><div id="line"><b></b><i></i></div><div id="msgs"></div><div id="banner"></div>
 <div id="pad"><div id="steer"><i>‹</i><i>›</i></div><div class="r rash"><button data-k="brk" data-t="r_brake"></button><button data-k="hit" data-t="r_hit"></button><button data-k="slide" data-t="r_slide"></button><button data-k="use" data-t="r_use"></button><button data-k="boost" data-t="r_boost"></button></div></div></section>
 <section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="keys"></h2><div id="kbody"></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
 <section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bAgain" data-t="r_restart"></button><button id="bKeys" data-t="keys"></button><button id="bQuit" data-t="r_garage"></button></div></section>

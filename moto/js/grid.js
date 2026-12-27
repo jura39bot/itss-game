@@ -1,5 +1,6 @@
 // Riders, bikes, objects and circuits. Plain data, no graphics.
 import { circuit } from '../../turbo/js/road.js';
+import { CROSS, MXB, dirt } from './cross.js';
 // st: speed, acceleration, corners, weight, 1 to 10. t: the team they ride for
 export const AXES = ['speed', 'accel', 'grip', 'weight'], RIDERS = [
   { id: 'nina', name: 'Nina', t: 'Ubuntu', f: 1, st: [6, 7, 8, 4], skin: '#eab694', hair: '#6b2f1c', cut: 'pony', c1: '#e95420', c2: '#ffffff', c3: '#2b1a24' },
@@ -37,4 +38,4 @@ export const TRACKS = [
   T('city', 'Data City', 'Data City', 'city', 'night', [[.42, .47]], [[0, 0, 0], [0, 220, 0], [0, 420, 0], [100, 540, 3], [260, 530, 7], [350, 410, 5], [340, 260, 1], [450, 170, 0], [610, 210, 3], [760, 160, 6], [800, 10, 4], [700, -100, 0], [550, -110, 0], [410, -200, 2], [230, -250, 0], [70, -170, 0]]),
   T('rack', 'Salle des serveurs', 'Server Room', 'data', 'night', [], [[0, 0, 0], [0, 230, 0], [40, 420, 5], [180, 520, 12], [320, 440, 16], [360, 290, 12], [270, 170, 6], [380, 60, 3], [540, 120, 8], [620, 270, 14], [780, 300, 12], [880, 170, 6], [830, 10, 2], [680, -80, 5], [540, -190, 9], [340, -240, 5], [140, -220, 0], [30, -130, 0]]),
 ];
-const made = {}; export const road = k => made[k] ??= Object.assign(circuit(TRACKS[k]), { name: 'PENGUIN RASH' });
+const made = {}; export const road = (k, mode = 'road') => mode === 'road' ? made[k] ??= Object.assign(circuit(TRACKS[k]), { name: 'PENGUIN RASH', fast: 1 }) : dirt(k), tracksOf = mode => mode === 'road' ? TRACKS : CROSS, bikesOf = mode => mode === 'road' ? BIKES : MXB;

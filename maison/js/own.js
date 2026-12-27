@@ -1,5 +1,6 @@
 // The house's own objects: fitted kitchens that open, doors and windows, railings, garden, computer room.
 // Local axes: x to the right, y up, z to the front; the object stands on y = 0, centred.
+import { CARS } from './carlist.js';
 import * as THREE from 'three';
 import { Kit } from './kit3.js';
 const PI = Math.PI, S = Math.sin, K = Math.cos, W = '#f3f1ec', INK = '#1d1f23', INOX = '#c6cace', OAK = '#c2935c', NUT = '#6e4a31', ALU = '#3a3d42';
@@ -329,3 +330,5 @@ cat(12); { const BL = '#17181a', B2 = '#232528', GOLD = '#c9a24a', COP = '#b8724
   add('nw2', 'Ardoise menu', 'Menu chalkboard', .7, .04, 1, (k, o) => { const { w, h } = o; k.box(0, 0, 0, w, h, .02, '#20262a', 'matt'); for (const q of [-1, 1]) { k.box(q * (w / 2 - .02), 0, .008, .04, h, .03, o.c || OAK, 'wood'); k.box(0, q > 0 ? h - .04 : 0, .008, w, .04, .03, o.c || OAK, 'wood'); } for (let i = 0; i < 7; i++) k.box(-.04 + (i % 3) * .02, h - .2 - i * .095, .011, i ? .4 - (i * 7 % 4) * .05 : .3, i ? .014 : .034, .002, i === 0 ? '#ffd98a' : '#e9ece9', 'matt'); }, { ...X, e: 1.1 });
   add('nw3', 'Tapis de cuisine noir', 'Black kitchen runner', 2, .7, .015, (k, o) => { k.box(0, 0, 0, o.w, .012, o.d, o.c || '#1d1e20', 'cloth'); for (const q of [-1, 1]) k.box(0, .0125, q * (o.d / 2 - .06), o.w - .1, .001, .018, '#c9c2b2', 'cloth'); }, { walk: 1, col: 1, top: 0, nob: 1 });
 }
+// the cars that can be driven: their bodies are files, see cars.js; the box only stands in until they are there
+{ const EN = { a6: 'A6 estate', trafic: 'Long Trafic', scenic: 'Scenic' }; cat(10); for (const [k, c] of Object.entries(CARS)) add('car_' + k, c.n, EN[k] || c.n, c.W, c.L, c.H, (q, o) => q.box(0, .3, 0, o.w || c.W, c.H - .4, o.d || c.L, o.c || c.c, 'gloss'), { car: k, tg: 'voiture conduire automobile, drive car' }); }

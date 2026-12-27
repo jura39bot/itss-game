@@ -68,9 +68,11 @@ Tests: `GPU=gl-egl node tools/stunts-play.mjs http://127.0.0.1:8931/stunts/ [rac
 
 **Cuisines noires / Black kitchens.** Sept cuisines noires complètes, six finitions noires et un rayon de 42 meubles et objets noirs (tables, chaises, tabourets, buffets, machines, suspensions), tous recolorables. / Seven complete black kitchens, six black finishes and a section of 42 black pieces (tables, chairs, stools, sideboards, machines, pendants), all of which can be recoloured.
 
+**FR** Sept voitures à conduire : Scénic, Twingo, C15, 4L, 2CV, A6 break et Trafic rallongé, modelées pour le jeu, sans logo ni lien avec les constructeurs. Bouton « Voiture » (G) pour en appeler une, E pour monter et descendre ; une route dans chacun des dix paysages. Dix personnages sculptés par le code. **EN** Seven cars to drive, modelled for the game, without logos and not affiliated with their makers. “Car” button (G) to call one, E to get in and out; a road in each of the ten landscapes. Ten people sculpted by code.
+
 1 510 modèles viennent des bibliothèques libres de Sweet Home 3D (Licence Art Libre, CC-BY, CC0) : auteurs et licences dans `maison/CREDITS.md` et `maison/licences/`. Projet sans lien avec Sweet Home 3D. / 1,510 models come from the free Sweet Home 3D libraries (Free Art License, CC-BY, CC0): authors and licences in `maison/CREDITS.md` and `maison/licences/`. Not affiliated with Sweet Home 3D.
 
-Tests: `GPU=gl-egl node tools/maison-play.mjs http://127.0.0.1:8931/ /tmp [draw|modify|three|walk|file|cat|phone|levels|climb|homes|lands|media|fps]`. Vignettes / icons: `node tools/maison-icons.mjs`.
+Tests: `GPU=gl-egl node tools/maison-play.mjs http://127.0.0.1:8931/ /tmp [draw|modify|three|walk|file|cat|phone|levels|climb|homes|lands|media|cars|fps]`. Vignettes / icons: `node tools/maison-icons.mjs`. Personnages et voitures / people and cars: `node tools/humans.mjs`, `node tools/cars.mjs`.
 
 ## Unix Flipper (`flipper/`)
 
@@ -85,6 +87,8 @@ Tests: `node tools/arcade-play.mjs`, `node tools/rage-balance.mjs`, `node tools/
 ## OS Penguin Rash (`moto/`)
 
 **FR** Course de motos avec objets, sur six circuits, à dix pilotes : bananes, carapaces, bombe, batte, drone, écran bleu, coup de pied qui vole l'objet, glisse avec mini-turbo, figures, garage. **EN** Motorbike racing with items, on six circuits, ten riders: bananas, shells, bomb, bat, drone, blue screen, a kick that steals items, slides with mini-turbo, tricks, garage.
+
+**FR** Trois modes : motocross (cinq terrains, bosses, sauts, dix figures en l'air), route, et freestyle au score. **EN** Three modes: motocross (five dirt tracks, bumps, jumps, ten tricks in the air), road, and freestyle for points.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/moto/
 
