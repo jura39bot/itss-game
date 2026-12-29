@@ -56,9 +56,9 @@ Tests: `GPU=gl-egl node tools/derby-play.mjs http://127.0.0.1:8931/derby/ /tmp/d
 
 ## Penguin Turbo (`turbo/`)
 
-**FR** Course arcade à l'ancienne : 300 km/h, dérapages, aspiration, turbo, sauts et chrono à prolonger de checkpoint en checkpoint. Le Grand Tour enchaîne cinq étapes parmi quinze, la route se sépare à la fin de chacune et c'est toi qui choisis, avec neuf rivaux et de la circulation. Quatre circuits à quinze rivaux, six voitures, trois niveaux, boîte automatique ou manuelle, trois musiques, tableau des records avec initiales. Clavier, manette ou téléphone. **EN** Old-school arcade racing: 300 km/h, power slides, slipstream, turbo, jumps, and a clock you extend from checkpoint to checkpoint. The Grand Tour runs five stages out of fifteen; the road forks at the end of each one and you choose, with nine rivals and traffic. Four circuits with fifteen rivals, six cars, three levels, automatic or manual gearbox, three tunes, high scores with initials. Keyboard, gamepad or phone.
+**FR** Course arcade à l'ancienne : 300 km/h, dérapages, aspiration, turbo, sauts et chrono à prolonger de checkpoint en checkpoint. Le Grand Tour enchaîne cinq étapes parmi quinze, la route se sépare à la fin de chacune et c'est toi qui choisis, avec neuf rivaux et de la circulation. Quatre circuits à quinze rivaux, six voitures, trois niveaux, boîte automatique ou manuelle, tableau des records avec initiales. Clavier, manette ou téléphone. **EN** Old-school arcade racing: 300 km/h, power slides, slipstream, turbo, jumps, and a clock you extend from checkpoint to checkpoint. The Grand Tour runs five stages out of fifteen; the road forks at the end of each one and you choose, with nine rivals and traffic. Four circuits with fifteen rivals, six cars, three levels, automatic or manual gearbox, high scores with initials. Keyboard, gamepad or phone.
 
-Hommage aux bornes de course des années 80 et 90, sans lien avec leurs éditeurs ; code, circuits et musiques sont à nous. Les voitures viennent des bibliothèques libres du jeu de la maison (`maison/CREDITS.md`). / A tribute to the racing cabinets of the 80s and 90s, not affiliated with their publishers; code, tracks and music are our own. Car models come from the free libraries of the house game (`maison/CREDITS.md`).
+Hommage aux bornes de course des années 80 et 90, sans lien avec leurs éditeurs ; code et circuits sont à nous. Les voitures viennent des bibliothèques libres du jeu de la maison (`maison/CREDITS.md`). / A tribute to the racing cabinets of the 80s and 90s, not affiliated with their publishers; code and tracks are our own. Car models come from the free libraries of the house game (`maison/CREDITS.md`).
 
 Tests: `GPU=gl-egl node tools/turbo-play.mjs http://127.0.0.1:8931/turbo/ /tmp/turbo [menu|tour|circuits|drive|phone|fps]`.
 
@@ -130,9 +130,7 @@ three.js (MIT), Lilita One et Nunito (SIL OFL). Tux d'après Larry Ewing / Tux a
 
 ## OS Kernel Panic (`panic/`)
 
-**FR** Artillerie au tour par tour sur un terrain qui se détruit. Dix équipes de pingouins et un boss, 19 armes, huit missions, batailles libres jusqu'à quatre équipes contre l'ordinateur ou entre amis. L'équipe Windows n'a que son bazooka, et il plante. Le boss Solaris SPARC se bat à la fourchette. Jeu, personnages, armes et musique originaux. **EN** Turn-based artillery on ground that gets blown away. Ten penguin teams and a boss, 19 weapons, eight missions, free battles with up to four teams against the computer or friends. Team Windows only has its bazooka, and it crashes. The Solaris SPARC boss fights with forks. Original game, characters, weapons and music.
-
-Musique seule : bouton « Musique », touche N ou menu Pause, les tirs restent audibles ; M coupe tout. / Music only: “Music” button, N key or pause menu, the shots stay; M mutes everything.
+**FR** Artillerie au tour par tour sur un terrain qui se détruit. Dix équipes de pingouins et un boss, 19 armes, huit missions, batailles libres jusqu'à quatre équipes contre l'ordinateur ou entre amis. L'équipe Windows n'a que son bazooka, et il plante. Le boss Solaris SPARC se bat à la fourchette. Jeu, personnages et armes originaux. **EN** Turn-based artillery on ground that gets blown away. Ten penguin teams and a boss, 19 weapons, eight missions, free battles with up to four teams against the computer or friends. Team Windows only has its bazooka, and it crashes. The Solaris SPARC boss fights with forks. Original game, characters and weapons.
 
 Jouer / Play: https://jura39bot.github.io/itss-game/panic/
 
