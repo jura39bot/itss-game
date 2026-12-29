@@ -9,3 +9,5 @@
 .touch #hp{right:calc(max(20px,env(safe-area-inset-right)) + 6px);bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 122px);width:112px;height:16px}.touch #hp b{font-size:10px;line-height:10px}
 @media(max-width:560px) and (orientation:portrait){.touch #hp{top:calc(max(10px,env(safe-area-inset-top)) + 154px)}}
 [data-mode=free] #hp,[data-mode=time] #hp{display:none}
+/* the name of a district stays clear of the words about the ride */
+#banner:has(.zone){top:13%}
