@@ -11,3 +11,10 @@
 [data-mode=free] #hp,[data-mode=time] #hp{display:none}
 /* the name of a district stays clear of the words about the ride */
 #banner:has(.zone){top:13%}
+/* the right gesture, just before it is needed */
+#coach{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);display:none;justify-items:center;gap:7px;padding:9px 18px 12px;border-radius:16px;background:rgba(12,36,41,.84);border:3px solid var(--yel);white-space:nowrap}#coach.on{display:grid}#coach b{font:400 24px/1 var(--disp);color:var(--yel)}#coach span{display:flex;gap:14px;align-items:center}#coach i{display:flex;gap:7px;align-items:center;font:800 15px/1 Nunito}#coach u{text-decoration:none;font:400 20px/1 var(--disp)}#coach kbd{font-size:19px;padding:7px 12px}
+#coach.ok{border-color:#3dff8b}#coach.ok b{color:#3dff8b}#coach.ok kbd{background:#3dff8b;transform:translateY(2px);box-shadow:0 1px 0 #8fb0b5}#coach.bad{border-color:#ff4a3a;background:rgba(120,16,16,.88)}#coach.bad b{color:#fff}
+.touch #coach{bottom:auto;top:46%;padding:6px 12px 8px}.touch #coach b{font-size:18px}.touch #coach kbd{font-size:14px;padding:5px 8px}.touch #coach i{font-size:13px}@media(orientation:portrait){.touch #coach{top:70%}}@media(max-height:500px){.touch #coach{top:auto;bottom:10px}}
+.touch #pad .ski{grid-template-areas:"style boost ." "grab down jump"}.touch #pad .ski [data-k=down]{grid-area:down;background:#ff6a4a;color:#fff}
+#hud:has(#coach.on) #line{margin-bottom:92px}
+#keys #kbody p{margin:7px 0;font-size:15px;line-height:1.35}
