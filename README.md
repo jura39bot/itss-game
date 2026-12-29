@@ -128,6 +128,16 @@ Le nom et le logo Swissquote appartiennent à Swissquote ; ce projet n'est ni sp
 
 three.js (MIT), Lilita One et Nunito (SIL OFL). Tux d'après Larry Ewing / Tux after Larry Ewing. Projet parodique de fan, sans lien avec les marques citées. / Fan parody, not affiliated with the brands named.
 
+## Penguin Rally (`rally/`)
+
+**FR** Rallye arcade : quatre spéciales originales (Haut-Jura, garrigue au bord de la mer, pinède sableuse, nuit sous la neige aux Rousses), un C15 Sport et quatre autres voitures, championnat contre sept rivaux, spéciale seule contre son fantôme, duel. Glisses au frein à main, sauts, bottes de paille et piquets qui volent, notes lues par Maeva la copilote (voix française ou anglaise, facultative). La spéciale du Haut-Jura finit au pied de la tour de seize étages du jeu Penguin Force ; la Coupe du monde de baby-foot attend le vainqueur. Pas de musique. Clavier, manette, écran tactile. **EN** Arcade rally: four original stages, a sporty van and four other cars, championship against seven rivals, single stage against your ghost, duel. Handbrake slides, jumps, flying hay bales, pace notes read by your co-driver Maeva (French or English voice, optional). The first stage ends at the foot of the sixteen-floor tower from Penguin Force; the Table Football World Cup goes to the winner. No music. Keyboard, gamepad, touch.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/rally/
+
+Modèle de conduite, quatre modèles de voitures, roues et textures de sol et de végétation : [OpenRally](https://github.com/TensorDriftStudio/OpenRally) (MIT, Copyright (c) 2026 OpenRally Contributors), peintures et noms changés. Moteur physique : [Rapier](https://rapier.rs) 0.19.2 (Apache 2.0, Dimforge). Licences dans `rally/licences/`. Spéciales, décors, menus, C15 et reste du code : originaux. / Driving model, four car models, wheels, ground and foliage textures: OpenRally (MIT), repainted and renamed. Physics engine: Rapier 0.19.2 (Apache 2.0). Stages, scenery, menus, the van and the rest of the code are original.
+
+Tests: `GPU=gl-egl node tools/rally-play.mjs http://127.0.0.1:8931/rally/ /tmp/rally [menu|jura|sud|pins|nuit|drive|duel|cup|phone|fps]`.
+
 ## OS Kernel Panic (`panic/`)
 
 **FR** Artillerie au tour par tour sur un terrain qui se détruit. Dix équipes de pingouins et un boss, 19 armes, huit missions, batailles libres jusqu'à quatre équipes contre l'ordinateur ou entre amis. L'équipe Windows n'a que son bazooka, et il plante. Le boss Solaris SPARC se bat à la fourchette. Jeu, personnages et armes originaux. **EN** Turn-based artillery on ground that gets blown away. Ten penguin teams and a boss, 19 weapons, eight missions, free battles with up to four teams against the computer or friends. Team Windows only has its bazooka, and it crashes. The Solaris SPARC boss fights with forks. Original game, characters and weapons.
