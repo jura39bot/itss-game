@@ -4,3 +4,4 @@
 #split{font-size:.5em}.good{color:#3dff8b}.late{color:#ff8a7a}
 #endBody .medal{font:400 30px/1.2 var(--disp);color:var(--yel)}
 @media(max-height:400px){#title #brace{grid-column:span 2}#title #bCup{grid-column:span 2}#title #bHelp{grid-column:span 2}}
+@media(max-width:560px) and (orientation:portrait){#time{left:14px!important;right:auto!important;top:calc(98px + env(safe-area-inset-top))!important;transform:none!important}}
