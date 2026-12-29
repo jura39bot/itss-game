@@ -1,0 +1,6 @@
+[data-mode=race] #score2,[data-mode=time] :is(#pos,#score2),[data-mode=free] #pos{display:none!important}
+#title .logo span:last-child{color:#ff6a4a}#title #brace,#title #bCup,#title #bHelp{grid-column:1/3}#title #brace{background:var(--yel)}
+#bView{display:none}[data-screen=match] #bView{display:inline-block}
+#split{font-size:.5em}.good{color:#3dff8b}.late{color:#ff8a7a}
+#endBody .medal{font:400 30px/1.2 var(--disp);color:var(--yel)}
+@media(max-height:400px){#title #brace{grid-column:span 2}#title #bCup{grid-column:span 2}#title #bHelp{grid-column:span 2}}

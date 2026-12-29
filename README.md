@@ -34,6 +34,14 @@ Jouer / Play: https://jura39bot.github.io/itss-game/ski/
 
 Tests: `GPU=gl-egl node tools/ski-play.mjs http://127.0.0.1:8931/ski/ /tmp [menus|poses|down|sjump|free|cross|wild|whole|ava|cup|phone|fps]`.
 
+## OS VTT (`vtt/`)
+
+**FR** Descente urbaine à VTT dans des ruelles très raides et très étroites : escaliers, virages relevés en bois, passages voûtés, toits, marchés et sauts au-dessus des rues. Quatre villes : Costa Daemon, Fort-Noyau, Cerro Pixel et Shell City la nuit. Course à six, Coupe des quatre villes, freestyle et contre-la-montre. Saltos, vrilles, superman, can-can, tailwhip, barspin, tabletop, X-up : les figures remplissent le turbo et les réceptions pardonnent beaucoup. Dix pilotes, trois vues, manette tactile sur téléphone. Jeu, villes et personnages originaux. **EN** Urban downhill mountain biking in very steep, very narrow streets: stairs, banked wooden corners, vaulted passages, rooftops, markets and jumps over the roads. Four towns: Costa Daemon, Fort-Noyau, Cerro Pixel and Shell City by night. Six-rider race, four-town Cup, freestyle and time trial. Flips, spins, superman, can-can, tailwhip, barspin, tabletop, X-up: tricks fill the turbo and landings are forgiving. Ten riders, three views, touch controls on phones. Original game, towns and characters.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/vtt/
+
+Tests: `GPU=gl-egl node tools/vtt-play.mjs http://127.0.0.1:8931/vtt/ /tmp/vtt [menus|tour|tricks|poses|cover|race|rules|phone|fps]`.
+
 ## OS Crash Derby (`derby/`)
 
 **FR** Vingt pilotes, sept circuits, quatre arènes, trois villes. Course destruction : fais tourner et détruis les autres pour marquer des points. Stock-car, arène au dernier survivant, contre la montre, championnat de sept courses à quatre divisions. Mode Carnage : portes, rivaux enragés, zombies, chrono et crédits. Les carrosseries se plient zone par zone et le moteur souffre. Clavier, manette ou téléphone. **EN** Twenty drivers, seven tracks, four arenas, three towns. Wrecking race: spin and wreck the others for points. Stock car, last-one-standing arena, time trial, a seven-race championship with four divisions. Carnage mode: gates, furious rivals, zombies, a clock and credits. Bodywork bends zone by zone and the engine suffers. Keyboard, gamepad or phone.
