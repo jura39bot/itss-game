@@ -5,3 +5,7 @@
 #endBody .medal{font:400 30px/1.2 var(--disp);color:var(--yel)}
 @media(max-height:400px){#title #brace{grid-column:span 2}#title #bCup{grid-column:span 2}#title #bHelp{grid-column:span 2}}
 @media(max-width:560px) and (orientation:portrait){#time{left:14px!important;right:auto!important;top:calc(98px + env(safe-area-inset-top))!important;transform:none!important}}
+#hp{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:132px;width:210px;height:18px;border:3px solid var(--ink);border-radius:8px;background:rgba(8,20,60,.6);overflow:hidden;transform:skewX(-12deg)}#hp i{display:block;height:100%;transform-origin:0 0;background:#5be25a;transition:transform .15s}#hp.mid i{background:#ffb52e}#hp.low i{background:#ff4a3a}#hp.hit{border-color:#fff}#hp b{position:absolute;inset:0;font:italic 400 12px/12px var(--disp);text-align:center;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.touch #hp{right:calc(max(20px,env(safe-area-inset-right)) + 6px);bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 122px);width:112px;height:16px}.touch #hp b{font-size:10px;line-height:10px}
+@media(max-width:560px) and (orientation:portrait){.touch #hp{top:calc(max(10px,env(safe-area-inset-top)) + 154px)}}
+[data-mode=free] #hp,[data-mode=time] #hp{display:none}
