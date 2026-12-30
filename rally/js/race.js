@@ -3,14 +3,14 @@ import { Car, Pilot, makeWorld, carBy } from './car.js';
 import { rng, clamp } from './stage.js';
 const { min, max, abs, round, floor } = Math, HZ = 1 / 60;
 // time of a very good run on each stage, in seconds; the rivals are measured against it
-export const PAR = { jura: 146, sud: 155, pins: 156, nuit: 153, leman: 193 }, LEVEL = { easy: [1.24, .034, .74], normal: [1.11, .028, .86], hard: [1.0, .022, .99] };
+export const PAR = { jura: 128, sud: 136, pins: 137, nuit: 132, leman: 169 }, LEVEL = { easy: [1.24, .034, .74], normal: [1.11, .028, .86], hard: [1.0, .022, .99] };
 // duel: how much faster the rival may drive to come back, and where it likes to be (metres ahead of you)
 const DUEL = { easy: [1.12, -14], normal: [1.2, 0], hard: [1.12, 25] };
 export const RIVALS = [['Ada Virage', 'fr'], ['Grace Glisse', 'us'], ['Ken Kernel', 'us'], ['Séb Segfault', 'fr'], ['Dæmon Dérape', 'se'], ['Root Rautinen', 'fi'], ['Pipo Pipeline', 'it']];
 export const rivals = (id, level, seed) => { const [a, b] = LEVEL[level], r = rng(seed * 31 + id.length * 977 + id.charCodeAt(0) * 53); return RIVALS.map(([n], i) => { const f = a + b * i + (r() - .5) * .07, t = PAR[id] * f; return { n, t: +t.toFixed(2), sp: [.25, .5, .75].map(q => t * (q + (r() - .5) * .012)) }; }); };
 export class Race {
   constructor(R, T, { car, mode = 'single', level = 'normal', ghost = null, O2, demo = false, seed = 1 }) { Object.assign(this, { R, T, mode, level, ghost, demo, O2 }); this.w = makeWorld(R, T); this.spec = carBy(car); this.me = new Car(R, this.w, T, this.spec, { level, ai: demo ? 1 : 0 }); this.ev = this.me.ev; this.pilot = new Pilot(this.me, demo ? .94 : 1); this.list = mode === 'rally' ? rivals(T.id, level, seed) : null;
-    if (mode === 'duel' && !demo) { const o = ['shadow', 'vanguard', 'kodiak', 'bantam', 'c15'].filter(c => c !== car); this.foeSpec = carBy(o[seed % o.length]); this.foe = new Car(R, this.w, T, this.foeSpec, { O: O2, ai: 1 }); this.fp = new Pilot(this.foe, LEVEL[level][2], -.9); this.near = DUEL[level]; }
+    if (mode === 'duel' && !demo) { const o = ['shadow', 'vanguard', 'kodiak', 'bantam', 'c15', 'wr'].filter(c => c !== car); this.foeSpec = carBy(o[seed % o.length]); this.foe = new Car(R, this.w, T, this.foeSpec, { O: O2, ai: 1 }); this.fp = new Pilot(this.foe, LEVEL[level][2], -.9); this.near = DUEL[level]; }
     this.start(); }
   start() { const { T } = this, d = this.foe ? 2.3 : 0; this.me.set(T.start, d); this.foe?.set(T.start, -d); Object.assign(this, { t: 0, state: this.demo ? 'run' : 'count', cd: 3.6, acc: 0, k: 1, nt: 0, notes: [], split: 0, splits: [], best: 0, far: T.start, rec: [], done: 0, resets: 0, topV: 0, air: 0, cut: 0, froze: 0, foeT: 0, lead: 0 }); this.ev.length = 0; }
   // the ghost: ten positions a second, whole numbers
