@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROSTER } from './roster.js';
-import { t, extend } from './i18n.js';
+import { t } from './i18n.js';
 import { makePenguin, animate } from './penguin.js';
 import { TOUCH } from './touch.js';
 export { TOUCH };
@@ -22,5 +22,4 @@ export function particles(scene, N = 700) {
 }
 let bt = 0; export function banner(h, d = 1.2) { const b = $('banner'); b.innerHTML = h; b.className = ''; clearTimeout(bt); if (h) { void b.offsetWidth; b.className = 'show'; bt = setTimeout(() => { b.innerHTML = ''; }, d * 1000); } }
 export function say(txt, cls = '') { const e = document.createElement('div'); e.textContent = txt; e.className = cls; $('msgs').append(e); if ($('msgs').children.length > 3) $('msgs').firstChild.remove(); setTimeout(() => e.remove(), 1300); }
-extend({ fr: { g_foot: 'Foot', g_moto: 'Moto', g_rage: 'Baston', g_tower: 'La Tour', g_flip: 'Flipper', g_ark: 'Casse-briques', g_home: 'Maison', g_car: 'Voitures', g_skate: 'Skate', g_ski: 'Ski', g_vtt: 'VTT', g_derby: 'Destruction', g_panic: 'Artillerie', g_rally: 'Rallye' }, en: { g_foot: 'Football', g_moto: 'Motorbikes', g_rage: 'Brawl', g_tower: 'The Tower', g_flip: 'Pinball', g_ark: 'Bricks', g_home: 'House', g_car: 'Cars', g_skate: 'Skate', g_ski: 'Ski', g_vtt: 'Downhill', g_derby: 'Demolition', g_panic: 'Artillery', g_rally: 'Rally' } });
-export function gamesNav(cur, root = '../') { const n = document.createElement('nav'); n.className = 'games'; n.innerHTML = [['foot', ''], ['moto', 'moto/'], ['rage', 'rage/'], ['tower', 'tower/'], ['flip', 'flipper/'], ['ark', 'arkanoid/'], ['home', 'maison/'], ['car', 'turbo/'], ['skate', 'skate/'], ['ski', 'ski/'], ['vtt', 'vtt/'], ['derby', 'derby/'], ['panic', 'panic/'], ['rally', 'rally/']].map(([k, u]) => k === cur ? `<b data-t="g_${k}"></b>` : `<a href="${root}${u}" data-t="g_${k}"></a>`).join(''); $('title').append(n); }
+export { gamesNav } from './nav.js';

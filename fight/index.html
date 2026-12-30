@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Root Fighter</title>
+<meta name="description" content="Baston 1 contre 1 dans une salle serveur : huit combattants, coups spéciaux, combos et supers. A one-on-one fighting game in a server room.">
+<meta property="og:title" content="Root Fighter"><meta property="og:description" content="Root, Kernel, Daemon, Firewall, Load Balancer, Sysadmin, Stack Overflow... et Windows."><meta property="og:image" content="../assets/fight.jpg">
+<meta name="theme-color" content="#0c2429">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/touch.css"><link rel="stylesheet" href="css/fight.css">
+</head>
+<body data-screen="load">
+<canvas id="c" aria-label="Root Fighter"></canvas>
+<section id="load" class="screen"><h1 class="logo"><span>Root</span><span>Fighter</span></h1><p data-t="loading"></p><div class="bar"><i id="loadbar"></i></div></section>
+<section id="title" class="screen"><div class="menu"><h1 class="logo"><span>Root</span><span>Fighter</span></h1><p class="tag" data-t="fg_tag"></p><button id="bOne" class="big" data-t="fg_arc"></button><button id="bTwo" data-t="fg_two"></button><button id="bTrain" data-t="fg_train"></button><button id="bHelp" data-t="fg_help"></button></div></section>
+<section id="select" class="screen"><header><button class="back alt" data-t="back"></button><h2 id="pickT"></h2></header><aside id="who"></aside><div class="dock"><div id="grid"></div><div class="opts"><div class="seg" id="level"></div><button id="bStage" class="alt"></button><button id="bGo" class="big"></button></div></div></section>
+<section id="vs" class="screen"><div class="v a"></div><b>VS</b><div class="v b"></div><ol id="ladder"></ol></section>
+<section id="hud">
+<div id="bars"><div class="f" id="f0"><canvas class="face" width="96" height="96"></canvas><div class="hp"><i></i><b></b></div><div class="n"><b></b><span class="w"></span></div><div class="su"><i></i><span data-t="fg_super"></span></div></div><strong id="clock">99</strong><div class="f r" id="f1"><canvas class="face" width="96" height="96"></canvas><div class="hp"><i></i><b></b></div><div class="n"><b></b><span class="w"></span></div><div class="su"><i></i><span data-t="fg_super"></span></div></div></div>
+<div id="cb0" class="cb"></div><div id="cb1" class="cb r"></div><div id="mn0" class="mn"></div><div id="mn1" class="mn r"></div><div id="banner" aria-live="polite"></div>
+<div id="train"><div class="seg" id="tseg"></div><div id="frames"></div></div><div id="inputs"></div>
+<div id="pad"><div id="stick"><i></i></div><div class="r fight"><button data-k="su" data-t="fg_su"></button><button data-k="sp" data-t="fg_sp"></button><button data-k="lp"></button><button data-k="mp"></button><button data-k="hp"></button><button data-k="lk"></button><button data-k="mk"></button><button data-k="hk"></button></div></div></section>
+<section id="keys" class="screen dim"><div class="panel wide"><h2 data-t="fg_help"></h2><div id="helpBody"></div><div class="row"><button id="bOk" class="big" data-t="letsgo"></button></div></div></section>
+<section id="pause" class="screen dim"><div class="panel"><h2 data-t="pause"></h2><button id="bResume" class="big" data-t="resume"></button><button id="bKeys" data-t="fg_help"></button><button id="bChars" data-t="fg_chars"></button><button id="bQuit" class="alt" data-t="menu"></button></div></section>
+<section id="end" class="screen dim"><div class="panel wide" id="endBody"></div></section>
+<nav id="sys"><button id="bPause" class="alt" aria-label="Pause">II</button><button id="bMute" class="alt" data-t="sound" aria-pressed="false"></button><button id="bLang" class="alt" data-t="lang"></button></nav>
+<noscript>JavaScript required / JavaScript requis</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

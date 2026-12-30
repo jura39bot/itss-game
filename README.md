@@ -128,6 +128,16 @@ Le nom et le logo Swissquote appartiennent à Swissquote ; ce projet n'est ni sp
 
 three.js (MIT), Lilita One et Nunito (SIL OFL). Tux d'après Larry Ewing / Tux after Larry Ewing. Projet parodique de fan, sans lien avec les marques citées. / Fan parody, not affiliated with the brands named.
 
+## Root Fighter (`fight/`)
+
+**FR** Baston 1 contre 1 en 2D dans une salle serveur, en trois manches de 99 secondes : huit combattants originaux (Root, Kernel, Daemon, Firewall, Load Balancer, Sysadmin, Stack Overflow et Windows), six coups chacun, trois coups spéciaux et un super aux commandes classiques, garde haute et basse, projections, contres, combos et jauge de super. Arcade avec patron final, versus à deux sur le même clavier, entraînement avec données de frames, boîtes de collision et commandes affichées. Trois décors en sept ambiances. Clavier, manette ou tactile. **EN** One-on-one 2D fighting in a server room, best of three 99-second rounds: eight original fighters, six normals each, three specials and a super on the classic motions, high and low guard, throws, counters, combos and a super gauge. Arcade with a final boss, two-player versus on one keyboard, training with frame data, hit boxes and input display. Three places in seven moods. Keyboard, gamepad or touch.
+
+Jouer / Play: https://jura39bot.github.io/itss-game/fight/
+
+Personnages, dessins (canvas), sons et code originaux, inspirés des moteurs de baston 2D façon Street Fighter ; le fonctionnement de [js-sfa](https://github.com/gamedev8/js-sfa) a été étudié, rien n'en est repris. Sans lien avec Capcom ni avec les marques parodiées. / Original characters, drawings, sounds and code, inspired by Street Fighter style 2D engines; js-sfa was studied, nothing was copied. Not affiliated with Capcom or with the brands being parodied.
+
+Tests: `node tools/fight-balance.mjs [matchs] [0|1|2|rank]`, `node tools/fight-play.mjs http://127.0.0.1:8931/fight/ /tmp/fight [menu|arcade|two|train|moves|stages|touch|pad|fps]`.
+
 ## Penguin Rally (`rally/`)
 
 **FR** Rallye arcade : quatre spéciales originales (Haut-Jura, garrigue au bord de la mer, pinède sableuse, nuit sous la neige aux Rousses), un C15 Sport et quatre autres voitures, championnat contre sept rivaux, spéciale seule contre son fantôme, duel. Glisses au frein à main, sauts, bottes de paille et piquets qui volent, notes lues par Maeva la copilote (voix française ou anglaise, facultative). La spéciale du Haut-Jura finit au pied de la tour de seize étages du jeu Penguin Force ; la Coupe du monde de baby-foot attend le vainqueur. Pas de musique. Clavier, manette, écran tactile. **EN** Arcade rally: four original stages, a sporty van and four other cars, championship against seven rivals, single stage against your ghost, duel. Handbrake slides, jumps, flying hay bales, pace notes read by your co-driver Maeva (French or English voice, optional). The first stage ends at the foot of the sixteen-floor tower from Penguin Force; the Table Football World Cup goes to the winner. No music. Keyboard, gamepad, touch.
