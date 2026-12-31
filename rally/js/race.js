@@ -3,7 +3,7 @@ import { Car, Pilot, makeWorld, carBy } from './car.js';
 import { rng, clamp } from './stage.js';
 const { min, max, abs, round, floor } = Math, HZ = 1 / 60;
 // time of a very good run on each stage, in seconds; the rivals are measured against it
-export const PAR = { jura: 128, sud: 136, pins: 137, nuit: 132, leman: 169 }, LEVEL = { easy: [1.24, .034, .74], normal: [1.11, .028, .86], hard: [1.0, .022, .99] };
+export const PAR = { jura: 115, sud: 122, pins: 124, nuit: 120, leman: 152 }, LEVEL = { easy: [1.24, .034, .74], normal: [1.11, .028, .86], hard: [1.0, .022, .99] };
 // duel: how much faster the rival may drive to come back, and where it likes to be (metres ahead of you)
 const DUEL = { easy: [1.12, -14], normal: [1.2, 0], hard: [1.12, 25] };
 export const RIVALS = [['Ada Virage', 'fr'], ['Grace Glisse', 'us'], ['Ken Kernel', 'us'], ['Séb Segfault', 'fr'], ['Dæmon Dérape', 'se'], ['Root Rautinen', 'fi'], ['Pipo Pipeline', 'it']];
