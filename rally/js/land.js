@@ -28,7 +28,7 @@ function ground(T, L, t) { // t: the five pictures
       ${VN}
       vec3 G4(sampler2D t, vec2 p, vec2 x, vec2 y, float k){ return textureGrad(t, p * k, x * k, y * k).rgb; }
       vec3 gn(vec3 c, vec4 g){ return mix(vec3(dot(c, vec3(.3, .59, .11))), c, g.w) * g.rgb; }\n` + s.fragmentShader.replace('#include <color_fragment>', `
-      { vec2 w = vW.xz; mat2 rot = mat2(.8, .6, -.6, .8); float al = abs(vR.x), sl = vR.y, n1 = vn(w * .035), n2 = vn(w * .27 + 7.), n3 = vn(w * 1.6), dist = length(vViewPosition); vec2 w2 = rot * w, X = dFdx(w), Y = dFdy(w), X2 = rot * X, Y2 = rot * Y; vec3 WX = dFdx(vW), WY = dFdy(vW); vec2 u = vec2(vR.x / ${(T.w * 2).toFixed(2)} + .5, sl / ${(T.w * 2).toFixed(2)}), UX = dFdx(u), UY = dFdy(u);
+      { vec2 w = vW.xz; mat2 rot = mat2(.8, .6, -.6, .8); float al = abs(vR.x), sl = vR.y, n1 = vn(w * .035), n2 = vn(w * .27 + 7.), n3 = vn(w * 1.6), dist = length(vViewPosition); vec2 w2 = rot * w, X = dFdx(w), Y = dFdy(w), X2 = rot * X, Y2 = rot * Y; vec3 WX = dFdx(vW), WY = dFdy(vW); vec2 u = vec2(vR.x / 10. + .5, sl / 10.), UX = dFdx(u), UY = dFdy(u);
         float tw = 0.; ${seg} twt = clamp(tw, 0., 1.); float near = 1. - smoothstep(28., 34., vR.z), e = al + (n2 - .5) * 1.1 * (1. - twt) + (n3 - .5) * .5 * (1. - twt * .7); rdw = (1. - smoothstep(${W} - .3, ${W} + ${snow ? '.9' : '.35'}, e)) * near;
         vec3 off = vec3(0.), road = vec3(0.); float vg = ${snow ? '0.' : `(1. - smoothstep(${W} + .3, ${W} + 2.1, e + n2 * .8)) * near * .62`};
         if (rdw < .999) { float k = smoothstep(.36, .66, n1 * .7 + n2 * .3); if (k < .999) off = gn(mix(G4(tA, w, X, Y, .21), G4(tA, w2, X2, Y2, .047), .45), gA); if (k > .001) off = mix(off, gn(mix(G4(tB, w2, X2, Y2, .17), G4(tB, w, X, Y, .039), .5), gB), k);
