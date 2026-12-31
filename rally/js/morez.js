@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { lang } from '../../js/i18n.js';
 import { WIN, dress } from './mood.js';
-import { pool, glass } from './places.js';
+import { pool, glass, slate } from './places.js';
+import { ITEMS } from './menu.js';
 import { rng } from './stage.js';
 const { sin, cos, PI, abs } = Math, disc = (r, d, n = 28) => new THREE.CylinderGeometry(r, r, d, n).rotateX(PI / 2), half = (r, d) => new THREE.CylinderGeometry(r, r, d, 28, 1, false, PI / 2, PI).rotateX(PI / 2); // half: a round slice, flat side down, facing +z
 const lit = (m, T, k = .7) => { if (T.night) { m.emissiveMap = m.map; m.emissive.set('#fff'); m.emissiveIntensity = k; } return m; };
@@ -44,9 +45,8 @@ export function cafe(b, T, H, wall) { const { box, cyl, mesh, words, cloth } = H
   for (const [x, z] of b.tab) P.push([cyl(.05, .05, .9, 10), '#22292e', [x, .45, z]], [cyl(.3, .34, .05, 18), '#22292e', [x, .03, z]], [cyl(.5, .5, .05, 28), '#c3ccd2', [x, .92, z]], [cyl(.52, .52, .03, 28), V, [x, .9, z]]); for (const x of [-6.3, 6.3]) { P.push([cyl(.36, .3, .6, 16), '#9a6632', [x, .3, 1.5]], [cyl(.35, .35, .05, 16), '#39424a', [x, .45, 1.5]]); for (let i = 0; i < 9; i++) P.push([new THREE.IcosahedronGeometry(.17 + r() * .07, 0), i % 3 ? '#4f8a3c' : '#e2506a', [x + (r() - .5) * .5, .72 + r() * .3, 1.5 + (r() - .5) * .5]]); }
   // lights: lamps over the counter, a string of bulbs along the awning
   for (const x of [-1.8, 0, 1.8]) P.push([cyl(.02, .02, .5, 6), '#22292e', [x, 2.55, .1]], [cyl(.08, .24, .2, 14), V, [x, 2.24, .1]], [new THREE.SphereGeometry(.1, 10, 8), WIN, [x, 2.12, .1]]); for (let i = 0; i <= 20; i++) P.push([new THREE.SphereGeometry(.055, 8, 6), WIN, [-5.9 + i * .59, 2.36 - sin(i / 20 * PI * 5) ** 2 * .12, 2.5]]); const m = mesh(P); m.material = wall; g.add(m);
-  [0, 1, 2].forEach(k => { for (const [x, z] of [[.5 + k * .55, 1.16], ...b.tab.map(([x, z], i) => [x + sin(k * 2.1 + i) * .26, z + cos(k * 2.1 + i) * .26])]) { const o = new THREE.Mesh(...glass(k)); o.position.set(x, z > 2 ? .945 : 1.08, z); g.add(o); } });
+  b.menu.map(k => ITEMS[k].g).forEach((k, j) => { for (const [x, z] of [[.1 + j * .5, 1.16], ...(j > 2 ? [] : b.tab).map(([x, z], i) => [x + sin(k * 2.1 + i) * .26, z + cos(k * 2.1 + i) * .26])]) { const o = new THREE.Mesh(...glass(k)); o.position.set(x, z > 2 ? .945 : 1.08, z); g.add(o); } });
   const face = (w, h, W, Hh, f, x, y, z, k) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lit(cloth(W, Hh, f, { side: THREE.FrontSide }), T, k)); q.position.set(x, y, z); g.add(q); return q; }, gold = (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#7a2530'); q.addColorStop(1, '#521620'); c.fillStyle = q; c.fillRect(0, 0, w, h); };
   face(9.6, .8, 1920, 160, (c, w, h) => { gold(c, w, h); words(c, { fr: 'BAR DES PINGOUINS', en: 'THE PENGUINS\' BAR' }[lang], w / 2, h * .54, w - 260, 138, '#ffd76a', '#2c0a10'); }, 0, 3.4, 1, .9);
-  // the slate on the terrace: the three drinks
-  const s = new THREE.Group(), sl = mesh([[box(1.5, 1.9, .07), WD, [0, 1.05, 0]], [box(.08, 1.9, .07), WD, [-.6, .95, -.35], [.35, 0, 0]], [box(.08, 1.9, .07), WD, [.6, .95, -.35], [.35, 0, 0]]]), q = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 1.74), lit(cloth(536, 696, (c, w, h) => { c.fillStyle = '#1d2a28'; c.fillRect(0, 0, w, h); words(c, { fr: 'AU COMPTOIR', en: 'TODAY' }[lang], w / 2, 82, w - 70, 78, '#ffd76a', null); c.fillStyle = '#f7f3e8'; c.fillRect(60, 134, w - 120, 5); [[{ fr: 'BIÈRE', en: 'BEER' }[lang], '#f0a31c'], ['MACVIN', '#d98a3a'], ['PONTARLIER', '#eef0b4']].forEach(([n, k], i) => words(c, n, w / 2, 215 + i * 112, w - 70, 92, k, null)); words(c, { fr: 'la base !', en: 'the classics!' }[lang], w / 2, h - 82, w - 90, 84, '#ffffff', null); }, { side: THREE.FrontSide }), T, .5)); q.position.set(0, 1.05, .045); s.add(sl, q); s.rotation.set(-.14, .25, 0); s.position.set(-6.9, 0, 4.6); g.add(s);
+  { const s = slate(b, T, H); s.rotation.set(-.14, .25, 0); s.position.set(-6.9, 0, 4.6); g.add(s); }
   if (T.night) { const q = new THREE.Mesh(new THREE.PlaneGeometry(20, 13).rotateX(-PI / 2), pool('#ffbe7a', .55)); q.position.set(0, .16, 4); g.add(q); } void cos; return g; }
