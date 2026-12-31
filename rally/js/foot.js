@@ -5,7 +5,7 @@ import { desk, muted, voice } from '../../js/audio.js';
 import { mugs } from './places.js';
 import { clamp } from './stage.js';
 const { sin, cos, PI, min, max, hypot, atan2, exp } = Math, V = THREE.Vector3, SIZE = .6, SIP = 4.6, turn = d => d - 2 * PI * Math.round(d / (2 * PI)), ease = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-export const BEERS = 3; // no more than this in one stage
+export const BEERS = 3, TIPSY = 10; // no more glasses than this in one stage; seconds of blurred view after a glass, never more
 const blip = (f, to, d, v, at = 0, type = 'sine') => { const q = desk(); if (!q || muted) return; const { ac, master } = q, t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(master); o.start(t); o.stop(t + d + .03); };
 const clink = () => { for (const [f, d] of [[2350, .5], [3520, .38], [5130, .25]]) blip(f, f * .995, d, .09); }, gulp = () => { blip(170, 420, .09, .3); blip(330, 150, .1, .22, .09); };
 export class Walker {
